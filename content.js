@@ -1,0 +1,1265 @@
+/* ==========================================================================
+   CONTENT.JS — Samandar Karimov's website
+   All the words, links and pictures on the website live in this file.
+   This is the only file you need to edit.
+
+   HOW TO EDIT
+   - Change the text between the quotes. Keep the quotes, and keep the
+     comma at the end of the line.
+   - To add an item to a list, copy one whole { ... } block (including the
+     comma after it) and paste it next to the others.
+   - To remove an item, delete its whole { ... } block.
+   - A line that starts with // is switched off. Delete the // to turn it on.
+   - Save this file, then refresh the website in your browser.
+
+   FORMATTING YOU CAN USE INSIDE ANY TEXT
+   - **bold words**
+   - [link text](https://example.com)
+   - Long text can go between `backticks` instead of "quotes". Inside
+     backticks you can freely use "quotes" and apostrophes, and an empty
+     line starts a new paragraph.
+
+   IF SOMETHING BREAKS
+   The website shows a red box with the line number to check. It is almost
+   always a missing comma, quote or bracket on that line or the line above.
+   ========================================================================== */
+
+var SITE = {
+
+  /* ======================================================================
+     ABOUT YOU (used on every page)
+     ====================================================================== */
+  name: "Samandar Karimov",
+  tagline: "Samandar Karimov | Software engineering and applied AI", // browser-tab title of the home page
+  description: "Software Engineering student at New Uzbekistan University and founder of E-Tender AI, building practical AI and software in Uzbekistan.",
+  email: "samandarkarimov899@gmail.com",
+  location: "Tashkent, Uzbekistan",    // shown in the footer
+  photo: "images/profile.svg",         // put your photo in the images folder, e.g. "images/samandar.jpg"
+
+  // The website's address once it is online. Used by Google (see README).
+  url: "https://karimov-dev.uz/",
+
+  // Helps Google understand who you are.
+  jobTitle: "Software Engineering student and founder of E-Tender AI",
+  organizations: [{ name: "New Uzbekistan University", url: "https://newuu.uz/" }, { name: "E-Tender AI" }],
+  topics: ["Machine learning", "Software engineering", "Public procurement technology", "Automation"],
+
+  // Links at the bottom of every page. Your contact details are only on
+  // the Contact page (the `contact` part further down this file).
+  links: [
+    { label: "Contact", url: "contact.html" },
+    { label: "Donate", url: "donate.html" },
+  ],
+
+  /* ======================================================================
+     VISITOR LOG (Telegram)
+     With a visitor's OK, your bot sends you a private Telegram message
+     about their visit: where they are (roughly), their network, device,
+     language and local time, the site or app they came from, and then,
+     as they read, the pages they open with reading time and scroll depth,
+     and what they do (links, PDFs, videos, news stories, copying your
+     contact details, QR codes, the contact card, the meeting forms).
+     - endpoint: your bot's address + /api/visit, for example
+       "https://samandar-bot.vercel.app/api/visit". Empty = switched off.
+     - popup: the privacy popup visitors see first. Nothing is logged
+       until they press Accept. This is the only place on the site that
+       explains the log, so keep it true if you change what's logged.
+       Changing its text asks everyone again.
+     Your own visits: open the site once on each of your devices with
+     ?notrack=1 at the end of the address (?notrack=0 to undo).
+     ====================================================================== */
+  visits: {
+    endpoint: "",
+    popup: {
+      title: "Your privacy",
+      text: "May this site note your visit? If you accept, I get a private message about it in Telegram, which shows me who reads this site and what they find useful. If you decline, nothing is sent.",
+      detailsLabel: "What the message includes",
+      details: `- **Your visit:** the pages you open, how long you read each one and how far you scroll; the links, PDFs, videos, news stories and notes you open; whether you copy my contact details, open a QR code, save my contact card or open a meeting form; and, if you send a meeting request, what you read before sending it.
+- **About you:** your IP address and the approximate place it points to (city, region, postal code and a rough spot on a map), your internet provider, your device and browser (on Android, the phone model), your language, time zone and local time, and the site or app that linked here.
+- **Where it goes:** only to my private Telegram chat, through a small server on Vercel. Your IP address is also looked up with IPinfo to name your internet provider. No cookies, no ads, nothing sold or shared.
+- **How long it's kept:** until I delete the message. Ask me through the [Contact page](contact.html) and I'll delete yours.
+- **Your choice:** saved in this browser, together with a short note during your visit that lets later pages update the same message. Change it any time with **Privacy settings** at the bottom of every page. Browsers that send Global Privacy Control or Do Not Track are never logged and don't see this message.`,
+      decline: "Decline",
+      accept: "Accept",
+      settings: "Privacy settings", // the link at the bottom of every page that opens this popup again
+    },
+  },
+
+  /* ======================================================================
+     COLORS AND FONTS
+     ====================================================================== */
+  theme: {
+    accent: "#2558e5",       // buttons, links and highlights
+    accentDark: "#173fae",   // links when hovered
+    navy: "#101b32",         // dark banner
+    green: "#168267",        // small label above the big titles
+    font: "Inter",           // any font name from fonts.google.com
+    headingFont: "Inter Tight", // titles on the inner pages
+  },
+
+  /* ======================================================================
+     TOP MENU
+     Pages on this site: projects, news, contact, and donate (linked from
+     the bottom of every page).
+     moreMenu: the pages under "More" (it opens when the mouse moves over
+     it; on phones, tap it). Their content is at the end of this file.
+     The site can also build these pages (ask Claude to add one):
+     writing (blog with article pages), publications, talks, teaching
+     (with full course pages), consulting (services, in several languages),
+     people, join, service, letter.
+     ====================================================================== */
+  menu: ["projects", "news", "contact"],
+  moreMenu: ["hobbies", "countries", "recommendations", "studies", "thoughts", "experiments"],
+
+
+  /* ======================================================================
+     HOME PAGE (index.html)
+     ====================================================================== */
+  home: {
+    menuLabel: "Home",
+    eyebrow: "Applied machine learning",
+    headline: "Practical AI, built in Uzbekistan.",
+    intro: "I'm a Software Engineering student at [New Uzbekistan University](https://newuu.uz/) who builds software end to end: scrapers and data pipelines, fine-tuned language models, APIs and the interfaces on top. Long term, I want to contribute to Uzbekistan's autonomous systems and EV sector.",
+
+    buttons: [
+      { label: "See projects", url: "projects.html", primary: true },
+      { label: "Contact me", url: "contact.html" },
+    ],
+
+    // The short facts in the strip under the top section (up to four).
+    credentials: [
+      { title: "Software Engineering student", subtitle: "[New Uzbekistan University](https://newuu.uz/)" },
+      { title: "Founder, E-Tender AI", subtitle: "Alpaca Projects" },
+      { title: "SMM manager", subtitle: "[IZB School](https://izb-school.uz/home/), Namangan" },
+    ],
+
+    // Three cards with pictures. Each link opens that project's own page.
+    selected: {
+      title: "Selected projects",
+      text: "Work spanning machine learning, web applications and robotics.",
+      items: [
+        {
+          image: "images/work-1.svg",
+          imageAlt: "Diagram: tender records go into a fine-tuned model that produces a match score",
+          label: "Procurement intelligence · In development",
+          title: "E-Tender AI",
+          text: "Find, match and analyze Uzbekistan's government tenders on the web and in Telegram, with a Qwen2.5 model fine-tuned with LoRA on 66,000+ scraped records.",
+          links: [{ label: "Python · FastAPI · Qwen2.5 · Telegram →", url: "e-tender-ai.html" }],
+        },
+        {
+          image: "images/work-crm.svg",
+          imageAlt: "Diagram: student and parent records feed attendance and fee tracking, which send alerts to parents",
+          label: "School management · MVP",
+          title: "IZB CRM",
+          text: "A school management system for [IZB School](https://izb-school.uz/home/): students and parents, attendance, fees with automatic discounts, and Telegram alerts to parents.",
+          links: [{ label: "Laravel · PHP · Telegram Bot API →", url: "izb-crm.html" }],
+        },
+        {
+          image: "images/work-robotics.svg",
+          imageAlt: "Diagram: sensor readings feed a control policy that moves the G1 humanoid and Go2 quadruped, and the robots' movement feeds back to the sensors",
+          label: "Robotics · Internship",
+          title: "Robotics internship",
+          text: "At [NewUU](https://newuu.uz/)'s School of Engineering: simulating robot motion in MuJoCo and a safety project for the Unitree G1 humanoid and Go2 quadruped.",
+          links: [{ label: "Python · MuJoCo · Unitree G1 and Go2 →", url: "internship.html" }],
+        },
+      ],
+      more: { label: "All projects and skills →", url: "projects.html" },
+    },
+
+    // The dark banner.
+    banner: {
+      title: "Get in touch",
+      text: "Questions about a project, a collaboration or an internship? You'll find all the ways to reach me on the Contact page.",
+      button: { label: "Contact me →", url: "contact.html" },
+    },
+
+    // Shows the newest items from the News page (further down this file).
+    updates: {
+      title: "Latest updates",
+      text: "Recent milestones from projects, studies and work.",
+      count: 3,
+      more: { label: "All updates →", url: "news.html" },
+    },
+  },
+
+
+  /* ======================================================================
+     PROJECTS PAGE (projects.html)
+     ====================================================================== */
+  projects: {
+    menuLabel: "Projects",
+    eyebrow: "Projects and skills",
+    title: "Projects, skills, and experience",
+    intro: "What I'm building, the tools I use, and where I study and work.",
+
+    // The order of the sections below, top to bottom. Remove a name to hide that section.
+    order: ["featured", "interests", "grants", "vision", "places"],
+
+    vision: {
+      title: "About me",
+      text: `I'm a second-year Software Engineering student at [New Uzbekistan University](https://newuu.uz/) in Tashkent; I spent my first year in Applied Mathematics. Alongside my studies I'm building **E-Tender AI**, an AI platform for Uzbekistan's government tenders, and I manage social media and automation for **[IZB School](https://izb-school.uz/home/)** in Namangan.
+
+I'm most interested in machine learning, cybersecurity and autonomous systems. Long term, I want to contribute to Uzbekistan's autonomous systems and EV sector.`,
+    },
+
+    interests: {
+      title: "Toolbox",
+      text: "What I work with, from models to marketing.",
+      items: [
+        { title: "Models and data", text: "Python, Hugging Face, LoRA fine-tuning of Qwen2.5, web scraping with DrissionPage" },
+        { title: "Backends and servers", text: "FastAPI, MariaDB and MySQL, Telegram bots, Linux (Fedora, Ubuntu), VPS deployment" },
+        { title: "Interfaces", text: "React, Vite, Tailwind CSS, Framer Motion, Java with JavaFX" },
+        { title: "Marketing", text: "Meta Ads Manager, Instagram campaigns, social media management for IZB School" },
+      ],
+    },
+
+    places: {
+      title: "Where I study and work",
+      text: "Studying in Tashkent and working with a school in Namangan.",
+      items: [
+        { image: "images/newuu-building.webp", title: "New Uzbekistan University", subtitle: "Software Engineering student · Tashkent", url: "https://newuu.uz/" },
+        { image: "images/izb-school-building.webp", focus: "center 15%", title: "IZB School", subtitle: "SMM manager · Namangan", url: "https://izb-school.uz/home/" },
+      ],
+    },
+
+    // `id` lets other pages link to a card (projects.html#robot-safety).
+    // A project with a page of its own links to it with "Read more".
+    featured: {
+      title: "Featured projects",
+      text: "What each project does, how it's built, and where it stands.",
+      items: [
+        {
+          id: "e-tender-ai",
+          label: "Procurement intelligence · In development",
+          title: "E-Tender AI",
+          text: "Finds the government tenders in Uzbekistan that fit a supplier, explains each one and helps decide whether to bid, on the web and in Telegram, in Uzbek and Russian. Built with Python and FastAPI, with a Qwen2.5 model fine-tuned with LoRA on 66,000+ scraped tender records. It runs as an MVP, and the launch is next.",
+          links: [{ label: "Read more →", url: "e-tender-ai.html" }],
+        },
+        {
+          id: "izb-crm",
+          label: "School management · MVP",
+          title: "IZB CRM",
+          text: "A school management system for [IZB School](https://izb-school.uz/home/), built with Laravel on the open-source Unifiedtransform. It covers families, classes and attendance, monthly fees with automatic discounts, payments with receipts, debtors and Telegram messages to parents, in Uzbek and Russian. It's an MVP, getting ready for use at the school.",
+          links: [{ label: "Read more →", url: "izb-crm.html" }],
+        },
+        {
+          id: "robot-safety",
+          label: "Robotics · Internship project",
+          title: "G1 and Go2 robot safety",
+          text: "Safety work for the Unitree G1 humanoid and Go2 quadruped robots, part of my robotics internship at [New Uzbekistan University](https://newuu.uz/). For the G1, I wrote a safety guide based on Unitree's official user manual: operator roles, start-up and shutdown, emergency stops, a hardware inspection checklist, a risk assessment, rules for testing new code safely, and a short safety briefing for the team.",
+          links: [{ label: "About the internship →", url: "internship.html" }],
+        },
+        {
+          id: "smmshchik",
+          label: "Automation · Live",
+          title: "SMMщик",
+          text: "A Telegram bot that writes social media posts for IZB School and rewrites them from feedback. Built with Python and the Telegram Bot API, and running on an Ubuntu server.",
+        },
+        {
+          id: "restaurantms",
+          label: "Desktop software · In progress",
+          title: "RestaurantMS",
+          text: "A restaurant management system in Java 21 and JavaFX. One login opens role-based dashboards for admins, receptionists and waiters; data lives in a 14-table MariaDB database behind a JDBC data layer, with live reservation alerts. Three of five build phases are complete.",
+        },
+      ],
+    },
+
+    grants: {
+      title: "Experience",
+      text: "Roles, ventures and events I've worked on.",
+      items: [
+        { title: "Founder, E-Tender AI", lines: ["Alpaca Projects · Tashkent", "Product, model training and full-stack development"] },
+        { title: "SMM manager, IZB School (Istiqbol Zamon Bolalari)", lines: ["Namangan", "Instagram and Meta Ads campaigns, content, and the SMMщик posting bot", "Also organized a week-long visit for the school's Korean partner school, handled a furniture supply shortfall and drafted teacher employment contracts"], link: { label: "Official website", url: "https://izb-school.uz/home/" } },
+        { title: "Manager, Global IWD'25 Techathon in AI", lines: ["2025"] },
+        { title: "B.Sc. Software Engineering, New Uzbekistan University", lines: ["Tashkent · from 2026, after a first year in Applied Mathematics", "Current courses: Algorithms and Data Structures, Data Science Fundamentals, Digital Logic Design, Information Systems and Digital Technologies, Physics 1"], link: { label: "Official website", url: "https://newuu.uz/" } },
+      ],
+    },
+  },
+
+
+  /* ======================================================================
+     PROJECT PAGES (e-tender-ai.html, izb-crm.html)
+     A page of its own for a project, linked from its card on the Projects
+     page. Built from `sections` like the "More" menu pages (the list of
+     section types is above the Hobbies page, further down this file);
+     screens, flow, steps and chips suit projects best.
+     - description: the line search engines show for the page.
+     - screenshots go in images/projects/<project>. Use made-up data in
+       them, never real customers, students or parents.
+     ====================================================================== */
+  etender: {
+    menuLabel: "E-Tender AI",
+    description: "E-Tender AI finds the government tenders in Uzbekistan that fit a supplier, explains each one and helps decide whether to bid, on the web and in Telegram.",
+    eyebrow: "Project · Procurement intelligence",
+    title: "E-Tender AI",
+    intro: "A tender assistant for Uzbekistan's government procurement. It follows the tenders published on [etender.uzex.uz](https://etender.uzex.uz/), finds the ones that fit each supplier, explains them in plain words and helps decide whether to bid. It works on the web and in Telegram, in Uzbek and Russian.",
+    facts: ["Founder · Alpaca Projects", "MVP", "Python · FastAPI", "Telegram bot", "Qwen2.5 · LoRA", "Uzbek and Russian"],
+    sections: [
+      {
+        type: "text",
+        title: "Why I'm building it",
+        body: `Government buyers in Uzbekistan publish their tenders on etender.uzex.uz. To find the right ones, a supplier has to search the portal every day, open each lot to see what it asks for, and keep track of deadlines that can be only a few days away.
+
+E-Tender AI does that for them. An account says what it sells, where and in what price range, and gets a feed of matching tenders with alerts in Telegram. Each tender comes with its terms laid out, its risks flagged and a verdict on whether to bid.
+
+It's made for suppliers, construction firms and consultants, and for intermediaries: people who find tenders for the suppliers they work with. They can sign up without a company.`,
+      },
+      {
+        type: "cards",
+        title: "What it does",
+        items: [
+          { icon: "search", title: "A personal feed", text: "Tenders that match what an account sells, where and for how much, with up to five more searches. A tender marked “not for me” stays hidden." },
+          { icon: "shield", title: "Risk flags and a verdict", text: "Short deadlines, no advance payment, a guarantee, no equivalents allowed, a buyer that often cancels, a budget far below usual prices. A “should we bid?” verdict sums it up, with its reasons." },
+          { icon: "users", title: "Buyer profiles", text: "How often a buyer publishes and cancels tenders, its usual advance, deadline and guarantee, and what it buys most." },
+          { icon: "chart", title: "Prices", text: "Typical unit prices from past tenders on each tender page, and a calculator for the bid price." },
+          { icon: "layers", title: "A board for bids", text: "Saved tenders move from found to studying, preparing and submitted, with a checklist, comments and deadlines for a calendar. Won and lost bids keep their results, and won ones get a contract calendar with reminders." },
+          { icon: "briefcase", title: "Documents", text: "A vault of the company's documents, checked against what each tender asks for. The cover letter, guarantee letter and price offer come filled in as Word files." },
+          { icon: "send", title: "Telegram", text: "Alerts for new matching tenders, a daily digest and deadline reminders. Anyone can also search tenders in the bot, without an account." },
+          { icon: "userplus", title: "Teams and partners", text: "A team of up to five shares one board. Intermediaries keep a list of partner suppliers, see each partner's tenders and send a tender on in one tap." },
+          { icon: "sparkle", title: "Questions and drafts with Claude", text: "Ask about a tender in plain words or get a draft of a bid letter, with a monthly spending limit. Built, and switched on at launch." },
+        ],
+      },
+      {
+        type: "screens",
+        title: "Screens",
+        text: "From a copy running on my computer, with made-up tenders and a demo company. Click a screen to see it full size.",
+        items: [
+          { src: "images/projects/e-tender-ai/landing.webp", wide: true, caption: "The landing page: “Tenders that fit you, every day, in one place.”" },
+          { src: "images/projects/e-tender-ai/feed.webp", caption: "The feed of a demo computer supplier: the match score, days left and risk flags on each tender." },
+          { src: "images/projects/e-tender-ai/tender.webp", caption: "A tender: the verdict on whether to bid and why, its key terms and the bid price calculator." },
+          { src: "images/projects/e-tender-ai/buyer.webp", caption: "A buyer's profile: its open tenders, how often it publishes and cancels, and its usual terms." },
+          { src: "images/projects/e-tender-ai/board.webp", caption: "The board: saved tenders by stage, with days left, documents ready and the steps of the bid." },
+        ],
+        phones: [
+          { src: "images/projects/e-tender-ai/feed-phone.webp", caption: "The feed on a phone" },
+          { src: "images/projects/e-tender-ai/tender-phone.webp", caption: "A tender's verdict on a phone" },
+        ],
+      },
+      {
+        type: "flow",
+        title: "How it works",
+        text: "All in Python. Accounts, boards and documents are kept in a database with daily backups, and an admin panel shows how the service is doing.",
+        items: [
+          { title: "etender.uzex.uz", text: "The portal's public tender data" },
+          { title: "Scraper", text: "Collects new lots every hour and rechecks open ones daily, so cancelled lots are never offered" },
+          { title: "Matcher", text: "Matches each tender to every account's words, categories, regions and price range" },
+          [
+            { title: "Web app", text: "FastAPI and Jinja pages in Uzbek (Latin and Cyrillic) and Russian" },
+            { title: "Telegram bot", text: "Alerts, digests and reminders from a separate worker" },
+          ],
+        ],
+      },
+      {
+        type: "text",
+        title: "The model",
+        body: `In spring 2026 I collected 66,330 tender records from the portal and fine-tuned Qwen2.5 models on them with LoRA: a 1.5B model, which reached a training loss of 0.36, and a larger 7B run. They learnt to summarize a tender, list the documents it requires, pull out its key fields and check a bid against the requirements.
+
+Everything the portal publishes about a tender is already structured, so the app shows those details straight from the data: instantly, exactly and in any language. The model earns its place on text that isn't structured: specification files, the documents users upload, and their bids.
+
+Next, I'm retraining it as a Qwen2.5-3B model in 4 bits, small enough for a laptop GPU, to answer in Uzbek and Russian. The first model answered only in English.`,
+      },
+      {
+        type: "steps",
+        title: "Where it stands",
+        columns: 4,
+        items: [
+          { title: "Web app and Telegram bot", status: "Built", text: "Running as an MVP, with more than 600 automated tests." },
+          { title: "The model", status: "In progress", tone: "progress", text: "Collecting new tenders to retrain it as a 3B model." },
+          { title: "Launch", status: "Next", tone: "planned", text: "A domain and a server, terms of use, then payments through Payme and Click." },
+          { title: "More sources", status: "Planned", tone: "planned", text: "Reading specification files, and contract results from xarid.mf.uz for winning prices and competitors." },
+        ],
+      },
+      {
+        type: "chips",
+        title: "Built with",
+        items: ["Python", "FastAPI", "Jinja", "SQLAlchemy", "SQLite", "requests", "Telegram Bot API", "Hugging Face Transformers", "PEFT (LoRA)", "Qwen2.5", "bitsandbytes", "Claude API", "pytest", "Cloudflare Tunnel"],
+      },
+    ],
+  },
+
+  izbcrm: {
+    menuLabel: "IZB CRM",
+    description: "IZB CRM is a school management system for IZB School in Namangan: families, monthly fees with discounts, payments, debts and Telegram messages to parents.",
+    eyebrow: "Project · School management",
+    title: "IZB CRM",
+    intro: "A school management system for [IZB School](https://izb-school.uz/home/) (Istiqbol Zamon Bolalari) in Namangan. It keeps students and their families, monthly fees with the school's discounts, payments and debts in one place, and messages parents in Telegram when a child is absent or a month is unpaid. Staff use it in Uzbek or Russian.",
+    facts: ["MVP", "Laravel · PHP", "Telegram Bot API", "Uzbek and Russian", "GPL-3.0"],
+    sections: [
+      {
+        type: "text",
+        title: "Why I built it",
+        body: `When a developer offered IZB School a ready-made CRM, I wanted to build one myself, fitted to how the school actually charges its fees and talks to parents.
+
+I started with a foundation in Django and React: sign-in, roles, an audit log and both languages, with 85 backend tests. Then I moved the project onto [Unifiedtransform](https://github.com/changeweb/Unifiedtransform), an open-source school system in Laravel that already handles classes, teachers, timetables, exams and attendance, and built what IZB needs on top of it.`,
+      },
+      {
+        type: "cards",
+        title: "What it does",
+        items: [
+          { icon: "users", title: "Families", text: "Each parent is one record, linked to their children. Children who share a parent's phone number become brothers and sisters automatically." },
+          { icon: "card", title: "Prices", text: "One standard monthly price, a class's own price where it differs (the preparatory class, the Master classes), and a price for a single student." },
+          { icon: "sparkle", title: "Discounts that add up", text: "Sibling 5%, early payment 8% when the month is paid in full by the 5th, and special terms the director agrees, with a required reason. All are taken from the price." },
+          { icon: "clock", title: "Monthly charges", text: "Every student is charged on the 1st with that month's rates. A charge with a payment is never recalculated, and charges stop after a student leaves." },
+          { icon: "check", title: "Payments and receipts", text: "Cash, card, Click, Payme or bank transfer, each with a numbered receipt to print. A payment is never deleted, only cancelled with a reason." },
+          { icon: "chart", title: "Debtors and the journal", text: "Who owes for which months, and every payment by date and method, with totals." },
+          { icon: "shield", title: "Roles", text: "The accountant takes payments but can't change prices or cancel a payment; the director can. Admin pages check permissions." },
+          { icon: "send", title: "Telegram for parents", text: "Parents connect through a personal link. They get a message when their child is marked absent, and reminders about unpaid months in their own language." },
+          { icon: "eye", title: "A dashboard", text: "Money received this month, what's still unpaid, and how many students are in school today." },
+        ],
+      },
+      {
+        type: "flow",
+        title: "How a month's fee is worked out",
+        text: "For example, a Master-class student whose sister is also at the school, on 20% special terms, pays 3,000,000 soʻm instead of 4,000,000, or 2,680,000 if the month is paid by the 5th.",
+        items: [
+          { title: "Price", text: "Standard, for the class, or for this student" },
+          { title: "Discounts", text: "Sibling 5%, early payment 8%, special terms" },
+          { title: "Monthly charge", text: "Made on the 1st with that month's rates" },
+          [
+            { title: "Payment", text: "Recorded with a numbered receipt" },
+            { title: "Reminder", text: "Sent in Telegram while the month is unpaid" },
+          ],
+        ],
+      },
+      {
+        type: "screens",
+        title: "Screens",
+        text: "From a copy running on my computer, with made-up students and parents. Click a screen to see it full size.",
+        items: [
+          { src: "images/projects/izb-crm/dashboard.webp", caption: "Home: money received this month, what's unpaid, and who is in school today." },
+          { src: "images/projects/izb-crm/student.webp", caption: "A student's fees: the sibling discount, special terms with the director's reason and the early-payment discount, adding up." },
+          { src: "images/projects/izb-crm/month.webp", caption: "The month: each student's price, discounts, what's paid and what's left." },
+          { src: "images/projects/izb-crm/debtors.webp", caption: "Debtors, with the months each one owes and a button that sends Telegram reminders." },
+          { src: "images/projects/izb-crm/journal.webp", caption: "The payments journal, with totals for each way of paying." },
+          { src: "images/projects/izb-crm/prices.webp", caption: "Prices: one standard price, and a class's own price only where it differs." },
+          { src: "images/projects/izb-crm/receipt.webp", caption: "A receipt, ready to print, sign and stamp." },
+          { src: "images/projects/izb-crm/sign-in.webp", caption: "Sign-in in the school's colors, in Uzbek or Russian." },
+        ],
+        phones: [
+          { src: "images/projects/izb-crm/dashboard-phone.webp", caption: "Home on a phone" },
+          { src: "images/projects/izb-crm/student-phone.webp", caption: "A student's fees on a phone" },
+        ],
+      },
+      {
+        type: "text",
+        title: "Built on Unifiedtransform",
+        body: `IZB CRM is built on [Unifiedtransform](https://github.com/changeweb/Unifiedtransform), an open-source school management system released under the [GPL-3.0 license](https://www.gnu.org/licenses/gpl-3.0.html). IZB CRM keeps that license, and its pages credit the original. Classes and sections, teachers and students, timetables, exams and grades, attendance, notices and events come from Unifiedtransform. What I added:
+
+- a dark glass design in the colors of the school's logo
+- Uzbek and Russian on every page, with Uzbek as the default
+- families, prices and discounts, monthly charges, payments, receipts, debtors and the journal
+- director and accountant roles, and permission checks on admin pages
+- a staff page, and money and attendance on the dashboard
+- Telegram messages to parents
+- 29 automated tests, including the discount calculations`,
+      },
+      {
+        type: "steps",
+        title: "Where it stands",
+        columns: 4,
+        items: [
+          { title: "Families, fees and payments", status: "Built", text: "Done and tested on a copy with sample data." },
+          { title: "Ready for the school", status: "Next", tone: "planned", text: "A server with HTTPS and backups, a Laravel upgrade, login lockout and a full audit log, importing students and opening debts from Excel, and a test with the real Telegram bot." },
+          { title: "Finance", status: "Planned", tone: "planned", text: "Excel export, advance payments and refunds, income and expenses, salaries, a daily cash-up, and paying through Click or Payme." },
+          { title: "Parents and lessons", status: "Planned", tone: "planned", text: "Messages to a whole class, balance and grades in the bot, attendance marks for late, excused and sick, and report cards." },
+        ],
+      },
+      {
+        type: "chips",
+        title: "Built with",
+        items: ["Laravel 8", "PHP", "Blade", "Bootstrap 5", "spatie/laravel-permission", "MySQL", "Telegram Bot API", "PHPUnit", "Docker"],
+      },
+    ],
+  },
+
+
+  /* ======================================================================
+     INTERNSHIP PAGE (internship.html)
+     The robotics project on the Projects page links here.
+     - timeline: the cards at the top; `url: "#g1-safety"` jumps to the
+       part of the page with that id
+     - sections: one block per stage of the internship, top to bottom.
+       To add the next week, copy a whole { ... } block and change it.
+       A block can have any of: text, steps, points, callout, flow,
+       documents, videos, media (photos and videos together; add
+       layout: "portrait" for phone-shaped ones), tools, links and note.
+     - status and tone: the colored label. tone "done" is green,
+       tone "progress" is amber.
+     - documents: PDFs go in files/internship, their pictures in
+       images/internship
+     ====================================================================== */
+  internship: {
+    menuLabel: "Robotics internship",
+    eyebrow: "Internship · School of Engineering",
+    title: "Robotics internship",
+    intro: "I'm a robotics intern at the School of Engineering at [New Uzbekistan University](https://newuu.uz/), working with the lab's Unitree G1 humanoid and Go2 quadruped robots. This page collects what I've done so far and the documents I wrote: the task that got me in, a safety guide for the G1, and the sim2real study I'm working on now.",
+    facts: ["Since November 2026", "Junior track", "Unitree G1 EDU · Go2", "Python · MuJoCo"],
+    buttons: [
+      { label: "NewUU Engineering on GitHub", url: "https://github.com/NewUU-engineering", primary: true },
+      { label: "Team docs repository", url: "https://github.com/NewUU-engineering/docs" },
+    ],
+
+    timeline: {
+      title: "On this page",
+      items: [
+        { date: "October 2026", title: "The application task", status: "Done", tone: "done", url: "#application" },
+        { date: "Week 1", title: "A safety guide for the G1", status: "Completed", tone: "done", url: "#g1-safety" },
+        { date: "Week 2", title: "The Go2's sim2real gap", status: "In progress", tone: "progress", url: "#go2-sim2real" },
+      ],
+    },
+
+    sections: [
+      {
+        id: "application",
+        label: "Before the internship · October 2026",
+        title: "The application task",
+        text: `To apply, I completed the junior track's two-part task with the Unitree G1 in the MuJoCo physics simulator. I was new to robotics simulation, so I learned it from the ground up: how a robot's pose is stored as numbers, what a walking policy sees and what it outputs, and how a PD controller turns that output into motor torques. An interview followed, and in November I got my place.`,
+        videos: {
+          items: [
+            {
+              src: "images/internship/g1-arm-bow.mp4",
+              poster: "images/internship/arm-bow-poster.webp",
+              alt: "Simulated Unitree G1 raising its right arm forward, then bowing",
+              label: "Part A · Human motion to robot",
+              title: "A motion from a text prompt, played on the G1",
+              text: `I generated a 5-second motion in UltimateBots Studio from the prompt "raise the right arm to 130 degrees to the front, then bow", worked out what each of the 36 columns in the exported file means, and wrote a Python script that plays it on the G1 in MuJoCo and renders this video.`,
+            },
+            {
+              src: "images/internship/g1-circle-walk.mp4",
+              poster: "images/internship/circle-walk-poster.webp",
+              alt: "Simulated Unitree G1 walking in a circle in MuJoCo, its path drawn in orange around a dotted ideal circle",
+              label: "Part B · Walking policy",
+              title: "Unitree's walking policy, steered into a circle",
+              text: "I ran Unitree's pretrained G1 walking policy in MuJoCo and changed the command it follows from walking straight ahead at 0.5 m/s to keeping that speed while turning at 0.5 rad/s, so the robot walks in a circle. The white dots show the ideal circle, 1 m in radius, and the orange trail shows the path it actually walked.",
+            },
+          ],
+        },
+        links: [
+          { label: "My solution on GitHub →", url: "https://github.com/user-samandar/newuu-robotics-junior-task" },
+          { label: "The task →", url: "https://newuu-engineering.github.io/internship/tasks/junior/" },
+        ],
+      },
+      {
+        id: "g1-safety",
+        label: "Week 1 · November 2026",
+        status: "Completed",
+        tone: "done",
+        title: "A safety guide for the Unitree G1",
+        text: `My first assignment was the safety rules for the lab's Unitree G1 EDU, a humanoid 1.32 m tall that weighs about 35 kg. It has no physical emergency stop button, so the remote controller is the safety system, and its button combinations change between firmware versions. I built the guide around the button label on our own remote and backed the rules with page references to Unitree's official user manual.
+
+The guide is written for interns using the robot for the first time: who does what in a session, every remote command they need, how to start and stop the robot on the hanging frame or from a chair, what to do in an emergency, how to handle the battery, and how to test their own code safely. I also made a five-minute safety briefing and presented it to the team, and the guide became the first pull request merged into the team's documentation repository.`,
+        points: {
+          title: "The rules that matter most",
+          items: [
+            "**L2 + B is the stop.** It puts the robot into damping in every mode, and it's tested with the robot hanging at the start of every session.",
+            "**Never alone.** Two trained people at every session: an operator who never puts the remote down, and a spotter who watches the robot and the room.",
+            "**Start and stop only on the frame or seated.** A standing robot that loses power or goes into damping falls to the ground.",
+            "**Your own code climbs four stages:** simulation, a second simulator, the hanging frame, and only then the floor, with the rope still attached.",
+          ],
+        },
+        documents: {
+          title: "Documents",
+          text: "PDF copies to read or print. The guide, the checklist and the risk assessment are also in the team's docs repository on GitHub.",
+          items: [
+            { image: "images/internship/doc-briefing.webp", label: "Slides · 9 pages", title: "Safety briefing", text: "Five minutes on what everyone must know before the robot is powered on.", url: "files/internship/g1-safety-briefing.pdf" },
+            { image: "images/internship/doc-guide.webp", label: "Guide · 9 pages", title: "Safety guide", text: "Roles, the remote's commands, starting and stopping, emergencies, batteries and testing your own code.", url: "files/internship/g1-safety-guide.pdf" },
+            { image: "images/internship/doc-checklist.webp", label: "Checklist · 2 pages", title: "Inspection checklist", text: "To print for every session: before and after power-on, after the session and after a fall.", url: "files/internship/g1-inspection-checklist.pdf" },
+            { image: "images/internship/doc-risk.webp", label: "Table · 2 pages", title: "Risk assessment", text: "16 hazards, how likely and how severe each one is, and what prevents it.", url: "files/internship/g1-risk-assessment.pdf" },
+          ],
+        },
+        media: {
+          title: "The briefing and the G1 in the lab",
+          layout: "portrait",
+          items: [
+            {
+              image: "images/internship/g1-briefing-talk.webp",
+              alt: "Samandar presenting the safety briefing to the team, with the slide on batteries and hands on screen",
+              label: "The briefing",
+              title: "Presenting the safety briefing",
+              text: "Taking the team through the safety rules. On screen: the slide on batteries and hands.",
+            },
+            {
+              image: "images/internship/g1-team-frame.webp",
+              alt: "The team standing around the G1 as it hangs from the frame, with the operator holding the remote",
+              label: "On the frame",
+              title: "A session on the hanging frame",
+              text: "The G1 hangs from the frame while the operator holds the remote and the rest of the team watches.",
+            },
+            {
+              image: "images/internship/g1-straps.webp",
+              alt: "Close-up of the G1 hanging from two straps clipped near its shoulders",
+              label: "Close up",
+              title: "Hanging from its straps",
+              text: "Two straps clipped near its shoulders hold the G1, so it stays up while it's started, stopped or tested.",
+            },
+            {
+              image: "images/internship/g1-hoist.webp",
+              alt: "The G1 hanging from a mobile frame with a yellow hand winch in the lab",
+              label: "The frame",
+              title: "The hanging frame",
+              text: "A mobile frame with a hand winch lifts the robot for starts, shutdowns and tests.",
+            },
+            {
+              src: "images/internship/g1-floor-test.mp4",
+              poster: "images/internship/g1-floor-test-poster.webp",
+              alt: "The G1 walking and turning on the floor in a supervised test",
+              label: "Floor test",
+              title: "Walking on the floor",
+              text: "The G1 walking and turning in a supervised floor test, in a space approved for walking.",
+            },
+          ],
+        },
+        links: [
+          { label: "The guide on GitHub →", url: "https://github.com/NewUU-engineering/docs/tree/main/safety-guides/unitree-g1" },
+          { label: "Pull request #1 →", url: "https://github.com/NewUU-engineering/docs/pull/1" },
+        ],
+      },
+      {
+        id: "go2-sim2real",
+        label: "Week 2 · 18–26 November 2026",
+        status: "In progress",
+        tone: "progress",
+        title: "Measuring the sim2real gap on the Go2",
+        text: `A walking policy trained in simulation never behaves exactly the same on a real robot, and that difference is called the sim2real gap. Another intern is deploying an RL walking policy on the lab's Go2 quadruped with rl_sar. Our assignment is to measure how far the real robot's behavior is from the simulation, find out where the difference comes from, and recommend what to change in the next round of training.`,
+        steps: {
+          title: "The assignment",
+          items: [
+            { title: "Literature review", text: "How research measures the gap (step and sine tests on a hanging robot, the same command script in simulation and on the robot, replaying the robot's real actions in simulation) and how it reduces it (domain randomization, actuator networks and system identification, latency and sensor-noise modeling, matching PD gains, teacher-student training such as RMA)." },
+            { title: "Prepare in MuJoCo", text: "The test protocol, the command scripts, and the logging and analysis scripts, all ready before the policy runs on the real robot." },
+            { title: "Test on the real Go2", text: "Run the same tests in simulation and on the robot, following the Go2 safety checklist, and compare the two." },
+          ],
+        },
+        points: {
+          title: "Deliverables",
+          items: [
+            "A literature review in the research folder of the team's docs repository, with links to the papers and code",
+            "A test protocol: step and sine tests on each leg with the robot hanging, plus a forward, turn and stop command script",
+            "Logging and analysis scripts that save the same fields in the same format in MuJoCo and on the real robot",
+            "A gap report: a simulation, real and difference table for velocity tracking, joint tracking, step frequency and contact timing, torques and power, and falls, with overlay plots of the joint tests",
+            "An analysis of where the gap comes from (actuators, latency, sensing, contact and friction) and recommendations for the next round of training",
+          ],
+        },
+        callout: {
+          title: "My part",
+          text: `We split the work by test level. I'm taking the **joint level**: step and sine tests on one joint at a time while the robot hangs, so walking and balance don't get in the way. Comparing how much each joint lags, how far it overshoots and how much torque it uses shows how much of the gap comes from the motors and delays. I'm also writing the logging script we both use, and the half of the literature review on measuring the gap at joint level and closing it on the actuator side.
+
+A fellow intern is taking the behavior level, the walking tests themselves, and we write the final report together.`,
+        },
+        flow: {
+          title: "How the joint tests work",
+          items: [
+            { title: "One test script", text: "Step and sine targets, one joint at a time" },
+            [
+              { title: "MuJoCo", text: "Unitree's simulator, which talks to programs like the real Go2 and has a virtual hanging band" },
+              { title: "The real Go2", text: "Hanging, after the Go2 safety checks" },
+            ],
+            { title: "The same log format", text: "Joint positions, velocities and torques, IMU, foot forces and commands" },
+            { title: "Compare", text: "Lag, overshoot, tracking error and torque, joint by joint" },
+          ],
+        },
+        media: {
+          title: "In the lab",
+          layout: "portrait",
+          items: [
+            {
+              image: "images/internship/go2-lab.webp",
+              alt: "The Unitree Go2 lying on the lab floor, with a LiDAR mounted on its back and cables plugged in",
+              label: "The robot",
+              title: "The lab's Go2",
+              text: "Lying down, with an extra LiDAR mounted on its back and the cable that connects it to a laptop.",
+            },
+            {
+              src: "images/internship/go2-laptop.mp4",
+              poster: "images/internship/go2-laptop-poster.webp",
+              alt: "The Go2 standing in the lab, connected by a cable to a laptop that shows the robot's 3D model",
+              label: "The setup",
+              title: "Connected to a laptop",
+              text: "The real Go2 standing in the lab, on a cable to a laptop that shows its model in a 3D view.",
+            },
+            {
+              src: "images/internship/go2-built-in-walk.mp4",
+              poster: "images/internship/go2-built-in-walk-poster.webp",
+              alt: "The Go2 walking on a stone floor, then standing up on its hind legs",
+              label: "Out of the box",
+              title: "Unitree's built-in controller",
+              text: "The Go2 walking, turning and standing up on its hind legs with the controller it comes with. For the joint tests and the RL policy, that controller has to be switched off so the robot takes low-level commands from our code.",
+            },
+          ],
+        },
+        tools: { title: "Tools", items: ["Python", "MuJoCo", "unitree_mujoco", "Unitree SDK 2", "rl_sar", "Linux"] },
+        note: "Results will appear here after the tests on the real robot.",
+      },
+    ],
+  },
+
+
+  /* ======================================================================
+     NEWS PAGE (news.html)
+     Put the newest item at the top. The home page shows the first three.
+     A short item needs only `date` and `text`. A story people can open
+     also has:
+     - id: its address, e.g. news.html#space-fest-2026
+     - title: the headline; `text` is then the short line under it
+     - details: the full story (an empty line starts a new paragraph)
+     - photos: shown when the story is opened. Put the pictures in the
+       images/news folder and list them, e.g.
+       { src: "images/news/space-fest-1.jpg", caption: "Our rocket on the launch pad" },
+     - videos: shown above the photos, each with src, poster (the picture
+       before it plays), title and text. Add videoLayout: "portrait" to
+       the story for videos filmed upright on a phone.
+     - links: sources, such as the event's announcement
+     A short item can have `photos` too: they show beside it, and open
+     full-screen when clicked.
+     ====================================================================== */
+  news: {
+    menuLabel: "News",
+    eyebrow: "Updates",
+    title: "News",
+    intro: "Milestones from my projects, studies and work, newest first. Open a story to read more and see photos.",
+    items: [
+      {
+        id: "techstars-startup-week-2026",
+        date: "November 2026",
+        tag: "Event",
+        title: "Techstars Startup Week in Tashkent",
+        text: "Attended Techstars Startup Week, held 24–26 November at Humo Arena in Tashkent, with around 5,000 participants, 500+ startups and speakers from 23 countries.",
+        details: `I attended **Techstars Startup Week**, held 24–26 November 2026 at Humo Arena in Tashkent. It's the first Techstars Startup Week in Central Asia, organized by Techstars, Uzbekistan's national venture fund UzVC and Hackonnect, together with the Ministry of Economy and Finance, and it brings together around 5,000 participants, more than 500 startups, 200 investors and speakers from 23 countries.
+
+The photos and the video are from the first day, 24 November, and I came away with valuable insights. The panel on industries going through reinvention showed how traditional sectors are becoming tech-driven, the same shift I'm working on in government procurement with [E-Tender AI](e-tender-ai.html). The talk on Constructor Group's mission showed how computing, software and robotics can make education and research more effective. Hearing founders and investors talk about building and growing companies gave me a clearer picture of what it takes to turn a project into a startup.`,
+        videoLayout: "portrait",
+        videos: [
+          {
+            src: "images/news/techstars-opening.mp4",
+            poster: "images/news/techstars-opening-poster.webp",
+            title: "The opening",
+            text: "A look around Humo Arena on the first day.",
+            alt: "Humo Arena during the opening of Techstars Startup Week: the main stage, the crowd and the giant screens",
+          },
+        ],
+        photos: [
+          { src: "images/news/techstars-1.webp", caption: "Me at Techstars Startup Week" },
+          { src: "images/news/techstars-2.webp", caption: "Screens announcing the next sessions around the arena" },
+          { src: "images/news/techstars-3.webp", caption: "A talk on Constructor Group's mission: computing, software and robotics for science and education" },
+          { src: "images/news/techstars-4.webp", caption: "Panel: the industries going through reinvention, from traditional to tech-driven" },
+          { src: "images/news/techstars-5.webp", caption: "The main stage during the panel" },
+          { src: "images/news/techstars-6.webp", caption: "Humo Arena from above" },
+        ],
+        links: [
+          { label: "About the event (The Tech, in Russian)", url: "https://the-tech.kz/?p=45751" },
+        ],
+      },
+      {
+        id: "dobriborsci-lecture",
+        date: "November 2026",
+        tag: "Lecture",
+        title: "Lecture by Prof. Dmitrii Dobriborsci on robotics and reinforcement learning",
+        text: "Attended a lecture by Prof. Dmitrii Dobriborsci, Professor of Autonomous Robotics at Deggendorf Institute of Technology in Germany, on his research in robotics and reinforcement learning.",
+        details: `I attended a lecture by **Prof. Dmitrii Dobriborsci**, Professor of Autonomous Robotics at the Deggendorf Institute of Technology (DIT) in Germany. He explained his research in robotics and reinforcement learning at DIT and shared his insights on how to carry on research in robotics.
+
+Prof. Dobriborsci has taught at DIT's Cham campus since 2023. His research covers autonomous robotics, reinforcement learning and AI-based control systems for robots, including reinforcement learning agents designed to keep a robot stable while they learn. He studied automation and control engineering and intelligent robotics at ITMO University in St. Petersburg, earned his doctorate in adaptive robust control, and previously led an intelligent robotics lab at MISIS in Moscow.`,
+        photos: [
+          // { src: "images/news/lecture-1.jpg", caption: "..." },
+        ],
+        links: [
+          { label: "His Google Scholar profile", url: "https://scholar.google.com/citations?user=XRKhDB8AAAAJ&hl=en" },
+          { label: "DIT announcement of his professorship (in German)", url: "https://www.th-deg.de/de/Presseartikel?id=8323228" },
+          { label: "CALF paper (arXiv, 2024)", url: "https://arxiv.org/abs/2409.09869" },
+        ],
+      },
+      {
+        id: "robotics-internship",
+        date: "November 2026",
+        tag: "Internship",
+        title: "Admitted to the NewUU robotics internship",
+        text: "Got a place in the robotics internship at the School of Engineering at New Uzbekistan University, working with the Unitree G1 humanoid robot.",
+        details: `I've been admitted to the **robotics internship** at the School of Engineering at [New Uzbekistan University](https://newuu.uz/), on the junior track.
+
+To apply, I completed a two-part task in the MuJoCo physics simulator with the **Unitree G1** humanoid robot. In the first part, I generated a human motion from a text prompt ("raise the right arm forward, then bow"), worked out what each column of the exported motion file means, and wrote a Python script that plays the motion on the robot and records it as a video. In the second part, I ran Unitree's pretrained walking policy and changed the speed and turning command it receives, so the robot walks in a circle instead of straight ahead.
+
+I was new to robotics simulation when I started, so I learned it from the ground up: how a robot's pose is stored as numbers, the difference between kinematics and dynamics, and how a walking policy and its motor controllers make the robot move. After the task came an interview, and in November I got my place.
+
+During the internship I'll work on simulation and motion tasks for humanoid robots, ending with hands-on work on the real G1. What I've done so far is on my [internship page](internship.html).`,
+        photos: [
+          // { src: "images/news/internship-1.jpg", caption: "..." },
+        ],
+        links: [
+          { label: "The application task", url: "https://newuu-engineering.github.io/internship/tasks/junior/" },
+        ],
+      },
+      {
+        id: "space-fest-2026",
+        date: "October 2026",
+        tag: "Event",
+        title: "Rocket launch at Space Fest 2026",
+        text: "Took part in the rocket launch at Space Fest 2026, a day of space competitions at New Uzbekistan University for World Space Week.",
+        details: `On 10 October, New Uzbekistan University hosted **Space Fest 2026**, organized by the MUBL Club together with Uzcosmos, Uzbekistan's space agency, to celebrate World Space Week.
+
+Teams of up to five took on five challenges: a hydraulic rocket launch, a Zakovat quiz, a Mars transportation challenge, a debate battle and a CubeSat game. Between rounds there was an art workshop, board games and a live concert from the Music Club.
+
+The rocket launch was the engineering challenge, where teams put their ideas to the test with water-powered rockets. The day ended with an award ceremony in the Conference Hall, where the winners received prizes and certificates from Uzcosmos.`,
+        photos: [
+          // { src: "images/news/space-fest-1.jpg", caption: "..." },
+        ],
+        links: [
+          { label: "MUBL Club announcement", url: "https://t.me/marvelousacosmos/525" },
+          { label: "Uzcosmos post", url: "https://t.me/uzcosmos_official/2938" },
+        ],
+      },
+      {
+        date: "September 2026",
+        text: "Started my second year at **[New Uzbekistan University](https://newuu.uz/)**, now studying Software Engineering.",
+        photos: [{ src: "images/newuu-building.webp", caption: "New Uzbekistan University, Tashkent", alt: "Aerial view of the New Uzbekistan University building among trees in Tashkent" }],
+      },
+      { date: "August 2026", text: "Finished the landing, tender search and AI analysis pages of **E-Tender AI**." },
+      { date: "August 2026", text: "Organized a week-long visit for IZB School's Korean partner school across Namangan, Samarkand and Tashkent." },
+      {
+        id: "harbin-2026",
+        date: "July–August 2026",
+        tag: "Summer school",
+        title: "Summer school at Harbin Institute of Technology",
+        text: "Two weeks at HIT's Global Summer School in Harbin, China, studying intelligent information and communication technology, followed by a few days in Shanghai.",
+        details: `In July I joined the **2026 HIT Global Summer School** at Harbin Institute of Technology, one of China's leading engineering universities. My program, Intelligent Information and Communication Technology, ran from 20 to 31 July at the School of Electronics and Information Engineering and covered 5G and 6G networks, artificial intelligence, edge computing and the Internet of Things.
+
+Along with the lectures, the course included hands-on experiments. The module on LiDAR odometry and sensor fusion for localization connected closely with my interest in autonomous systems.
+
+It was also my first time travelling on my own. After the program I spent a few days exploring Shanghai before flying home in early August.`,
+        photos: [
+          // { src: "images/news/harbin-1.jpg", caption: "..." },
+        ],
+      },
+      { date: "2025", text: "Managed the **Global IWD'25 Techathon in AI**." },
+    ],
+  },
+
+
+  /* ======================================================================
+     CONTACT PAGE (contact.html)
+     Every card has a Copy button. Cards with a `url` also get an Open
+     button and a QR code that people can scan with their phone.
+     - value: what the card shows
+     - copy:  what the Copy button copies, if different from `value`
+     - url:   where the Open button goes; leave it out for IDs with no link
+     - action: the Open button's text
+     - qr: false hides the QR code button
+     - qrData: what the QR code holds, when it isn't the `url` (WeChat)
+     - qrHint: the line under that card's QR code
+     Icons: mail, send, briefcase, code, chat, dumbbell, link, globe
+     ====================================================================== */
+  contact: {
+    menuLabel: "Contact",
+    eyebrow: "Contact",
+    title: "Get in touch",
+    intro: "Questions about a project, a collaboration or an internship? Email is the quickest way to reach me, and you can also find me on the platforms below.",
+
+    // Shows your current local time, so people know when to expect a reply.
+    timeZone: "Asia/Tashkent",
+    timeNote: "in Tashkent (UTC+5)",
+
+    items: [
+      { icon: "mail", label: "Email", value: "samandarkarimov899@gmail.com", url: "mailto:samandarkarimov899@gmail.com", action: "Write an email", note: "The quickest way to reach me." },
+      { icon: "send", label: "Telegram", value: "@krmv_xan", url: "https://t.me/krmv_xan", action: "Open chat", note: "Message me on Telegram." },
+      { icon: "briefcase", label: "LinkedIn", value: "samandar-karimov", copy: "https://www.linkedin.com/in/samandar-karimov", url: "https://www.linkedin.com/in/samandar-karimov", action: "View profile", note: "Connect with me on LinkedIn." },
+      { icon: "code", label: "GitHub", value: "user-samandar", copy: "https://github.com/user-samandar", url: "https://github.com/user-samandar", action: "See profile", note: "My code and repositories." },
+      { icon: "chat", label: "WeChat", value: "Samandarkarimov", qrData: "https://u.wechat.com/kDAtRk0qcTVgBUCeiHBHtyc?s=4", qrHint: "In WeChat, tap + → Scan and point it at this code.", note: "Scan my QR code in WeChat, or copy the ID and add me with + → Add Contacts." },
+      { icon: "dumbbell", label: "1Fit", value: "SamandarKarimov", note: "My username on the 1Fit fitness app." },
+    ],
+
+    qrHint: "Scan with your phone's camera",
+
+    /* MEETING REQUESTS
+       People can ask for a Google Meet call or a coffee. Each request is
+       sent to `endpoint`, the web address your Telegram bot listens on; the
+       bot then messages you. Leave it "" until the bot is ready: until then,
+       people are offered to send the same request by email.
+       Never put the bot's token in this file. Anyone can read it. */
+    requests: {
+      endpoint: "",
+      title: "Book a time",
+      text: "Prefer to talk? Schedule a video call, or meet me for coffee in Tashkent.",
+      success: "Thanks, {name}! I'll get back to you at {contact}.",
+
+      meet: {
+        title: "Schedule a Google Meet",
+        formTitle: "Request a Google Meet call",
+        text: "Tell me what you'd like to discuss and suggest a few times that suit you.",
+        where: "Online",
+        button: "Request a call",
+        topicHint: "For example: a project idea, feedback on E-Tender AI, or an internship",
+        durations: [15, 30, 45, 60], // minutes people can choose from
+        minTimes: 2,                 // how many times people must suggest
+        maxTimes: 5,
+      },
+
+      coffee: {
+        title: "Grab a coffee together",
+        formTitle: "Grab a coffee together",
+        text: "Meet in person. Suggest a place, a time, how long, and what you'd like to talk about.",
+        where: "In person, Tashkent",
+        button: "Suggest a coffee",
+        topicHint: "What would you like to talk about?",
+        placeHint: "A café or area in Tashkent",
+        durations: [30, 45, 60, 90],
+        minTimes: 1,
+        maxTimes: 3,
+      },
+    },
+
+    // The dark banner at the bottom: downloads a contact card (.vcf) with
+    // your name, email and links, ready to save on a phone.
+    saveContact: {
+      title: "Save my contact",
+      text: "Add my email and profiles to your phone's contacts in one tap.",
+      button: "Save contact",
+    },
+  },
+
+
+  /* ======================================================================
+     DONATE PAGE (donate.html), linked from the bottom of every page.
+     People send money to your card with the Click or Payme app.
+     Only the CARD NUMBER goes here. Never add the expiry date, the CVV or
+     SMS codes: nobody needs them to send you money.
+     ====================================================================== */
+  donate: {
+    menuLabel: "Donate",
+    eyebrow: "Support",
+    title: "Support my work",
+    intro: "If my projects have been useful to you, you can buy me a coffee or send any amount with Click or Payme.",
+
+    // "Buy me a coffee": visitors choose how many coffees and see the total,
+    // then send it to your card like any other donation.
+    coffee: {
+      title: "Buy me a coffee",
+      text: "Pick how many coffees, then send the total with Click or Payme.",
+      price: 25000,         // the price of one coffee
+      currency: "so'm",
+      options: [1, 3, 5],   // the choices people see
+    },
+
+    methods: {
+      title: "Donate with Click or Payme",
+      text: "Send any amount to my card from the Click or Payme app.",
+      cardNumber: "9860 1801 0458 4198",                 // your card number, e.g. "8600 1234 5678 9012"
+      cardType: "Humo",                   // "Uzcard" or "Humo"
+      cardName: "Samandar Karimov",   // the name on the card, so people can check it
+      soon: "Card details are coming soon.", // shown while cardNumber is empty
+      apps: [
+        { name: "Click", steps: "Open the Click app, choose a transfer to a card, then paste the card number and the amount." },
+        { name: "Payme", steps: "Open the Payme app, choose a transfer to a card, then paste the card number and the amount." },
+      ],
+    },
+
+    thanks: "Thank you for supporting my work!",
+  },
+
+
+  /* ======================================================================
+     THE "MORE" MENU PAGES
+     Each page has:
+     - menuLabel, menuText, menuIcon: its name, the short line under it and
+       its icon in the More menu. Icons: mountain, run, paddle, dumbbell,
+       book, globe, award, cap, bulb, pen, flask, sparkle, code, camera.
+     - eyebrow, title, intro: the top of the page.
+     - sections: the parts of the page, top to bottom. Each has a `type`:
+         cards      boxes with an icon, photo or video, a title and text
+         countries  countries with their flag, cities and when
+         letters    recommendation letters
+         learning   subjects, and what you learnt from each
+         notes      short posts, newest first
+         gallery    photos that open full-screen
+         text       plain paragraphs (in `body`)
+         screens    screenshots with captions under them; `wide: true`
+                    takes a whole row, and `phones` are phone screenshots
+         flow       boxes joined by arrows, up to four in a row
+         steps      numbered boxes, each with an optional status and tone
+                    ("done" green, "progress" amber, "planned" blue)
+         chips      a row of short labels, such as the tools used
+       and an optional `title` and `text` above it.
+
+     ADD A PAGE OF YOUR OWN
+     1. Copy one of the pages below and give it a new name, for example
+        `volunteering: { ... },`
+     2. Add "volunteering" to moreMenu at the top of this file.
+     3. Copy hobbies.html to volunteering.html and change
+        data-page="hobbies" in it to data-page="volunteering".
+     ====================================================================== */
+
+  /* ---- Hobbies (hobbies.html) ---- */
+  hobbies: {
+    menuLabel: "Hobbies",
+    menuText: "Hiking, running, table tennis and more",
+    menuIcon: "mountain",
+    eyebrow: "Outside work",
+    title: "Hobbies",
+    intro: "What I do when I'm away from the keyboard.",
+    sections: [
+      {
+        type: "cards",
+        // Each card can also have `facts`, for example
+        // facts: [{ label: "Favorite trail", value: "..." }, { label: "Since", value: "2023" }],
+        // and a photo instead of the icon: image: "images/hobbies/hiking.jpg",
+        items: [
+          { icon: "mountain", title: "Hiking", text: "Getting out of the city and onto mountain trails." },
+          { icon: "run", title: "Running", text: "Running to stay fit and clear my head." },
+          { icon: "paddle", title: "Table tennis", text: "Quick rallies with friends." },
+          { icon: "dumbbell", title: "Gym", text: "Regular strength training." },
+          { icon: "book", title: "Reading", text: "Stoic philosophy." },
+        ],
+      },
+      // Photos: put them in images/hobbies and turn this on.
+      // { type: "gallery", title: "Photos", items: [
+      //   { src: "images/hobbies/hike-1.jpg", caption: "..." },
+      // ] },
+    ],
+  },
+
+  /* ---- Countries I've visited (countries.html) ----
+     code: the two-letter country code (UZ, CN, KR, DE, TR...). The name
+     and flag come from it. home: true marks your home country. */
+  countries: {
+    menuLabel: "Countries",
+    menuText: "Where I've been so far",
+    menuIcon: "globe",
+    eyebrow: "Travel",
+    title: "Countries I've visited",
+    intro: "Places I've been, for study and for the joy of it.",
+    sections: [
+      {
+        type: "countries",
+        items: [
+          { code: "UZ", home: true, cities: ["Tashkent", "Namangan"], text: "Home. I'm from Namangan and live in Tashkent, where I study." },
+          {
+            code: "CN",
+            when: "July–August 2026",
+            cities: ["Harbin", "Shanghai"],
+            text: "Two weeks at the HIT Global Summer School in Harbin, then a few days exploring Shanghai. My first trip on my own.",
+            links: [{ label: "The summer school →", url: "news.html#harbin-2026" }],
+          },
+        ],
+      },
+    ],
+  },
+
+  /* ---- People who recommend me (recommendations.html) ----
+     For each letter: put the PDF in files/letters and a picture of its first
+     page in images/letters (or send them to Claude to prepare).
+     Ask the writer before you publish their letter, and black out their
+     phone number, email and signature: anyone can download the files. */
+  recommendations: {
+    menuLabel: "Recommendations",
+    menuText: "Letters from people I've worked with",
+    menuIcon: "award",
+    eyebrow: "Recommendations",
+    title: "People who recommend me",
+    intro: "Letters from teachers and supervisors I've worked with, shared with their permission.",
+    sections: [
+      {
+        type: "letters",
+        empty: "The first letters are on their way.",
+        items: [
+          // {
+          //   name: "Dr. ...",
+          //   role: "... at [New Uzbekistan University](https://newuu.uz/)",
+          //   relation: "My teacher for ...",
+          //   date: "November 2026",
+          //   quote: "One sentence from the letter.",
+          //   url: "files/letters/....pdf",
+          //   image: "images/letters/....webp",
+          // },
+        ],
+      },
+    ],
+  },
+
+  /* ---- Studies (studies.html) ----
+     learnt: a list of what you took away from each subject. */
+  studies: {
+    menuLabel: "Studies",
+    menuText: "What I've learnt, at university and beyond",
+    menuIcon: "cap",
+    eyebrow: "Learning",
+    title: "Studies",
+    intro: "The subjects I've studied, at university and on my own, and what I took away from each.",
+    sections: [
+      {
+        type: "learning",
+        title: "At university",
+        text: "[New Uzbekistan University](https://newuu.uz/), Tashkent. I spent my first year in Applied Mathematics and now study Software Engineering.",
+        groups: [
+          {
+            title: "Year 2 · Software Engineering",
+            status: "In progress",
+            tone: "progress",
+            items: [
+              { title: "Algorithms and Data Structures", when: "Fall 2026" },
+              { title: "Information Systems and Digital Technologies", when: "Fall 2026" },
+              { title: "Data Science Fundamentals", when: "Fall 2026" },
+              { title: "Digital Logic Design", when: "Fall 2026" },
+              { title: "Physics 1", when: "Fall 2026" },
+              {
+                title: "Social and ethical issues in computing",
+                where: "Lecture",
+                learnt: [
+                  "Judging a design decision by moral rules, by its consequences for society, and by the social contract, including laws like GDPR",
+                  "Respecting intellectual property",
+                  "Handling personal data responsibly: collect only what's needed, keep it accurate, be open about it, let people correct it, use it only for its stated purpose, and ask for consent",
+                  "Building security in from the start: least-privilege access, strong passwords and MFA, logging, encryption, and backups with a recovery plan",
+                ],
+              },
+            ],
+          },
+          // {
+          //   title: "Year 1 · Applied Mathematics",
+          //   status: "Completed",
+          //   items: [
+          //     { title: "...", when: "2025–26", learnt: ["..."] },
+          //   ],
+          // },
+        ],
+      },
+      {
+        type: "learning",
+        title: "Outside university",
+        items: [
+          {
+            title: "Robotics simulation",
+            where: "NewUU robotics internship",
+            when: "Since October 2026",
+            learnt: [
+              "How a robot's pose is stored as numbers, and the difference between kinematics and dynamics",
+              "What a walking policy sees and outputs, and how a PD controller turns that output into motor torques",
+              "How research measures and reduces the gap between simulation and the real robot",
+            ],
+            links: [{ label: "Internship page →", url: "internship.html" }],
+          },
+          {
+            title: "Intelligent information and communication technology",
+            where: "HIT Global Summer School, Harbin",
+            when: "July 2026",
+            learnt: [
+              "5G and 6G networks, edge computing and the Internet of Things",
+              "LiDAR odometry and sensor fusion for localization, in hands-on experiments",
+            ],
+            links: [{ label: "The story →", url: "news.html#harbin-2026" }],
+          },
+          {
+            title: "Fine-tuning language models",
+            where: "Building E-Tender AI",
+            when: "2026",
+            learnt: [
+              "Fine-tuning Qwen2.5 with LoRA on 66,000+ scraped tender records",
+              "Serving a model behind a FastAPI backend",
+            ],
+            links: [{ label: "E-Tender AI →", url: "e-tender-ai.html" }],
+          },
+          {
+            title: "Cybersecurity",
+            where: "Self-study",
+            learnt: [
+              "Security tools",
+              "Linux kernel internals",
+              "How malware works, in theory",
+            ],
+          },
+        ],
+      },
+    ],
+  },
+
+  /* ---- Thoughts (thoughts.html) ----
+     Newest first. A short note needs only a date and text; a longer one
+     can add a title, tags, and `more`, which shows after "Read more".
+     Each note gets its own address, like thoughts.html#first-note. */
+  thoughts: {
+    menuLabel: "Thoughts",
+    menuText: "Notes I share freely",
+    menuIcon: "bulb",
+    eyebrow: "Notes",
+    title: "Thoughts",
+    intro: "A place where I share my thoughts freely.",
+    sections: [
+      {
+        type: "notes",
+        empty: "The first notes are on their way.",
+        items: [
+          // {
+          //   id: "first-note",
+          //   date: "24 November 2026",
+          //   title: "...",
+          //   tags: ["Learning"],
+          //   text: `The first paragraph.`,
+          //   more: `The rest, shown after "Read more".`,
+          // },
+        ],
+      },
+    ],
+  },
+
+  /* ---- AI experiments (ai-experiments.html) ----
+     status: "Done" (green) or "In progress" with tone: "progress" (amber).
+     A card can show a video (video + poster) or a picture (image). */
+  experiments: {
+    menuLabel: "AI experiments",
+    menuText: "Things I've tried with AI",
+    menuIcon: "flask",
+    eyebrow: "Experiments",
+    title: "AI experiments",
+    intro: "Experiments with AI models: what I tried, what happened, and what I learnt.",
+    sections: [
+      {
+        type: "cards",
+        columns: 2,
+        items: [
+          {
+            title: "A robot motion from a text prompt",
+            date: "October 2026",
+            status: "Done",
+            video: "images/internship/g1-arm-bow.mp4",
+            poster: "images/internship/arm-bow-poster.webp",
+            alt: "Simulated Unitree G1 raising its right arm forward, then bowing",
+            notes: [
+              { label: "What I tried", text: `Generating a 5-second human motion in UltimateBots Studio from the prompt "raise the right arm to 130 degrees to the front, then bow", and playing it on the Unitree G1 humanoid in the MuJoCo simulator.` },
+              { label: "What happened", text: "Once I'd worked out what each of the 36 columns in the exported file means, my Python script played the motion on the robot and rendered this video." },
+              { label: "What I learnt", text: "How a robot's pose is stored as numbers, and how to map a generated human motion onto a robot's joints." },
+            ],
+            tags: ["Text to motion", "MuJoCo", "Python"],
+            links: [
+              { label: "Internship page →", url: "internship.html#application" },
+              { label: "Code on GitHub →", url: "https://github.com/user-samandar/newuu-robotics-junior-task" },
+            ],
+          },
+          {
+            title: "Steering a learned walking policy",
+            date: "October 2026",
+            status: "Done",
+            video: "images/internship/g1-circle-walk.mp4",
+            poster: "images/internship/circle-walk-poster.webp",
+            alt: "Simulated Unitree G1 walking in a circle in MuJoCo, its path drawn in orange around a dotted ideal circle",
+            notes: [
+              { label: "What I tried", text: "Running Unitree's pretrained G1 walking policy in MuJoCo and changing its command from walking straight ahead at 0.5 m/s to keeping that speed while turning at 0.5 rad/s." },
+              { label: "What happened", text: "The robot walks in a circle. The white dots show the ideal circle, 1 m in radius, and the orange trail the path it actually walked." },
+              { label: "What I learnt", text: "What a walking policy sees and outputs, and how a PD controller turns that output into motor torques." },
+            ],
+            tags: ["Reinforcement learning", "MuJoCo", "Unitree G1"],
+            links: [{ label: "Internship page →", url: "internship.html#application" }],
+          },
+          {
+            title: "Fine-tuning Qwen2.5 for government tenders",
+            date: "2026",
+            status: "In progress",
+            tone: "progress",
+            image: "images/work-1.svg",
+            alt: "Diagram: tender records go into a fine-tuned model that produces a match score",
+            notes: [
+              { label: "What I tried", text: "Fine-tuning a Qwen2.5 model with LoRA on 66,000+ scraped records of Uzbekistan's government tenders." },
+              { label: "What happened", text: "The 1.5B model reached a training loss of 0.36 and summarized tenders through a FastAPI backend. It answered only in English, so the next one, a 3B model in 4 bits, is trained for Uzbek and Russian." },
+            ],
+            tags: ["Qwen2.5", "LoRA", "Hugging Face", "FastAPI"],
+            links: [{ label: "E-Tender AI →", url: "e-tender-ai.html" }],
+          },
+        ],
+      },
+    ],
+  },
+
+};
