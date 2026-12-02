@@ -10,7 +10,7 @@ A static website (plain HTML, CSS and JavaScript): **Home**, **Projects**, **Rob
 | `images/` | Photo, project pictures, internship videos, link-preview card | Add your own files here |
 | `files/` | PDFs people can download (internship documents, CV, certificates) | Add your own files here |
 | `CNAME`, `.nojekyll` | The site's domain for GitHub Pages, and a switch that makes GitHub serve the files as they are | `CNAME`, only if the domain changes |
-| `index.html`, `projects.html`, `e-tender-ai.html`, `izb-crm.html`, `internship.html`, `news.html`, `contact.html`, `donate.html`, `hobbies.html`, `countries.html`, `recommendations.html`, `studies.html`, `thoughts.html`, `ai-experiments.html` | One small file per page | Only `index.html`, if the site's address changes |
+| `index.html`, `projects.html`, `e-tender-ai.html`, `izb-crm.html`, `restaurant-ms.html`, `internship.html`, `news.html`, `contact.html`, `donate.html`, `hobbies.html`, `countries.html`, `recommendations.html`, `studies.html`, `thoughts.html`, `ai-experiments.html` | One small file per page | Only `index.html`, if the site's address changes |
 | `sitemap.xml`, `robots.txt` | Help search engines find the pages | Only if the site's address changes |
 | `assets/style.css`, `assets/site.js` | The design, and the code that builds pages from `content.js` | No |
 | `assets/qrcode.js` | Draws the QR codes on the Contact page (MIT license) | No |
@@ -46,16 +46,19 @@ To add a video, put it in `images/news` too and list it under `videos` with a pi
 
 Photos open full-screen when clicked; visitors can move between them with the arrows, the keyboard or a swipe. Keep each photo under about 500 KB (around 1600 pixels wide is plenty) so the page loads quickly, or send them to Claude to resize. Photos from phones can contain the location where they were taken, so it's worth removing that before publishing.
 
-## The project pages (E-Tender AI and IZB CRM)
+## The project pages (E-Tender AI, IZB CRM and RestaurantMS)
 
-`e-tender-ai.html` and `izb-crm.html` describe each project in full: why it exists, what it does, screenshots, how it works, where it stands and what it's built with. Their cards on the home page and "Read more" on the Projects page open them. They are the `etender` and `izbcrm` blocks in `content.js`, right after the Projects page, and they're built from `sections` like the "More" menu pages. These section types suit projects best:
+`e-tender-ai.html`, `izb-crm.html` and `restaurant-ms.html` describe each project in full: why it exists, what it does, screenshots, how it works, where it stands and what it's built with. "Read more" on the Projects page opens them, and so do the cards on the home page. They are the `etender`, `izbcrm` and `restaurantms` blocks in `content.js`, right after the Projects page, and they're built from `sections` like the "More" menu pages. These section types suit projects best:
 
 - **screens:** screenshots with a caption under each, two in a row. `wide: true` gives one a whole row, and `phones` lists phone screenshots, shown smaller in a row of their own. A click opens them full size.
 - **flow:** boxes joined by arrows (up to four in a row), for how data moves. A step written as a list of boxes shows them together.
 - **steps:** numbered boxes with a colored label: `tone: "done"` is green, `"progress"` amber and `"planned"` blue.
 - **chips:** a row of short labels, such as the tools used.
+- **demo:** a live web app inside the page. It shows a picture (`poster`) with a Start button, and only loads the app (`url`) when the visitor presses it; on a phone the button opens the app in a new tab. RestaurantMS uses it for its web demo, which lives in the RestaurantManagementSystem repository's `docs/` folder and is served by GitHub Pages at `karimov-dev.uz/RestaurantManagementSystem/`.
 
-`description` is the line search engines show for the page. Put screenshots in `images/projects/e-tender-ai` or `images/projects/izb-crm`, around 1440 pixels wide, as `.webp` or `.jpg`. The screenshots there come from copies of both apps running with made-up data: made-up tenders and a demo company in E-Tender AI, and made-up students and parents, with phone numbers that can't exist, in IZB CRM. Keep it that way, and keep server addresses, passwords and links to private repositories off these pages.
+`buttons` puts buttons under a page's title, like *Try the live demo* and *Source code on GitHub* on the RestaurantMS page.
+
+`description` is the line search engines show for the page. Put screenshots in `images/projects/<project>`, around 1440 pixels wide, as `.webp` or `.jpg`. The screenshots there come from copies of both apps running with made-up data: made-up tenders and a demo company in E-Tender AI, and made-up students and parents, with phone numbers that can't exist, in IZB CRM. Keep it that way, and keep server addresses, passwords and links to private repositories off these pages.
 
 To give another project a page: copy one of the two blocks with a new name (say `robotics`), copy `izb-crm.html` to a new file and change its `data-page`, and add the name and file to `FILES` at the top of `assets/site.js` (and to `NAV_PARENT` there, so the menu highlights Projects). Then link to it from the project's card and add it to `sitemap.xml`.
 
