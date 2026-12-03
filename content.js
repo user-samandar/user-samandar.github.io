@@ -159,7 +159,7 @@ var SITE = {
           imageAlt: "Diagram: sensor readings feed a control policy that moves the G1 humanoid and Go2 quadruped, and the robots' movement feeds back to the sensors",
           label: "Robotics · Internship",
           title: "Robotics internship",
-          text: "At [NewUU](https://newuu.uz/)'s School of Engineering: simulating robot motion in MuJoCo and a safety project for the Unitree G1 humanoid and Go2 quadruped.",
+          text: "At [NewUU](https://newuu.uz/)'s School of Engineering: simulating robot motion in MuJoCo, a safety project for the Unitree G1 humanoid and Go2 quadruped, and measuring the Go2's sim2real gap.",
           links: [{ label: "Python · MuJoCo · Unitree G1 and Go2 →", url: "internship.html" }],
         },
       ],
@@ -480,8 +480,9 @@ I started with a foundation in Django and React: sign-in, roles, an audit log an
        part of the page with that id
      - sections: one block per stage of the internship, top to bottom.
        To add the next week, copy a whole { ... } block and change it.
-       A block can have any of: text, steps, points, callout, flow,
-       documents, videos, media (photos and videos together; add
+       A block can have any of: text, steps, callout, flow, points,
+       figures (charts that open full size; wide: true takes a whole
+       row), documents, videos, media (photos and videos together; add
        layout: "portrait" for phone-shaped ones), tools, links and note.
      - status and tone: the colored label. tone "done" is green,
        tone "progress" is amber.
@@ -492,7 +493,7 @@ I started with a foundation in Django and React: sign-in, roles, an audit log an
     menuLabel: "Robotics internship",
     eyebrow: "Internship · School of Engineering",
     title: "Robotics internship",
-    intro: "I'm a robotics intern at the School of Engineering at [New Uzbekistan University](https://newuu.uz/), working with the lab's Unitree G1 humanoid and Go2 quadruped robots. This page collects what I've done so far and the documents I wrote: the task that got me in, a safety guide for the G1, and the sim2real study I'm working on now.",
+    intro: "I'm a robotics intern at the School of Engineering at [New Uzbekistan University](https://newuu.uz/), working with the lab's Unitree G1 humanoid and Go2 quadruped robots. This page collects what I've done so far and the documents I wrote: the task that got me in, a safety guide for the G1, and a study of how differently the Go2 behaves in simulation and in reality.",
     facts: ["Since November 2026", "Junior track", "Unitree G1 EDU · Go2", "Python · MuJoCo"],
     buttons: [
       { label: "NewUU Engineering on GitHub", url: "https://github.com/NewUU-engineering", primary: true },
@@ -504,7 +505,7 @@ I started with a foundation in Django and React: sign-in, roles, an audit log an
       items: [
         { date: "October 2026", title: "The application task", status: "Done", tone: "done", url: "#application" },
         { date: "Week 1", title: "A safety guide for the G1", status: "Completed", tone: "done", url: "#g1-safety" },
-        { date: "Week 2", title: "The Go2's sim2real gap", status: "In progress", tone: "progress", url: "#go2-sim2real" },
+        { date: "Week 2", title: "The Go2's sim2real gap", status: "Completed", tone: "done", url: "#go2-sim2real" },
       ],
     },
 
@@ -616,45 +617,72 @@ The guide is written for interns using the robot for the first time: who does wh
       },
       {
         id: "go2-sim2real",
-        label: "Week 2 · 18–26 November 2026",
-        status: "In progress",
-        tone: "progress",
+        label: "Week 2 · 18 November – 3 December 2026",
+        status: "Completed",
+        tone: "done",
         title: "Measuring the sim2real gap on the Go2",
-        text: `A walking policy trained in simulation never behaves exactly the same on a real robot, and that difference is called the sim2real gap. Another intern is deploying an RL walking policy on the lab's Go2 quadruped with rl_sar. Our assignment is to measure how far the real robot's behavior is from the simulation, find out where the difference comes from, and recommend what to change in the next round of training.`,
+        text: `A walking policy trained in simulation never behaves exactly the same on a real robot, and that difference is called the sim2real gap. The lab's deployment team runs an RL walking policy on its Go2 quadruped with rl_sar. Our assignment was to measure how far the real robot's behavior is from the simulation, find out where the difference comes from, and recommend what to change in the next round of training.
+
+We tested the real Go2 on 30 November, with our mentor supervising and me as the operator. I then analyzed my part and fitted a corrected model of the robot's joints to the measurements. On 3 December I created a team repository on GitHub for the code, logs and analysis of both parts, and added our seven research documents to the team's docs through a pull request, which a mentor merged the same day.`,
         steps: {
-          title: "The assignment",
+          title: "What we did",
           items: [
             { title: "Literature review", text: "How research measures the gap (step and sine tests on a hanging robot, the same command script in simulation and on the robot, replaying the robot's real actions in simulation) and how it reduces it (domain randomization, actuator networks and system identification, latency and sensor-noise modeling, matching PD gains, teacher-student training such as RMA)." },
-            { title: "Prepare in MuJoCo", text: "The test protocol, the command scripts, and the logging and analysis scripts, all ready before the policy runs on the real robot." },
-            { title: "Test on the real Go2", text: "Run the same tests in simulation and on the robot, following the Go2 safety checklist, and compare the two." },
-          ],
-        },
-        points: {
-          title: "Deliverables",
-          items: [
-            "A literature review in the research folder of the team's docs repository, with links to the papers and code",
-            "A test protocol: step and sine tests on each leg with the robot hanging, plus a forward, turn and stop command script",
-            "Logging and analysis scripts that save the same fields in the same format in MuJoCo and on the real robot",
-            "A gap report: a simulation, real and difference table for velocity tracking, joint tracking, step frequency and contact timing, torques and power, and falls, with overlay plots of the joint tests",
-            "An analysis of where the gap comes from (actuators, latency, sensing, contact and friction) and recommendations for the next round of training",
+            { title: "Prepare in simulation", text: "The test protocol, the command scripts, and the logging and analysis scripts, all rehearsed in MuJoCo before the real robot was switched on." },
+            { title: "Robot day, 30 November", text: "My joint tests first: one leg at a time, 73 seconds each, five runs with no stop. Then the walking tests on the floor." },
+            { title: "Analysis", text: "Every real run compared with the simulation, joint by joint, then a corrected joint model fitted to one run and checked on the other four." },
+            { title: "On GitHub", text: "A new team repository with the code, logs and analysis, and the seven research documents, merged into the team's docs." },
           ],
         },
         callout: {
           title: "My part",
-          text: `We split the work by test level. I'm taking the **joint level**: step and sine tests on one joint at a time while the robot hangs, so walking and balance don't get in the way. Comparing how much each joint lags, how far it overshoots and how much torque it uses shows how much of the gap comes from the motors and delays. I'm also writing the logging script we both use, and the half of the literature review on measuring the gap at joint level and closing it on the actuator side.
+          text: `We split the work by test level. I took the **joint level**: step and sine tests on one joint at a time while the robot hangs, so walking and balance don't get in the way. Comparing how much each joint lags, how far it overshoots and how much torque it uses shows how much of the gap comes from the motors and delays. I also wrote the joint tests' logging and analysis scripts and the joint-level half of the literature review.
 
-A fellow intern is taking the behavior level, the walking tests themselves, and we write the final report together.`,
+A fellow intern took the **behavior level**, the walking tests themselves. Her results are in the same set of documents.`,
         },
         flow: {
           title: "How the joint tests work",
           items: [
-            { title: "One test script", text: "Step and sine targets, one joint at a time" },
+            { title: "One test script", text: "Steps and sines, one joint at a time, at the walking policy's gains" },
             [
-              { title: "MuJoCo", text: "Unitree's simulator, which talks to programs like the real Go2 and has a virtual hanging band" },
+              { title: "MuJoCo", text: "Unitree's Go2 model, stepped in time with the commands, its body fixed or hanging" },
               { title: "The real Go2", text: "Hanging, after the Go2 safety checks" },
             ],
             { title: "The same log format", text: "Joint positions, velocities and torques, IMU, foot forces and commands" },
             { title: "Compare", text: "Lag, overshoot, tracking error and torque, joint by joint" },
+            { title: "Fit", text: "A corrected joint model, fitted to one run and checked on the other four" },
+          ],
+        },
+        points: {
+          title: "What the real Go2 showed",
+          items: [
+            "**The simulator models the motors well overall.** On average the simulated and real joint angles differ by 0.3–0.8°, and the communication delay is only about 2 ms.",
+            "**The knees are the biggest gap, on all four legs.** They respond 11–26 ms later than in simulation, most during slow movements, and need 40% more torque. That fits about 2.5 times the model's friction plus a 10 ms lag that only the knees have, likely from the knee's own drive.",
+            "**Hips and thighs are better damped than the model.** After a step they overshoot about half as much (9% instead of 18% for the hips). About a third of the hip difference came from the body swinging on the frame, not from the motors.",
+            "**A corrected joint model closes 40–60% of the gap on every leg.** I fitted the delay, damping, rotor inertia and friction to a single run, and the other four runs improved just as much.",
+            "**For the next round of training:** use the corrected values and randomize around them, and keep the simulated communication delay small (0–5 ms), since the real one is about 2 ms.",
+          ],
+        },
+        figures: {
+          title: "Results",
+          text: "Orange is the real robot, blue is Unitree's model as it comes, and green is my corrected model. Click a chart to see it full size.",
+          items: [
+            {
+              src: "images/internship/go2-overlay-fr.webp",
+              wide: true,
+              alt: "Four line charts for the front-right leg comparing the command, the real robot, Unitree's model and the corrected model in a hip step, a fast hip sine, a knee step and a slow knee sine",
+              caption: "The front-right leg, hip on top and knee below: a step on the left and a sine on the right, with the command dashed. Unitree's model overshoots the hip and moves the knee too early; the corrected model follows the real robot.",
+            },
+            {
+              src: "images/internship/go2-gap-by-model.webp",
+              alt: "Bar chart of the gap between simulated and real joint angles for hip, thigh and knee, for three models",
+              caption: "How far the simulated joint angles are from the real ones, averaged over the four legs (the knee is labeled calf). Letting the model's body hang helps the hips, and the corrected joints cut every gap.",
+            },
+            {
+              src: "images/internship/go2-frequency-response.webp",
+              alt: "Six line charts of amplitude and delay against sine speed for hip, thigh and knee, for the real robot, Unitree's model and the corrected model",
+              caption: "Sine tests at four speeds, averaged over the four legs: how much of the motion each joint makes (top) and how late it is (bottom). At slow speeds the real knee lags up to 26 ms more than the model.",
+            },
           ],
         },
         media: {
@@ -684,10 +712,38 @@ A fellow intern is taking the behavior level, the walking tests themselves, and 
               title: "Unitree's built-in controller",
               text: "The Go2 walking, turning and standing up on its hind legs with the controller it comes with. For the joint tests and the RL policy, that controller has to be switched off so the robot takes low-level commands from our code.",
             },
+            {
+              image: "images/internship/go2-hung-g1-frame.webp",
+              alt: "The Go2 hanging by a red hook from the G1's lifting frame, its legs in the air",
+              label: "Robot day",
+              title: "Hanging from the G1's frame",
+              text: "There was no narrow support at hand, so we hung the Go2 from the G1's lifting frame by its back handle. The body swung during the tests, so I added a hanging version of the simulation to separate that effect from the motors.",
+            },
+            {
+              src: "images/internship/go2-joint-test.mp4",
+              poster: "images/internship/go2-joint-test-poster.webp",
+              alt: "The laptop that runs the joint tests, then the Go2 hanging by a red hook from the G1's frame, then the G1 humanoid sitting on a chair nearby",
+              label: "Robot day",
+              title: "Between two joint tests",
+              text: "The Go2 on the G1's frame just after the front-left leg's test and before the rear-right one, with the G1 sitting on its chair nearby.",
+            },
+            {
+              src: "images/internship/go2-walking-policy.mp4",
+              poster: "images/internship/go2-walking-policy-poster.webp",
+              alt: "The Go2 lying on the lab floor with a blue cable attached, then standing up and stepping",
+              label: "Walking policy",
+              title: "The RL policy in control",
+              text: "The Go2 gets up when the RL walking policy starts, then walks under its control, still on its cable to the laptop. This is the policy whose sim2real gap we measured.",
+            },
           ],
         },
-        tools: { title: "Tools", items: ["Python", "MuJoCo", "unitree_mujoco", "Unitree SDK 2", "rl_sar", "Linux"] },
-        note: "Results will appear here after the tests on the real robot.",
+        tools: { title: "Tools", items: ["Python", "MuJoCo", "unitree_mujoco", "Unitree SDK 2", "rl_sar", "NumPy", "pandas", "Matplotlib", "pytest", "Ubuntu", "Git and GitHub"] },
+        links: [
+          { label: "The research on GitHub →", url: "https://github.com/NewUU-engineering/docs/tree/main/research/go2-sim2real" },
+          { label: "My joint-level report →", url: "https://github.com/NewUU-engineering/docs/blob/main/research/go2-sim2real/07-joint-level-report.md" },
+          { label: "Code, data and analysis →", url: "https://github.com/NewUU-engineering/go2-sim2real" },
+          { label: "Pull request #2 →", url: "https://github.com/NewUU-engineering/docs/pull/2" },
+        ],
       },
     ],
   },
