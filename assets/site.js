@@ -760,15 +760,19 @@
           (it.text ? "<p>" + fmt(it.text) + "</p>" : "") + "</li>";
       }).join("") + "</ol></div>";
     }
-    if (s.points && arr(s.points.items).length) {
-      out += blockStart(s.points) + '<ul class="intern-points">' + arr(s.points.items).map(function (x) { return "<li>" + fmt(x) + "</li>"; }).join("") + "</ul></div>";
-    }
     if (s.callout) {
       out += '<aside class="intern-callout">' + (s.callout.title ? "<h3>" + fmt(s.callout.title) + "</h3>" : "") + paras(s.callout.text) + "</aside>";
     }
     if (s.flow && arr(s.flow.items).length) {
       // A step that is a list of boxes shows them side by side (e.g. simulation and real robot).
       out += blockStart(s.flow) + flowHtml(s.flow.items) + "</div>";
+    }
+    if (s.points && arr(s.points.items).length) {
+      out += blockStart(s.points) + '<ul class="intern-points">' + arr(s.points.items).map(function (x) { return "<li>" + fmt(x) + "</li>"; }).join("") + "</ul></div>";
+    }
+    if (s.figures && arr(s.figures.items).length) {
+      // Charts at their own shape, two in a row (wide: true takes the whole row); a click opens them full size.
+      out += blockStart(s.figures) + SECTION.screens({ items: s.figures.items, noun: "figure" }) + "</div>";
     }
     if (s.documents && arr(s.documents.items).length) {
       out += blockStart(s.documents) + '<div class="doc-grid">' + arr(s.documents.items).map(function (d) {
@@ -792,7 +796,8 @@
       (arr(p.facts).length ? '<div class="pills">' + arr(p.facts).map(function (x) { return "<span>" + fmt(x) + "</span>"; }).join("") + "</div>" : "") +
       buttons(p.buttons) + (p.timeline && arr(p.timeline.items).length ? internTimeline(p.timeline) : "") + "</div></section>";
     var parts = arr(p.sections).map(function (s) { return { id: s.id || slug(s.title), html: internSection(s) }; });
-    return hero + stack(parts, true);
+    var figures = arr(p.sections).some(function (s) { return s.figures && arr(s.figures.items).length; });
+    return hero + stack(parts, true) + (figures ? lightboxHtml() : "");
   };
   function scrollToSection(id) {
     var el = id && document.getElementById(id);
@@ -1395,7 +1400,7 @@
     function shot(it, cls) {
       var cap = plain(it.caption || "");
       n++;
-      return '<figure class="screen' + cls + '"><button type="button" class="gallery__item screen__shot" data-photo="' + esc(asset(it.src)) + '" data-caption="' + esc(cap) + '" aria-label="Open screen ' + n + " of " + total + (cap ? ": " + esc(cap) : "") + '">' +
+      return '<figure class="screen' + cls + '"><button type="button" class="gallery__item screen__shot" data-photo="' + esc(asset(it.src)) + '" data-caption="' + esc(cap) + '" aria-label="Open ' + (s.noun || "screen") + " " + n + " of " + total + (cap ? ": " + esc(cap) : "") + '">' +
         img(it.src, it.alt || cap, "gallery__img") + "</button>" + (it.caption ? "<figcaption>" + fmt(it.caption) + "</figcaption>" : "") + "</figure>";
     }
     return '<div class="gallery screens">' + items.map(function (it) { return shot(it, it.wide ? " screen--wide" : ""); }).join("") +
