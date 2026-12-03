@@ -722,7 +722,7 @@ A fellow intern took the **behavior level**, the walking tests themselves. Her r
             {
               src: "images/internship/go2-joint-test.mp4",
               poster: "images/internship/go2-joint-test-poster.webp",
-              alt: "The Go2 hanging by a red hook from the G1's frame in the lab, then the G1 humanoid sitting on a chair nearby",
+              alt: "The laptop that runs the joint tests, then the Go2 hanging by a red hook from the G1's frame, then the G1 humanoid sitting on a chair nearby",
               label: "Robot day",
               title: "Between two joint tests",
               text: "The Go2 on the G1's frame just after the front-left leg's test and before the rear-right one, with the G1 sitting on its chair nearby.",
