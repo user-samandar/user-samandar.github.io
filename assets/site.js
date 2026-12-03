@@ -36,6 +36,8 @@
     // Project pages, also built from their `sections` in content.js
     etender: "e-tender-ai.html",
     izbcrm: "izb-crm.html",
+    restaurantms: "restaurant-ms.html",
+    tasbih: "tasbih-app.html",
   };
   var DEFAULT_LABELS = {
     home: "Home", projects: "Projects", research: "Research", publications: "Publications", people: "People",
@@ -43,10 +45,10 @@
     teaching: "Teaching", join: "Join the Group", writing: "Writing", letter: "Recommendation Letter",
     course: "Course", article: "Writing", contact: "Contact", donate: "Donate", internship: "Internship",
     hobbies: "Hobbies", countries: "Countries", recommendations: "Recommendations", studies: "Studies",
-    thoughts: "Thoughts", experiments: "AI experiments", etender: "E-Tender AI", izbcrm: "IZB CRM",
+    thoughts: "Thoughts", experiments: "AI experiments", etender: "E-Tender AI", izbcrm: "IZB CRM", restaurantms: "RestaurantMS", tasbih: "Tasbih",
   };
   // Pages that aren't in the menu highlight the menu item they belong to.
-  var NAV_PARENT = { course: "teaching", internship: "projects", etender: "projects", izbcrm: "projects" };
+  var NAV_PARENT = { course: "teaching", internship: "projects", etender: "projects", izbcrm: "projects", restaurantms: "projects", tasbih: "projects" };
   var KEY_BY_FILE = {};
   Object.keys(FILES).forEach(function (k) { KEY_BY_FILE[FILES[k]] = k; });
 
@@ -1238,8 +1240,8 @@
   };
 
   /* ---- Pages built from sections (the "More" menu and project pages) ---- */
-  // Hobbies, Countries, Recommendations, Studies, Thoughts, AI experiments, the E-Tender AI and
-  // IZB CRM pages, and any page you add yourself: each is a list of `sections` in content.js,
+  // Hobbies, Countries, Recommendations, Studies, Thoughts, AI experiments, the E-Tender AI,
+  // IZB CRM, RestaurantMS and Tasbih pages, and any page you add yourself: each is a list of `sections` in content.js,
   // and each section has a `type`.
   var SECTION = {};
   function sectionPage(p) {
@@ -1253,6 +1255,7 @@
     var hero = '<section class="page-hero"><div class="container">' + eyebrow(p.eyebrow) + "<h1>" + fmt(p.title) + "</h1>" +
       (p.intro ? "<p>" + fmt(p.intro) + "</p>" : "") +
       (arr(p.facts).length ? '<div class="pills">' + arr(p.facts).map(function (x) { return "<span>" + fmt(x) + "</span>"; }).join("") + "</div>" : "") +
+      buttons(p.buttons) +
       "</div></section>";
     return hero + stack(parts, true) + (gallery ? lightboxHtml() : "");
   }
@@ -1418,6 +1421,24 @@
 
   // chips: a row of short labels, e.g. the tools a project is built with
   SECTION.chips = function (s) { return arr(s.items).length ? tagList(s.items) : emptyNote(s.empty); };
+
+  // demo: a live web app shown inside the page. Until the visitor presses the button it's only a
+  // picture, so nothing loads before they ask; on a phone the button opens the app in a new tab.
+  SECTION.demo = function (s) {
+    if (!s.url) return emptyNote(s.empty);
+    return '<div class="demo" data-demo="' + esc(s.url) + '" data-demo-name="' + esc(plain(s.name || "the live demo")) + '">' +
+      '<div class="demo__stage">' + (s.poster ? img(s.poster, s.alt || "", "demo__poster") : "") +
+      '<button type="button" class="btn btn--primary demo__start" data-demo-start>' + fmt(s.button || "Start the demo") + "</button></div>" +
+      '<p class="demo__links">' + link(s.url, s.open || "Open it in a new tab ↗") + (s.note ? "<span>" + fmt(s.note) + "</span>" : "") + "</p></div>";
+  };
+  function startDemo(box) {
+    var url = box.getAttribute("data-demo"), name = box.getAttribute("data-demo-name");
+    trackVisit("link", name);
+    if (window.matchMedia("(max-width: 760px)").matches) { window.open(url, "_blank", "noopener"); return; }
+    var stage = box.querySelector(".demo__stage");
+    stage.innerHTML = '<iframe class="demo__frame" src="' + esc(url) + '" title="' + esc(name) + '" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+    box.classList.add("is-live");
+  }
 
   RENDER.missing = function () {
     return '<section class="page-hero"><div class="container"><span class="eyebrow">404</span><h1>Page not found</h1>' +
@@ -1598,6 +1619,11 @@
         });
         filterPublications();
       }
+      // Live demos: into the page on a wide screen, a new tab on a phone; both count as opening it
+      var demoBtn = t.closest && t.closest("[data-demo-start]");
+      if (demoBtn) startDemo(demoBtn.closest(".demo"));
+      var demoLink = t.closest && t.closest(".demo__links a");
+      if (demoLink) trackVisit("link", demoLink.closest(".demo").getAttribute("data-demo-name"));
       // News photos
       var photoBtn = t.closest && t.closest(".gallery__item");
       if (photoBtn) openPhoto(photoBtn);
