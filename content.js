@@ -505,7 +505,7 @@ I started with a foundation in Django and React: sign-in, roles, an audit log an
       items: [
         { date: "October 2026", title: "The application task", status: "Done", tone: "done", url: "#application" },
         { date: "Week 1", title: "A safety guide for the G1", status: "Completed", tone: "done", url: "#g1-safety" },
-        { date: "Week 2", title: "The Go2's sim2real gap", status: "Submitted", tone: "done", url: "#go2-sim2real" },
+        { date: "Week 2", title: "The Go2's sim2real gap", status: "Completed", tone: "done", url: "#go2-sim2real" },
       ],
     },
 
@@ -618,12 +618,12 @@ The guide is written for interns using the robot for the first time: who does wh
       {
         id: "go2-sim2real",
         label: "Week 2 · 18 November – 3 December 2026",
-        status: "Submitted",
+        status: "Completed",
         tone: "done",
         title: "Measuring the sim2real gap on the Go2",
         text: `A walking policy trained in simulation never behaves exactly the same on a real robot, and that difference is called the sim2real gap. The lab's deployment team runs an RL walking policy on its Go2 quadruped with rl_sar. Our assignment was to measure how far the real robot's behavior is from the simulation, find out where the difference comes from, and recommend what to change in the next round of training.
 
-We tested the real Go2 on 30 November, with our mentor supervising and me as the operator. I then analyzed my part and fitted a corrected model of the robot's joints to the measurements. On 3 December I created a team repository on GitHub for the code, logs and analysis of both parts, and opened a pull request that adds our seven research documents to the team's docs.`,
+We tested the real Go2 on 30 November, with our mentor supervising and me as the operator. I then analyzed my part and fitted a corrected model of the robot's joints to the measurements. On 3 December I created a team repository on GitHub for the code, logs and analysis of both parts, and added our seven research documents to the team's docs through a pull request, which a mentor merged the same day.`,
         steps: {
           title: "What we did",
           items: [
@@ -631,7 +631,7 @@ We tested the real Go2 on 30 November, with our mentor supervising and me as the
             { title: "Prepare in simulation", text: "The test protocol, the command scripts, and the logging and analysis scripts, all rehearsed in MuJoCo before the real robot was switched on." },
             { title: "Robot day, 30 November", text: "My joint tests first: one leg at a time, 73 seconds each, five runs with no stop. Then the walking tests on the floor." },
             { title: "Analysis", text: "Every real run compared with the simulation, joint by joint, then a corrected joint model fitted to one run and checked on the other four." },
-            { title: "On GitHub", text: "A new team repository with the code, logs and analysis, and a pull request with the seven research documents." },
+            { title: "On GitHub", text: "A new team repository with the code, logs and analysis, and the seven research documents, merged into the team's docs." },
           ],
         },
         callout: {
@@ -719,15 +719,31 @@ A fellow intern took the **behavior level**, the walking tests themselves. Her r
               title: "Hanging from the G1's frame",
               text: "There was no narrow support at hand, so we hung the Go2 from the G1's lifting frame by its back handle. The body swung during the tests, so I added a hanging version of the simulation to separate that effect from the motors.",
             },
+            {
+              src: "images/internship/go2-joint-test.mp4",
+              poster: "images/internship/go2-joint-test-poster.webp",
+              alt: "The Go2 hanging by a red hook from the G1's frame in the lab, then the G1 humanoid sitting on a chair nearby",
+              label: "Robot day",
+              title: "Between two joint tests",
+              text: "The Go2 on the G1's frame just after the front-left leg's test and before the rear-right one, with the G1 sitting on its chair nearby.",
+            },
+            {
+              src: "images/internship/go2-walking-policy.mp4",
+              poster: "images/internship/go2-walking-policy-poster.webp",
+              alt: "The Go2 lying on the lab floor with a blue cable attached, then standing up and stepping",
+              label: "Walking policy",
+              title: "The RL policy in control",
+              text: "The Go2 gets up when the RL walking policy starts, then walks under its control, still on its cable to the laptop. This is the policy whose sim2real gap we measured.",
+            },
           ],
         },
         tools: { title: "Tools", items: ["Python", "MuJoCo", "unitree_mujoco", "Unitree SDK 2", "rl_sar", "NumPy", "pandas", "Matplotlib", "pytest", "Ubuntu", "Git and GitHub"] },
         links: [
-          { label: "Code, data and analysis on GitHub →", url: "https://github.com/NewUU-engineering/go2-sim2real" },
-          { label: "My joint-level report →", url: "https://github.com/NewUU-engineering/go2-sim2real/blob/main/joint_level/report_joint_level.md" },
+          { label: "The research on GitHub →", url: "https://github.com/NewUU-engineering/docs/tree/main/research/go2-sim2real" },
+          { label: "My joint-level report →", url: "https://github.com/NewUU-engineering/docs/blob/main/research/go2-sim2real/07-joint-level-report.md" },
+          { label: "Code, data and analysis →", url: "https://github.com/NewUU-engineering/go2-sim2real" },
           { label: "Pull request #2 →", url: "https://github.com/NewUU-engineering/docs/pull/2" },
         ],
-        note: "The pull request with our research documents is waiting for the mentors' review.",
       },
     ],
   },
