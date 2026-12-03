@@ -262,6 +262,13 @@ I'm most interested in machine learning, cybersecurity and autonomous systems. L
           text: "A restaurant management system with a workspace for every role: reception, waiter, kitchen, cashier and manager. A JavaFX desktop app (Java 21, MySQL) built by a team of five for a university course, plus a web demo that runs the same rules in the browser.",
           links: [{ label: "Read more →", url: "restaurant-ms.html" }, { label: "Live demo ↗", url: "https://karimov-dev.uz/RestaurantManagementSystem/" }],
         },
+        {
+          id: "tasbih",
+          label: "Mobile app · Group project",
+          title: "Tasbih",
+          text: "A calm, private dhikr counter for iPhone, built in SwiftUI by a team of four for a design course, starting from interviews and a survey. Tap counting with haptics, goals, a phrase library, streaks and a weekly chart, and counting with the volume buttons while the phone is locked, in Uzbek and English. Nothing leaves the phone.",
+          links: [{ label: "Read more →", url: "tasbih-app.html" }],
+        },
       ],
     },
 
@@ -279,7 +286,8 @@ I'm most interested in machine learning, cybersecurity and autonomous systems. L
 
 
   /* ======================================================================
-     PROJECT PAGES (e-tender-ai.html, izb-crm.html, restaurant-ms.html)
+     PROJECT PAGES (e-tender-ai.html, izb-crm.html, restaurant-ms.html,
+     tasbih-app.html)
      A page of its own for a project, linked from its card on the Projects
      page. Built from `sections` like the "More" menu pages (the list of
      section types is above the Hobbies page, further down this file);
@@ -573,6 +581,119 @@ After the course, I finished version 2 in my own copy, working with Claude Code:
         type: "chips",
         title: "Built with",
         items: ["Java 21", "JavaFX 21", "Maven", "MySQL", "MariaDB", "JDBC", "PBKDF2", "IntelliJ IDEA", "HTML, CSS and JavaScript", "Web Crypto API", "GitHub Pages"],
+      },
+    ],
+  },
+
+
+  // Tasbih (tasbih-app.html). The screenshots come from the iOS Simulator, taken by the app's
+  // automatic build on GitHub with demo data. The research personas stay unnamed here.
+  tasbih: {
+    menuLabel: "Tasbih",
+    description: "Tasbih is a calm, private dhikr counter for iPhone, built in SwiftUI by a team of four at New Uzbekistan University, starting from interviews and a survey.",
+    eyebrow: "Project · University group project",
+    title: "Tasbih",
+    intro: "A calm, private dhikr counter for iPhone. Tap a big circle to count, set a goal, pick a phrase from a small library and keep a daily streak, in Uzbek or English, with everything kept on the phone. My team of four built it in SwiftUI for DSG101, a design course at [New Uzbekistan University](https://newuu.uz/), starting from interviews and a survey about how people count.",
+    facts: ["Team of four", "Swift · SwiftUI", "iPhone · iOS 17.5+", "Uzbek and English", "No account, no tracking"],
+    buttons: [
+      { label: "Source code on GitHub", url: "https://github.com/user-samandar/tasbih-app", primary: true },
+    ],
+    sections: [
+      {
+        type: "text",
+        title: "Why we built it",
+        body: `Dhikr is the Muslim practice of repeating short phrases of remembrance, such as Subhanallah, often in sets of 33. Many people count on a tasbih, a string of prayer beads, or on a phone app.
+
+We started by asking people how they count and what gets in the way. Our team interviewed volunteers and ran a Google Forms survey, which I created and analyzed. We turned the answers into five personas, each with their own needs, and every feature in the app answers one of them.`,
+      },
+      {
+        type: "cards",
+        title: "What people asked for",
+        text: "Five personas from our research, and how the app answers each one.",
+        items: [
+          { icon: "sparkle", title: "Calm and fast, with no ads", text: "No ads or pop-ups, an instant response to every tap, a quiet layout and six color themes." },
+          { icon: "check", title: "Their own goals, without lag", text: "Goals of 33, 99, 100, 1,000 or 10,000, or any number up to 100,000. Counting never waits for an animation, so the rhythm doesn't break." },
+          { icon: "globe", title: "Uzbek, and a timer", text: "The whole app switches between Uzbek and English at once, and a timer inside the circle shows how long each round takes." },
+          { icon: "shield", title: "Counting they can trust", text: "Count with the volume buttons while the phone is locked. One press is one count, a reset needs a hold and a confirmation, and every count gets a soft haptic tap." },
+          { icon: "book", title: "Help to keep going", text: "The count is saved with every tap, so nobody loses their place. The library has the phrases with their meaning, and streaks and a weekly chart help build a habit." },
+        ],
+      },
+      {
+        type: "screens",
+        title: "Screens",
+        text: "Real screenshots from Apple's iOS Simulator, taken by the app's automatic build on GitHub with demo data. Click a screen to see it full size.",
+        phones: [
+          { src: "images/projects/tasbih/counter.webp", caption: "Counting: tap the big circle. The ring fills toward the goal, with the round's timer inside." },
+          { src: "images/projects/tasbih/goal-reached.webp", caption: "Goal reached: the round's time and today's total, then start again or pick another zikr." },
+          { src: "images/projects/tasbih/library.webp", caption: "The zikr library: Arabic text, transliteration and meaning. Picking one sets its goal." },
+          { src: "images/projects/tasbih/stats.webp", caption: "Stats: the current and longest streak, today's sessions and a seven-day chart." },
+          { src: "images/projects/tasbih/profile.webp", caption: "Profile: totals, language, the goal grid and the six themes." },
+          { src: "images/projects/tasbih/counting-privacy.webp", caption: "Switches for haptics and screen-off counting, and a reminder that the data stays on the phone." },
+          { src: "images/projects/tasbih/reset.webp", caption: "Hold the circle to reset, then confirm. The unfinished round still goes to the stats." },
+          { src: "images/projects/tasbih/uzbek.webp", caption: "The whole app in Uzbek, with the Sand theme." },
+          { src: "images/projects/tasbih/day-theme.webp", caption: "The light Day theme." },
+        ],
+      },
+      {
+        type: "flow",
+        title: "How a count is saved",
+        text: "A tap and a volume press go through the same counting engine, and every round is saved when it ends, even an unfinished one.",
+        items: [
+          [
+            { title: "Tap", text: "On the big circle" },
+            { title: "Volume button", text: "With the screen locked" },
+          ],
+          { title: "Counting engine", text: "Adds one, gives a haptic tap and saves the count" },
+          { title: "Round ends", text: "Goal reached, a reset, or a new goal or zikr" },
+          { title: "History", text: "The zikr, count and time, kept on the phone" },
+          { title: "Stats", text: "Today's sessions, streaks and a seven-day chart" },
+        ],
+      },
+      {
+        type: "text",
+        title: "How it's built",
+        body: `The app is written in SwiftUI. A few shared models hold its state: the counting engine, the session history, the phrase library, the round timer and screen-off counting. Every screen reads from them, so a count made with a volume button shows up everywhere at once.
+
+- **One tap, one count.** Only the circle counts, and taps closer together than 50 milliseconds count once. A reset needs a 0.7-second hold and a confirmation.
+- **Haptics.** A light tap on every count and a stronger pattern at the goal, through UIKit's feedback generators. They can be turned off.
+- **Screen-off counting.** A one-second silent sound loops so iOS keeps the app running in the background. The app watches the system volume, counts each press and moves the volume back to the middle so both buttons keep working. If a call or an alarm stops the sound, it starts again afterwards.
+- **A timer that stays right.** The round timer works from the clock, so it's correct with the screen off, and it pauses while the app is closed.
+- **Stats from the history:** today's sessions, the current and longest streak, and a seven-day chart drawn with Swift Charts.
+- **Automatic builds.** GitHub Actions builds the app on a Mac for every pull request, so code that doesn't compile shows a red ✗ before anyone merges it. The same build runs the app in the iOS Simulator with demo data and takes the screenshots on this page.`,
+      },
+      {
+        type: "text",
+        title: "Privacy",
+        body: `- Religious practice is personal, so the app keeps only what the stats need, and only on the phone: the current count and goal, the settings and the history of sessions.
+- There's no account, no ads, no analytics and no network code at all.
+- **Clear history**, under Profile, deletes every saved session.
+- The automatic build runs with a read-only token. Only the small step that saves the screenshots can write to the repository.`,
+      },
+      {
+        type: "text",
+        title: "The team",
+        body: `Built by Team 2363 for DSG101 at [New Uzbekistan University](https://newuu.uz/), 2026:
+
+- **Samandar Karimov (me):** created the survey and analyzed the answers; the counting engine, the counter screen, the app's structure and the GitHub repository
+- **Hamidullo Tursunboyev:** interviewed volunteers; the themes, the settings and the shared interface pieces
+- **Nursulton Tursunqulov:** analyzed the problems and proposed solutions; screen-off counting, the zikr library and the two languages
+- **Muhammadaziz Mirzakarimov:** collected data through interviews and surveys; the timer, the session history and stats, the goal-reached screen and the profile
+
+I wrote the app with Claude as a pair programmer, and finished it with Claude Code in December 2026: the counting bugs fixed, the stats and settings completed, and the automatic builds that take the screenshots on this page.`,
+      },
+      {
+        type: "steps",
+        title: "Where it stands",
+        items: [
+          { title: "Research", status: "Done", text: "Interviews, a survey and five personas, turned into the list of features." },
+          { title: "The app", status: "Built", text: "Every feature works in the iOS Simulator, and the app builds automatically on GitHub." },
+          { title: "A real iPhone", status: "Next", tone: "planned", text: "Screen-off counting needs real volume buttons, which the Simulator doesn't have, so it still needs a test on an iPhone. Apple may not accept this technique on the App Store." },
+        ],
+      },
+      {
+        type: "chips",
+        title: "Built with",
+        items: ["Swift", "SwiftUI", "Swift Charts", "UIKit haptics", "AVFoundation", "MediaPlayer", "UserDefaults", "Xcode", "GitHub Actions", "iOS Simulator", "Google Forms"],
       },
     ],
   },

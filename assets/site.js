@@ -37,6 +37,7 @@
     etender: "e-tender-ai.html",
     izbcrm: "izb-crm.html",
     restaurantms: "restaurant-ms.html",
+    tasbih: "tasbih-app.html",
   };
   var DEFAULT_LABELS = {
     home: "Home", projects: "Projects", research: "Research", publications: "Publications", people: "People",
@@ -44,10 +45,10 @@
     teaching: "Teaching", join: "Join the Group", writing: "Writing", letter: "Recommendation Letter",
     course: "Course", article: "Writing", contact: "Contact", donate: "Donate", internship: "Internship",
     hobbies: "Hobbies", countries: "Countries", recommendations: "Recommendations", studies: "Studies",
-    thoughts: "Thoughts", experiments: "AI experiments", etender: "E-Tender AI", izbcrm: "IZB CRM", restaurantms: "RestaurantMS",
+    thoughts: "Thoughts", experiments: "AI experiments", etender: "E-Tender AI", izbcrm: "IZB CRM", restaurantms: "RestaurantMS", tasbih: "Tasbih",
   };
   // Pages that aren't in the menu highlight the menu item they belong to.
-  var NAV_PARENT = { course: "teaching", internship: "projects", etender: "projects", izbcrm: "projects", restaurantms: "projects" };
+  var NAV_PARENT = { course: "teaching", internship: "projects", etender: "projects", izbcrm: "projects", restaurantms: "projects", tasbih: "projects" };
   var KEY_BY_FILE = {};
   Object.keys(FILES).forEach(function (k) { KEY_BY_FILE[FILES[k]] = k; });
 
@@ -1240,7 +1241,7 @@
 
   /* ---- Pages built from sections (the "More" menu and project pages) ---- */
   // Hobbies, Countries, Recommendations, Studies, Thoughts, AI experiments, the E-Tender AI,
-  // IZB CRM and RestaurantMS pages, and any page you add yourself: each is a list of `sections` in content.js,
+  // IZB CRM, RestaurantMS and Tasbih pages, and any page you add yourself: each is a list of `sections` in content.js,
   // and each section has a `type`.
   var SECTION = {};
   function sectionPage(p) {
