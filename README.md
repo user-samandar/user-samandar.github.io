@@ -67,8 +67,9 @@ To give another project a page: copy one of these blocks with a new name (say `r
 `internship.html` tells the story of the robotics internship: the application task, the G1 safety guide and the Go2 sim2real work. The robotics card on the home page and "About the internship" on the Projects page open it. Everything on it is in the `internship` part of `content.js`:
 
 - **timeline:** the cards at the top. A `url` such as `"#g1-safety"` jumps to the part of the page with that `id`.
-- **sections:** one block per stage, top to bottom. To add the next week, copy a whole `{ ... }` block, give it a new `id` and change the text. A block can use any of `text`, `steps`, `points`, `callout`, `flow`, `documents`, `videos`, `media`, `tools`, `links` and `note`; leave out what you don't need.
+- **sections:** one block per stage, top to bottom. To add the next week, copy a whole `{ ... }` block, give it a new `id` and change the text. A block can use any of `text`, `steps`, `callout`, `flow`, `points`, `figures`, `documents`, `videos`, `media`, `tools`, `links` and `note` (they show in that order); leave out what you don't need.
 - **media:** photos and videos side by side. A photo has `image`, a video has `src` and `poster`. Add `layout: "portrait"` for pictures taken upright on a phone, which then show three in a row.
+- **figures:** charts, two in a row at their own shape, each with `src`, `alt` and `caption`; `wide: true` gives one the whole row. A click opens them full size.
 - **status and tone:** the colored label next to a week. `tone: "done"` is green, `tone: "progress"` is amber.
 - **documents:** put the PDF in `files/internship` and a picture of its first page in `images/internship`. PDFs open in a new tab.
 - **videos:** short MP4 clips in `images/internship`, each with a `poster` picture that shows until it plays. Keep each clip under about 2 MB.
