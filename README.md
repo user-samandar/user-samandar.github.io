@@ -211,12 +211,14 @@ Linked from the bottom of every page. Visitors can **buy you a coffee** (they pi
 
 Only the card number goes on the website. Nobody needs the expiry date, the CVV or SMS codes to send you money, so never put those anywhere.
 
-## Add your photo
+## Your photo
 
-1. Copy a square photo (at least 600×600 pixels) into the `images` folder, for example `images/samandar.jpg`.
-2. In `content.js`, change `photo: "images/profile.svg"` to `photo: "images/samandar.jpg"`.
+The photo is `images/samandar.webp`: a 600×600 square cut from a portrait, with the camera details removed. The home page shows it with rounded corners, and Google gets it as your picture. To change it:
 
-File names are case-sensitive once the site is online: `Samandar.JPG` and `samandar.jpg` are different files.
+1. Copy a square photo (at least 600×600 pixels) into the `images` folder, for example `images/samandar-2026.jpg`. Keep your face in the middle.
+2. In `content.js`, change `photo: "images/samandar.webp"` to the new file's name.
+
+File names are case-sensitive once the site is online: `Samandar.JPG` and `samandar.jpg` are different files. Phone and camera photos carry hidden details such as the camera model, the date and sometimes the location; save a copy without them (for example with "Remove properties and personal information" in Windows) before you add it.
 
 Under "Where I study and work" on the Projects page, the two cards show photos of New Uzbekistan University (`images/newuu-building.webp`, also used in the September 2026 news item) and IZB School (`images/izb-school-building.webp`). To change one, put the new picture in `images` and change its `image` under `places` in `content.js`. The cards crop the picture to fit; `focus` picks the part that stays in view, for example `focus: "center top"`.
 
