@@ -213,9 +213,9 @@ Only the card number goes on the website. Nobody needs the expiry date, the CVV 
 
 ## Your photo
 
-The photo is `images/samandar.webp`: a 600×600 square cut from a portrait, with the camera details removed. The home page shows it with rounded corners, and Google gets it as your picture. To change it:
+The photo is `images/samandar.webp`: a 600×750 portrait (4:5, from the top of the head to the chest), with the camera details removed. The home page shows it in a 4:5 frame with rounded corners, and Google gets it as your picture. To change it:
 
-1. Copy a square photo (at least 600×600 pixels) into the `images` folder, for example `images/samandar-2026.jpg`. Keep your face in the middle.
+1. Copy a photo in the same 4:5 shape (at least 600×750 pixels) into the `images` folder, for example `images/samandar-2026.jpg`. A photo of another shape is cropped to fit, so keep your face in the middle.
 2. In `content.js`, change `photo: "images/samandar.webp"` to the new file's name.
 
 File names are case-sensitive once the site is online: `Samandar.JPG` and `samandar.jpg` are different files. Phone and camera photos carry hidden details such as the camera model, the date and sometimes the location; save a copy without them (for example with "Remove properties and personal information" in Windows) before you add it.
