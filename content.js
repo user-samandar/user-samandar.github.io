@@ -34,7 +34,7 @@ var SITE = {
   description: "Software Engineering student at New Uzbekistan University and founder of E-Tender AI, building practical AI and software in Uzbekistan.",
   email: "samandarkarimov899@gmail.com",
   location: "Tashkent, Uzbekistan",    // shown in the footer
-  photo: "images/profile.svg",         // put your photo in the images folder, e.g. "images/samandar.jpg"
+  photo: "images/samandar.webp",       // a portrait photo (3:4) in the images folder (see README, "Your photo")
 
   // The website's address once it is online. Used by Google (see README).
   url: "https://karimov-dev.uz/",
