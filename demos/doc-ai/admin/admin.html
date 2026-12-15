@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Umumiy holat · Doc AI</title>
+  <link rel="stylesheet" href="../static/app.css">
+  <link rel="icon" href="../static/icon.svg" type="image/svg+xml">
+</head>
+<body class="wide"><div id="demo-bar" style="position:sticky;top:0;z-index:9;background:#0a564f;color:#fff;font:600 13px/1.4 system-ui,sans-serif;padding:.5rem 1rem;display:flex;gap:.5rem 1rem;flex-wrap:wrap;align-items:center;justify-content:space-between">
+<span>Demo · Admin · made-up data · read-only</span><span><a href="../index.html" style="color:#bfe9e3">Switch role</a></span></div>
+<div id="demo-note" role="status" hidden style="position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:10;background:#12262b;color:#fff;font:500 14px/1.4 system-ui,sans-serif;padding:.7rem 1rem;border-radius:10px;max-width:90vw">This is a read-only demo: nothing is saved or sent here.</div>
+<script>(function(){var n=document.getElementById("demo-note"),t;function show(e){e.preventDefault();n.hidden=false;clearTimeout(t);t=setTimeout(function(){n.hidden=true},2600)}
+document.addEventListener("submit",function(e){var f=e.target;if(f.hasAttribute("data-demo-go")){e.preventDefault();location.href=f.getAttribute("action");return}show(e)},true);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-demo-off]");if(a)show(e)},true)})();</script>
+  <a class="skip" href="#main">Asosiy qismga oʻtish</a>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="admin.html"><span class="mark" aria-hidden="true"></span>Doc AI</a>
+      <nav class="top-nav" aria-label="Doc AI">
+        
+          
+            <a href="admin.html" aria-current="page">Umumiy holat</a>
+          
+            <a href="admin-clinics.html" >Klinikalar</a>
+          
+            <a href="admin-accounts.html" >Xodimlar</a>
+          
+            <a href="admin-audit.html" >Amallar jurnali</a>
+          
+        
+      </nav>
+      <div class="top-end">
+        <form method="post" action="#" class="langs">
+          
+          <input type="hidden" name="back" value="/admin">
+          
+            <button name="lang" value="uz" aria-pressed="true" lang="uz">Oʻzbekcha</button>
+          
+            <button name="lang" value="uz_cyrl"  lang="uz">Ўзбекча</button>
+          
+            <button name="lang" value="ru"  lang="ru">Русский</button>
+          
+        </form>
+        
+          <form method="get" action="../index.html" data-demo-go="1">
+            
+            <button class="link">Chiqish</button>
+          </form>
+        
+      </div>
+    </div>
+  </header>
+  <p class="strip">Namoyish rejimi: klinikalar va bemorlar oʻylab topilgan.</p>
+  <main id="main">
+    
+    
+    
+<h1>Umumiy holat</h1>
+<p class="muted">Bu yerda faqat sonlar. Shikoyatlar matni va telefonlar bosh maʼmurga koʻrinmaydi.</p>
+<ul class="stats">
+  <li><span>Bemorlar</span><strong>7</strong></li><li><span>Shikoyatlar</span><strong>7</strong></li><li><span>Yozilishlar</span><strong>6</strong></li><li><span>Faol klinikalar</span><strong>4</strong></li>
+</ul>
+<div class="split">
+  <section>
+    <h2>Shoshilinchlik boʻyicha</h2>
+    <dl class="facts"><dt>shoshilinch (103)</dt><dd>1</dd><dt>rejali</dt><dd>5</dd><dt>1–3 kun ichida</dt><dd>1</dd></dl>
+    <h2>Yozilishlar holati</h2>
+    <dl class="facts"><dt>yakunlangan</dt><dd>2</dd><dt>tasdiqlangan</dt><dd>1</dd><dt>koʻrib chiqilmoqda</dt><dd>2</dd><dt>vaqt taklif qilingan</dt><dd>1</dd></dl>
+  </section>
+  <section>
+    <h2>Haqiqiy bemorlarga tayyorlik</h2>
+    <ul class="ticks crosses"><li>protocol dental@v1 is &#39;draft&#39;: a doctor must review it</li><li>protocol fever@v1 is &#39;draft&#39;: a doctor must review it</li><li>protocol general@v1 is &#39;draft&#39;: a doctor must review it</li><li>the red-flag rules are not approved by a doctor (triage/red_flags.py)</li><li>4 demo clinics are active: deactivate them</li><li>SQLite is for development: use PostgreSQL on a server in Uzbekistan</li></ul>
+    
+    <h2>Savollar toʻplamlari</h2>
+    <table class="table">
+      <thead><tr><th></th><th>Versiya</th><th>Holati</th><th>Tekshirgan shifokor</th></tr></thead>
+      <tbody>
+        <tr><td>Tish yoki milk</td><td>1</td>
+          <td><span class="tag warn">qoralama</span></td>
+          <td>—</td></tr>
+      
+        <tr><td>Isitma (harorat)</td><td>1</td>
+          <td><span class="tag warn">qoralama</span></td>
+          <td>—</td></tr>
+      
+        <tr><td>Boshqa muammo</td><td>1</td>
+          <td><span class="tag warn">qoralama</span></td>
+          <td>—</td></tr>
+      </tbody>
+    </table>
+    <p>Sunʼiy intellekt: oʻchirilgan: faqat qoidalar</p>
+  </section>
+</div>
+
+  </main>
+  <footer class="foot">Doc AI tashxis qoʻymaydi va dori tavsiya qilmaydi. Hayot uchun xavf boʻlsa, 103 yoki 112 raqamiga qoʻngʻiroq qiling.</footer>
+  
+</body>
+</html>

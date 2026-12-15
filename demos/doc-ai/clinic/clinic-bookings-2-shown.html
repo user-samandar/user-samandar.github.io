@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Soʻrov №2 · Doc AI</title>
+  <link rel="stylesheet" href="../static/app.css">
+  <link rel="icon" href="../static/icon.svg" type="image/svg+xml">
+</head>
+<body class="wide"><div id="demo-bar" style="position:sticky;top:0;z-index:9;background:#0a564f;color:#fff;font:600 13px/1.4 system-ui,sans-serif;padding:.5rem 1rem;display:flex;gap:.5rem 1rem;flex-wrap:wrap;align-items:center;justify-content:space-between">
+<span>Demo · Clinic administrator · made-up data · read-only</span><span><a href="../index.html" style="color:#bfe9e3">Switch role</a></span></div>
+<div id="demo-note" role="status" hidden style="position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:10;background:#12262b;color:#fff;font:500 14px/1.4 system-ui,sans-serif;padding:.7rem 1rem;border-radius:10px;max-width:90vw">This is a read-only demo: nothing is saved or sent here.</div>
+<script>(function(){var n=document.getElementById("demo-note"),t;function show(e){e.preventDefault();n.hidden=false;clearTimeout(t);t=setTimeout(function(){n.hidden=true},2600)}
+document.addEventListener("submit",function(e){var f=e.target;if(f.hasAttribute("data-demo-go")){e.preventDefault();location.href=f.getAttribute("action");return}show(e)},true);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-demo-off]");if(a)show(e)},true)})();</script>
+  <a class="skip" href="#main">Asosiy qismga oʻtish</a>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="clinic.html"><span class="mark" aria-hidden="true"></span>Doc AI</a>
+      <nav class="top-nav" aria-label="Doc AI">
+        
+          
+            <a href="clinic.html" >Soʻrovlar</a>
+          
+            <a href="clinic-schedule.html" >Kun jadvali</a>
+          
+            <a href="clinic-page.html" >Klinika sahifasi</a>
+          
+            <a href="clinic-report.html" >Hisobot</a>
+          
+        
+      </nav>
+      <div class="top-end">
+        <form method="post" action="#" class="langs">
+          
+          <input type="hidden" name="back" value="/clinic/bookings/2/reveal">
+          
+            <button name="lang" value="uz" aria-pressed="true" lang="uz">Oʻzbekcha</button>
+          
+            <button name="lang" value="uz_cyrl"  lang="uz">Ўзбекча</button>
+          
+            <button name="lang" value="ru"  lang="ru">Русский</button>
+          
+        </form>
+        
+          <form method="get" action="../index.html" data-demo-go="1">
+            
+            <button class="link">Chiqish</button>
+          </form>
+        
+      </div>
+    </div>
+  </header>
+  <p class="strip">Namoyish rejimi: klinikalar va bemorlar oʻylab topilgan.</p>
+  <main id="main">
+    
+    
+    
+<p><a href="clinic.html">← Soʻrovlar</a></p>
+<h1>Soʻrov №2</h1>
+<div class="split">
+  <section>
+    <dl class="facts">
+      <dt>Holati</dt><dd>tasdiqlangan · 16.12 16:00</dd>
+      <dt>Shoshilinchlik</dt><dd>rejali</dd>
+      <dt>Mutaxassis</dt><dd>stomatolog</dd>
+      <dt>Bemor</dt><dd>41 yosh, ayol</dd>
+      <dt>Qulay vaqt</dt><dd>Ertaga</dd>
+      <dt>Klinika</dt><dd>Demo Dental Chilonzor</dd>
+      <dt>Telefon</dt><dd>+998000000000</dd>
+      <dt>Kelgan vaqti</dt><dd>15.12 13:57</dd>
+    </dl>
+    <section class="soft">
+      <h2>Telefon va xulosa</h2>
+      
+        <p>Shikoyat: Milkim shishgan va qonayapti, bir haftadan beri</p><p>Bemor: 41 yosh, ayol</p><p>Asosiy muammo nima? Koʻrik yoki tish tozalash</p><p>Shoshilinchlik: rejali</p><p>Mutaxassis: stomatolog</p><p>Usul: faqat qoidalar (dental@v1)</p>
+        
+      
+    </section>
+  </section>
+  <section>
+    
+    
+    <h2>Qabuldan soʻng</h2>
+    <form method="post" action="#" class="actions">
+      
+      <button class="btn primary" name="came" value="1">Bemor keldi</button>
+      <button class="btn" name="came" value="0">Kelmadi</button>
+    </form>
+    
+    
+    <details class="quiet">
+      <summary>Rad etish</summary>
+      <form method="post" action="#" class="form">
+        
+        <label>Sabab (bemor koʻradi)
+          <input name="reason" maxlength="500"></label>
+        <button class="btn danger">Rad etish</button>
+      </form>
+    </details>
+    
+  </section>
+</div>
+
+  </main>
+  <footer class="foot">Doc AI tashxis qoʻymaydi va dori tavsiya qilmaydi. Hayot uchun xavf boʻlsa, 103 yoki 112 raqamiga qoʻngʻiroq qiling.</footer>
+  
+</body>
+</html>

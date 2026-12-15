@@ -10,7 +10,7 @@ A static website (plain HTML, CSS and JavaScript): **Home**, **Projects**, **Rob
 | `images/` | Photo, project pictures, internship videos, link-preview card | Add your own files here |
 | `files/` | PDFs people can download (internship documents, CV, certificates) | Add your own files here |
 | `CNAME`, `.nojekyll` | The site's domain for GitHub Pages, and a switch that makes GitHub serve the files as they are | `CNAME`, only if the domain changes |
-| `index.html`, `projects.html`, `e-tender-ai.html`, `izb-crm.html`, `restaurant-ms.html`, `tasbih-app.html`, `internship.html`, `news.html`, `contact.html`, `donate.html`, `hobbies.html`, `countries.html`, `recommendations.html`, `studies.html`, `thoughts.html`, `ai-experiments.html` | One small file per page | Only `index.html`, if the site's address changes |
+| `index.html`, `projects.html`, `e-tender-ai.html`, `doc-ai.html`, `izb-crm.html`, `restaurant-ms.html`, `tasbih-app.html`, `internship.html`, `news.html`, `contact.html`, `donate.html`, `hobbies.html`, `countries.html`, `recommendations.html`, `studies.html`, `thoughts.html`, `ai-experiments.html` | One small file per page | Only `index.html`, if the site's address changes |
 | `sitemap.xml`, `robots.txt` | Help search engines find the pages | Only if the site's address changes |
 | `assets/style.css`, `assets/site.js` | The design, and the code that builds pages from `content.js` | No |
 | `assets/qrcode.js` | Draws the QR codes on the Contact page (MIT license) | No |
@@ -56,9 +56,17 @@ python tools/build_demo.py path/to/user-samandar.github.io/demos/e-tender-ai
 
 and commit the result here. `robots.txt` keeps the folder out of search results.
 
+## The Doc AI demo (`demos/doc-ai/`)
+
+The "Try it" block on `doc-ai.html` opens `demos/doc-ai/`: saved, read-only copies of the web platform's pages for four roles (patient, clinic administrator, operator, admin), with made-up clinics and patients. The patient's part is one recorded story. Don't edit these files by hand. To refresh them, run in the `doc-ai` repository, into an empty folder, and copy the result here:
+
+```
+python tools/build_demo.py path/to/new-folder
+```
+
 ## The project pages (E-Tender AI, IZB CRM, RestaurantMS and Tasbih)
 
-`e-tender-ai.html`, `izb-crm.html`, `restaurant-ms.html` and `tasbih-app.html` describe each project in full: why it exists, what it does, screenshots, how it works, where it stands and what it's built with. "Read more" on the Projects page opens them, and so do the cards on the home page. They are the `etender`, `izbcrm`, `restaurantms` and `tasbih` blocks in `content.js`, right after the Projects page, and they're built from `sections` like the "More" menu pages. These section types suit projects best:
+`e-tender-ai.html`, `doc-ai.html`, `izb-crm.html`, `restaurant-ms.html` and `tasbih-app.html` describe each project in full: why it exists, what it does, screenshots, how it works, where it stands and what it's built with. "Read more" on the Projects page opens them, and so do the cards on the home page. They are the `etender`, `docai`, `izbcrm`, `restaurantms` and `tasbih` blocks in `content.js`, right after the Projects page, and they're built from `sections` like the "More" menu pages. These section types suit projects best:
 
 - **screens:** screenshots with a caption under each, two in a row. `wide: true` gives one a whole row, and `phones` lists phone screenshots, shown smaller in a row of their own (the Tasbih page has only `phones`). A click opens them full size.
 - **flow:** boxes joined by arrows (up to four in a row), for how data moves. A step written as a list of boxes shows them together.
