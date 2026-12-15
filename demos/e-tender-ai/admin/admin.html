@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Boshqaruv paneli · E-Tender AI</title>
+  <meta name="description" content="E-Tender AI etender.uzex.uz dagi tenderlarni kuzatib boradi, kompaniyangizga mosini topadi, oddiy tilda tushuntiradi va muddat o&#39;tib ketmasidan Telegram orqali xabar beradi.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/app.css">
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+</head>
+<body><div id="demo-bar" style="position:sticky;top:0;z-index:999;background:#101b32;color:#fff;font:600 13px/1.4 Inter,system-ui,sans-serif;padding:.5rem 1rem;display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;justify-content:space-between">
+<span>Demo · Admin · made-up data · read-only</span><a href="../index.html" style="color:#9fc0ff">Switch role</a></div>
+<div id="demo-note" role="status" hidden style="position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:1000;background:#101b32;color:#fff;font:500 14px/1.4 Inter,system-ui,sans-serif;padding:.7rem 1rem;border-radius:10px;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.25)">This is a read-only demo: nothing is saved or sent here.</div>
+<script>(function(){var n=document.getElementById("demo-note"),t;function show(e){e.preventDefault();n.hidden=false;clearTimeout(t);t=setTimeout(function(){n.hidden=true},2600)}
+document.addEventListener("submit",function(e){var f=e.target;if(f.getAttribute("action")==="../index.html")return;show(e)},true);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-demo-off]");if(a)show(e)},true)})();</script>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="nav__brand" href="app.html"><span class="nav__mark" aria-hidden="true" translate="no">ET</span>E-Tender AI</a>
+      <nav class="nav__links" aria-label="E-Tender AI">
+        
+          
+          
+          
+            <a href="app.html" >Tenderlar</a>
+          
+            <a href="app-board.html" >Mening tenderlarim</a>
+          
+            <a href="app-documents.html" >Hujjatlar</a>
+          
+            <a href="app-settings.html" >Sozlamalar</a>
+          
+          <a href="admin.html" aria-current="page">Boshqaruv</a>
+          <form method="get" action="../index.html">
+            <input type="hidden" name="csrf_token" value="">
+            <button class="link-button" type="submit">Chiqish</button>
+          </form>
+        
+        <span class="lang-switch" translate="no" role="group" aria-label="Til">
+          
+            <a href="#" data-demo-off="1" lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a>
+          
+            <a href="#" data-demo-off="1" lang="uz-Cyrl" title="Ўзбекча" >ЎЗ</a>
+          
+            <a href="#" data-demo-off="1" lang="ru" title="Русский" >RU</a>
+          
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<section class="page-hero">
+  <div class="container">
+    <h1>Boshqaruv paneli</h1>
+    <p>Xizmat holati va mijozlar.</p>
+    <nav class="actions" style="margin-top:1rem" aria-label="Boshqaruv paneli">
+  <a class="btn btn--small btn--primary" href="admin.html">Umumiy holat</a>
+  <a class="btn btn--small " href="admin-users.html">Foydalanuvchilar</a>
+  <a class="btn btn--small " href="admin-requests.html">So&#39;rovlar</a>
+  <a class="btn btn--small " href="admin-finance.html">Kafolat va kredit</a>
+  <a class="btn btn--small " href="admin-followup.html">Mijozlar bilan aloqa</a>
+  <a class="btn btn--small " href="admin-channels.html">Telegram kanal</a>
+</nav>
+  </div>
+</section>
+<section class="page-body">
+  <div class="container">
+    
+    
+    
+    <div class="alert alert--info" role="status" style="margin-bottom:1rem"><strong>Yangi so&#39;rovlar: 1</strong> <a href="admin-requests.html">Ko&#39;rish →</a></div>
+
+    <div class="stat-grid">
+      <div class="stat"><strong>40</strong><span>Bazadagi tenderlar</span></div>
+      <div class="stat"><strong>24</strong><span>Ochiq tenderlar</span></div>
+      <div class="stat"><strong>3</strong><span>Faol obunachilar · shundan to&#39;lovli: 3</span></div>
+      <div class="stat"><strong>5</strong><span>Foydalanuvchilar · Telegram ulanganlar: 0 · botda so&#39;z kuzatayotganlar: 0</span></div>
+    </div>
+
+    <div class="detail-grid" style="margin-top:1.2rem">
+      <div>
+        <div class="panel">
+          <h2>Tizim holati</h2>
+          <ul class="checklist">
+            
+            <li><span>Tenderlar bazasi</span><span class="badge badge--ok">Ishlayapti</span></li>
+            
+            <li><span>Oxirgi yangilanish<br><span class="muted small">15.12.2026 13:14 · 1 daqiqa oldin</span></span><span class="badge badge--ok">Yangi</span></li>
+            
+            <li><span>Telegram xabarnomalari<br><span class="muted small">Oxirgi signal: —</span></span><span class="badge badge--danger">To&#39;xtagan — worker&#39;ni qayta ishga tushiring</span></li>
+            
+            <li><span>Tenderlarni yuklash (har soat)</span><span class="badge badge--expired">Hali ishlamagan</span></li>
+            
+            <li><span>Zaxira nusxa (har kuni)<br><span class="muted small">— · — · backups</span></span><span class="badge badge--danger">Hali yo&#39;q</span></li>
+            
+            <li><span>Telegram bot</span><span class="badge badge--expired">Sozlanmagan</span></li>
+            
+            <li><span>AI (Claude)</span><span class="badge badge--expired">Sozlanmagan</span></li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h2>Yangi foydalanuvchilar</h2>
+          <ul class="checklist">
+            
+            
+            <li><span><strong>Namuna Qurilish Servis</strong> · +998900000009<br><span class="muted small">Namuna Qurilish Servis MChJ · 15.12.2026 13:14</span></span><span class="badge badge--info">Sinov muddati</span></li>
+            
+            
+            <li><span><strong>Demo admin</strong> · demo-admin@etender.demo<br><span class="muted small">E-Tender AI (demo) · 15.12.2026 13:14</span></span><span class="badge badge--ok">Biznes · 15.12.2027 gacha</span></li>
+            
+            
+            <li><span><strong>Demo buyurtmachi</strong> · demo-buyer@etender.demo<br><span class="muted small">Kompaniya kiritilmagan · 15.12.2026 13:14</span></span><span class="badge badge--info">Bepul</span></li>
+            
+            
+            <li><span><strong>Demo vositachi</strong> · demo-intermediary@etender.demo<br><span class="muted small">Demo vositachi · 15.12.2026 13:14</span></span><span class="badge badge--ok">Biznes · 15.12.2027 gacha</span></li>
+            
+            
+            <li><span><strong>Demo sotuvchi</strong> · demo-seller@etender.demo<br><span class="muted small">Demo Savdo MChJ · 15.12.2026 13:14</span></span><span class="badge badge--ok">Biznes · 15.12.2027 gacha</span></li>
+            
+          </ul>
+          <a class="text-link" href="admin-users.html">Barcha foydalanuvchilar →</a>
+        </div>
+      </div>
+
+      <aside>
+        <div class="panel">
+          <h2>So&#39;nggi 7 kun</h2>
+          <dl class="facts">
+            <dt>Yangi ro&#39;yxatdan o&#39;tganlar</dt><dd>5</dd>
+            <dt>Doskaga qo&#39;shilgan tenderlar</dt><dd>9</dd>
+            <dt>Tenderlar haqida yuborilgan xabarlar</dt><dd>0</dd>
+            <dt>Yuborilgan eslatmalar</dt><dd>0</dd>
+            <dt>Hamkorlarga yuborilgan tenderlar</dt><dd>0</dd>
+            <dt>Yozilgan natijalar (yutildi/yutqazildi)</dt><dd>1</dd>
+            <dt>Arizani tayyorlash so&#39;rovlari</dt><dd>1</dd>
+            <dt>Taklif bilan kelib, to&#39;lov qilganlar</dt><dd>0</dd>
+          </dl>
+        </div>
+        <div class="panel">
+          <h2>Tenderlarni qayta yuklash</h2>
+          <p class="muted small" style="margin-top:0">Odatda bu soatiga bir marta avtomatik bo&#39;ladi. Yangi ma&#39;lumotni darhol ko&#39;rsatish uchun bosing.</p>
+          <form method="post" action="#" data-confirm="Tenderlar bazasini hozir qayta yuklaysizmi? Bu bir necha soniya oladi.">
+            <input type="hidden" name="csrf_token" value="">
+            <button class="btn btn--block" type="submit">Tenderlarni qayta yuklash</button>
+          </form>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <div>
+        <span>© 2026 E-Tender AI · Toshkent, O&#39;zbekiston</span>
+        <p>E-Tender AI mustaqil xizmat. UZEX va etender.uzex.uz bilan bog&#39;liq emas.</p>
+      </div>
+      <div class="footer-links">
+        <a href="guide.html">Birinchi tender qo&#39;llanmasi</a>
+        <a href="terms.html">Foydalanish shartlari</a><a href="privacy.html">Maxfiylik siyosati</a>
+        
+        <a href="app.html">Kabinet</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/js/app.js" defer></script>
+</body>
+</html>

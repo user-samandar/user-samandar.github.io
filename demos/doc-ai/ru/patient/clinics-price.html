@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Выберите клинику · Doc AI</title>
+  <link rel="stylesheet" href="../../static/app.css">
+  <link rel="icon" href="../../static/icon.svg" type="image/svg+xml">
+</head>
+<body class=""><div id="demo-bar" style="position:sticky;top:0;z-index:9;background:#0a564f;color:#fff;font:600 13px/1.4 system-ui,sans-serif;padding:.5rem 1rem;display:flex;gap:.5rem 1rem;flex-wrap:wrap;align-items:center;justify-content:space-between">
+<span>Demo · Patient · made-up data · read-only</span><span><a href="emergency.html" style="color:#bfe9e3;margin-right:1rem">See an emergency</a><a href="../../index.html" style="color:#bfe9e3">Switch role</a></span></div>
+<div id="demo-note" role="status" hidden style="position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:10;background:#12262b;color:#fff;font:500 14px/1.4 system-ui,sans-serif;padding:.7rem 1rem;border-radius:10px;max-width:90vw">This is a read-only demo: nothing is saved or sent here.</div>
+<script>(function(){var n=document.getElementById("demo-note"),t;function show(e){e.preventDefault();n.hidden=false;clearTimeout(t);t=setTimeout(function(){n.hidden=true},2600)}
+document.addEventListener("submit",function(e){var f=e.target;if(f.hasAttribute("data-demo-go")){e.preventDefault();location.href=f.getAttribute("action");return}show(e)},true);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".langs button");if(b){e.preventDefault();e.stopPropagation();if(["en","uz","ru"].indexOf(b.value)<0){show(e);return}var p=location.pathname.split("/");p[p.length-3]=b.value;location.href=p.join("/");return}
+var a=e.target.closest&&e.target.closest("[data-demo-off]");if(a)show(e)},true)})();</script>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="home.html"><span class="mark" aria-hidden="true"></span>Doc AI</a>
+      <nav class="top-nav" aria-label="Doc AI">
+        
+          <a href="home.html" >Моя страница</a>
+          <a href="data.html" >Мои данные</a>
+        
+      </nav>
+      <div class="top-end">
+        <form method="post" action="#" class="langs">
+          
+          <input type="hidden" name="back" value="/app/check/10/clinics">
+          
+            <button name="lang" value="uz"  lang="uz">Oʻzbekcha</button>
+          
+            <button name="lang" value="uz_cyrl"  lang="uz">Ўзбекча</button>
+          
+            <button name="lang" value="ru" aria-pressed="true" lang="ru">Русский</button>
+          
+            <button name="lang" value="en"  lang="en">English</button>
+          
+        </form>
+        
+          <form method="get" action="../../index.html" data-demo-go="1">
+            
+            <button class="link">Выйти</button>
+          </form>
+        
+      </div>
+    </div>
+  </header>
+  <p class="strip">Демонстрационный режим: клиники и пациенты вымышлены.</p>
+  <main id="main">
+    
+    
+    
+<p><a href="result.html">← Назад</a></p>
+<h1>Выберите клинику</h1>
+
+<nav class="pills" aria-label="Сортировка">
+  <a href="clinics.html" >По оценке</a>
+  <a href="clinics-price.html" aria-current="true">По цене</a>
+  <button type="button" data-demo-off >Ближайшие</button>
+</nav>
+<p class="fine">Геолокация используется один раз для сортировки и не сохраняется.</p>
+
+<form method="get" action="booking.html" data-demo-go="1" class="form">
+  
+  <div class="choices">
+    
+    <label class="choice clinic"><input type="radio" name="clinic" value="2" checked>
+      <span class="clinic-body">
+        <span class="clinic-head"><strong>Demo Smile Qatortol</strong> <span class="tag">демо</span></span>
+        <span class="clinic-facts">
+          <span><b class="score">4.6</b> · проверенных оценок: 5</span>
+          <span>Цена приёма: 80 000–250 000 сум</span>
+          
+        </span>
+        <span class="muted">Demo koʻchasi 14, Chilonzor, Toshkent · Har kuni 08:00–20:00 · +998 00 000 00 02</span>
+        
+        <span class="prices"><span>Konsultatsiya — 80 000 сум <i>(koʻrik va davolash rejasi)</i></span><span>Tish olib tashlash — 128 000 сум <i>(oddiy holat)</i></span><span>Tish tozalash — 144 000 сум <i>(ultratovush va jilolash)</i></span><span>Plomba — 176 000 сум <i>(ogʻriqsizlantirish bilan)</i></span></span>
+        
+      </span></label>
+    
+    <label class="choice clinic"><input type="radio" name="clinic" value="1" >
+      <span class="clinic-body">
+        <span class="clinic-head"><strong>Demo Dental Chilonzor</strong> <span class="tag">демо</span></span>
+        <span class="clinic-facts">
+          <span><b class="score">4.5</b> · проверенных оценок: 2</span>
+          <span>Цена приёма: 150 000–400 000 сум</span>
+          
+        </span>
+        <span class="muted">Demo koʻchasi 1, Chilonzor, Toshkent · Du–Sha 09:00–19:00 · +998 00 000 00 01</span>
+        
+        <span class="prices"><span>Konsultatsiya — 150 000 сум <i>(koʻrik va davolash rejasi)</i></span><span>Tish olib tashlash — 240 000 сум <i>(oddiy holat)</i></span><span>Tish tozalash — 270 000 сум <i>(ultratovush va jilolash)</i></span><span>Plomba — 330 000 сум <i>(ogʻriqsizlantirish bilan)</i></span></span>
+        
+      </span></label>
+    
+    <label class="choice clinic"><input type="radio" name="clinic" value="3" >
+      <span class="clinic-body">
+        <span class="clinic-head"><strong>Demo Stom Novza</strong> <span class="tag">демо</span></span>
+        <span class="clinic-facts">
+          <span><b class="score">4.5</b> · проверенных оценок: 2</span>
+          <span>Цена приёма: 200 000–720 000 сум</span>
+          
+        </span>
+        <span class="muted">Demo koʻchasi 27, Chilonzor, Toshkent · Du–Ju 10:00–18:00 · +998 00 000 00 03</span>
+        
+        <span class="prices"><span>Konsultatsiya — 200 000 сум <i>(koʻrik va davolash rejasi)</i></span><span>Tish olib tashlash — 320 000 сум <i>(oddiy holat)</i></span><span>Tish tozalash — 360 000 сум <i>(ultratovush va jilolash)</i></span><span>Plomba — 440 000 сум <i>(ogʻriqsizlantirish bilan)</i></span></span>
+        
+      </span></label>
+    
+    <label class="choice clinic"><input type="radio" name="clinic" value="any" >
+      <span class="clinic-body"><strong>Без разницы, выберите вы</strong><span class="muted">Оператор подберёт клинику и предложит время.</span></span></label>
+  </div>
+  <fieldset>
+    <legend>Когда удобно?</legend>
+    <div class="choices two">
+      
+      <label class="choice"><input type="radio" name="when" value="asap" checked><span>Как можно скорее</span></label>
+      
+      <label class="choice"><input type="radio" name="when" value="today" ><span>Сегодня</span></label>
+      
+      <label class="choice"><input type="radio" name="when" value="tomorrow" ><span>Завтра</span></label>
+      
+      <label class="choice"><input type="radio" name="when" value="this_week" ><span>На этой неделе</span></label>
+      
+    </div>
+  </fieldset>
+  <label class="check"><input type="checkbox" name="share" value="1" checked><span>Разрешаю клинике посмотреть сводку до визита.<span class="hint">Чтобы врач не задавал те же вопросы заново. Без разрешения клиника увидит только возраст, пол и нужного специалиста.</span></span></label>
+  
+  <label>Ваш номер телефона
+    <input name="phone" type="tel" value="+998 00 000 99 99" autocomplete="tel" required maxlength="24" placeholder="+998 90 123 45 67">
+    <span class="hint">Клиника может позвонить, чтобы согласовать время.</span></label>
+  
+  <button class="btn primary big">Отправить заявку</button>
+</form>
+
+  </main>
+  <footer class="foot">Doc AI не ставит диагноз и не назначает лекарства. При угрозе жизни звоните 103 или 112.</footer>
+  
+</body>
+</html>

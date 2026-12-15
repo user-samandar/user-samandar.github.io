@@ -233,7 +233,14 @@ I'm most interested in machine learning, cybersecurity and autonomous systems. L
           label: "Procurement intelligence · In development",
           title: "E-Tender AI",
           text: "Finds the government tenders in Uzbekistan that fit a supplier, explains each one and helps decide whether to bid, on the web and in Telegram, in Uzbek and Russian. Built with Python and FastAPI, with a Qwen2.5 model fine-tuned with LoRA on 66,000+ scraped tender records. It runs as an MVP, and the launch is next.",
-          links: [{ label: "Read more →", url: "e-tender-ai.html" }],
+          links: [{ label: "Read more →", url: "e-tender-ai.html" }, { label: "Live demo ↗", url: "https://karimov-dev.uz/demos/e-tender-ai/" }],
+        },
+        {
+          id: "doc-ai",
+          label: "Health · Pilot",
+          title: "Doc AI",
+          text: "Tells a patient how urgent a problem is and which doctor to see, shows nearby clinics with prices and books a visit, in Telegram and on the web, in Uzbek, Russian and English. Fixed red-flag rules run before any AI, and it never names a disease or a medicine. Built with Python and FastAPI. It's pilot code: a doctor's review comes before real patients.",
+          links: [{ label: "Read more →", url: "doc-ai.html" }, { label: "Live demo ↗", url: "https://karimov-dev.uz/demos/doc-ai/" }],
         },
         {
           id: "izb-crm",
@@ -286,7 +293,7 @@ I'm most interested in machine learning, cybersecurity and autonomous systems. L
 
 
   /* ======================================================================
-     PROJECT PAGES (e-tender-ai.html, izb-crm.html, restaurant-ms.html,
+     PROJECT PAGES (e-tender-ai.html, doc-ai.html, izb-crm.html, restaurant-ms.html,
      tasbih-app.html)
      A page of its own for a project, linked from its card on the Projects
      page. Built from `sections` like the "More" menu pages (the list of
@@ -303,7 +310,21 @@ I'm most interested in machine learning, cybersecurity and autonomous systems. L
     title: "E-Tender AI",
     intro: "A tender assistant for Uzbekistan's government procurement. It follows the tenders published on [etender.uzex.uz](https://etender.uzex.uz/), finds the ones that fit each supplier, explains them in plain words and helps decide whether to bid. It works on the web and in Telegram, in Uzbek and Russian.",
     facts: ["Founder · Alpaca Projects", "MVP", "Python · FastAPI", "Telegram bot", "Qwen2.5 · LoRA", "Uzbek and Russian"],
+    buttons: [
+      { label: "Try the live demo", url: "https://karimov-dev.uz/demos/e-tender-ai/", primary: true },
+    ],
     sections: [
+      {
+        type: "demo",
+        title: "Try it",
+        text: "Sign in as a seller, an intermediary, a buyer or the admin and look around. The pages are saved copies of the real application with made-up tenders and companies, so they are read-only: buttons that would save or send something only show a note. The interface is in Uzbek, as its users see it.",
+        url: "https://karimov-dev.uz/demos/e-tender-ai/",
+        name: "the E-Tender AI live demo",
+        poster: "images/projects/e-tender-ai/demo-seller.webp",
+        alt: "The seller's tender feed in the demo, with a matching tender for laptops and printers",
+        button: "Start the demo",
+        note: "Four roles: the seller's feed and board, the intermediary's workspace with clients and commissions, the buyer's own tenders with the warnings suppliers see, and the admin panel.",
+      },
       {
         type: "text",
         title: "Why I'm building it",
@@ -382,6 +403,108 @@ Next, I'm retraining it as a Qwen2.5-3B model in 4 bits, small enough for a lapt
         type: "chips",
         title: "Built with",
         items: ["Python", "FastAPI", "Jinja", "SQLAlchemy", "SQLite", "requests", "Telegram Bot API", "Hugging Face Transformers", "PEFT (LoRA)", "Qwen2.5", "bitsandbytes", "Claude API", "pytest", "Cloudflare Tunnel"],
+      },
+    ],
+  },
+  // Doc AI (doc-ai.html). The screenshots and the demo use made-up clinics and patients.
+  docai: {
+    menuLabel: "Doc AI",
+    description: "Doc AI tells a patient in Uzbekistan how urgent a problem is and which doctor to see, shows nearby clinics with prices, and books a visit, in Telegram and on the web.",
+    eyebrow: "Project · Health",
+    title: "Doc AI",
+    intro: "Something hurts: how urgent is it, which doctor do I need, what will it cost, and can you book me in? Doc AI answers that in a few short questions, in Telegram and on the web, in Uzbek, Russian and English. It gives guidance, not a diagnosis, and it is pilot code: not for real patients until a doctor has approved its questions.",
+    facts: ["Founder", "Pilot · not for real patients yet", "Python · FastAPI", "Telegram bot", "Uzbek, Russian and English", "146 automated tests"],
+    buttons: [
+      { label: "Try the live demo", url: "https://karimov-dev.uz/demos/doc-ai/", primary: true },
+    ],
+    sections: [
+      {
+        type: "demo",
+        title: "Try it",
+        text: "Be a patient, a clinic administrator, an operator or the admin and look around. The pages are saved copies of the real application with made-up clinics and patients, so they are read-only. The patient's part is one recorded toothache: every answer leads to the same next step. It opens in English, and the language buttons at the top switch it to Uzbek or Russian.",
+        url: "https://karimov-dev.uz/demos/doc-ai/",
+        name: "the Doc AI live demo",
+        poster: "images/projects/doc-ai/demo-roles.webp",
+        alt: "The demo's start page with four roles to choose from: patient, clinic administrator, operator and admin",
+        button: "Start the demo",
+        note: "Four roles: the patient's path from complaint to booking, the clinic's requests and schedule, the operator's desk, and the admin's readiness page and audit log.",
+      },
+      {
+        type: "text",
+        title: "Why I'm building it",
+        body: `When something hurts, people in Uzbekistan usually ask an acquaintance which doctor to see. Prices stay unknown until they sit in the chair, booking means phone calls during working hours, and it's hard to tell whether a problem can wait.
+
+Doc AI does one job: it says how urgent the problem is, which specialist to see and what nearby clinics charge, then books the visit. It starts small on purpose, with dentistry in one district of Tashkent, where patients pay privately and the same consultation can cost many times more next door.
+
+Clinics pay, patients don't. And health data is never sold or used for advertising.`,
+      },
+      {
+        type: "cards",
+        title: "What it does",
+        items: [
+          { icon: "shield", title: "Red flags first", text: "Hard-coded danger signs are checked before anything else. Chest pain, trouble breathing or signs of a stroke stop the conversation and show 103 and 112." },
+          { icon: "chat", title: "A few short questions", text: "Three to seven questions with buttons, from protocols a doctor can read and correct. The result is an urgency level, the specialist to see and what to do meanwhile." },
+          { icon: "search", title: "Clinics with prices", text: "Nearby clinics with their price range, their own price list and ratings from verified visits only. The location sorts one page and is never stored." },
+          { icon: "check", title: "Booking", text: "A clinic confirms a time, offers another or declines with a reason. The patient gets reminders, and afterwards says whether they went and rates the visit." },
+          { icon: "briefcase", title: "A cabinet for clinics", text: "Requests, a day schedule that also holds the clinic's own phone-in patients, its public page and price list, and a monthly report with arrivals and no-shows." },
+          { icon: "eye", title: "Privacy by design", text: "The complaint and the phone are encrypted. Clinic staff see a masked phone until they ask, every look is logged, and the summary is shown only with the patient's permission." },
+        ],
+      },
+      {
+        type: "screens",
+        title: "Screens",
+        text: "From the demo, with made-up clinics and patients. Click a screen to see it full size.",
+        items: [
+          { src: "images/projects/doc-ai/question.webp", caption: "A question: big buttons, one question at a time." },
+          { src: "images/projects/doc-ai/result.webp", caption: "The result: how soon to see a doctor and which one, then the free polyclinic option." },
+          { src: "images/projects/doc-ai/clinics.webp", caption: "Choosing a clinic: verified rating, price range and the clinic's own price list." },
+          { src: "images/projects/doc-ai/emergency.webp", caption: "A red flag: the conversation stops and asks to call 103 or 112." },
+          { src: "images/projects/doc-ai/clinic-requests.webp", caption: "The clinic's cabinet: requests waiting for an answer and confirmed visits." },
+          { src: "images/projects/doc-ai/clinic-request.webp", caption: "One request: the phone and the summary appear only after pressing Show, and the look is logged." },
+          { src: "images/projects/doc-ai/admin.webp", wide: true, caption: "The admin's overview: only counts, and what still stands between the pilot and real patients." },
+        ],
+        phones: [
+          { src: "images/projects/doc-ai/result-phone.webp", caption: "The result on a phone" },
+          { src: "images/projects/doc-ai/clinics-phone.webp", caption: "Clinics on a phone" },
+        ],
+      },
+      {
+        type: "flow",
+        title: "How it works",
+        text: "The Telegram bot and the web platform share one triage engine, one set of booking rules and one database.",
+        items: [
+          { title: "The complaint", text: "Typed in Uzbek (Latin or Cyrillic), Russian or English" },
+          { title: "Red-flag rules", text: "Keyword rules run first; a danger sign mentioned with a \"no\" is double-checked, not ignored" },
+          { title: "Protocol questions", text: "Dental, fever and general protocols in plain YAML files" },
+          { title: "Optional AI", text: "Sees only text with names and numbers removed. It may raise the urgency, never lower it, and can't declare an emergency alone" },
+          [
+            { title: "Telegram bot", text: "The first channel: no install, and most people already use it" },
+            { title: "Web platform", text: "Patients, clinic cabinet, operator desk and admin, also in English" },
+          ],
+        ],
+      },
+      {
+        type: "text",
+        title: "What it will not do",
+        body: `Doc AI never names a disease and never suggests a medicine. Rules in Uzbekistan bar relying on AI alone for diagnosis or treatment, and research on symptom chatbots shows why: a model can sound right while the person still picks the wrong next step. So the red flags are fixed rules that a doctor reviews, and the AI is an optional extra layer that can only make the answer more cautious.
+
+The code enforces the pilot status. In production mode it refuses to start while any protocol is still a draft, while demo clinics are active or while it runs on a development database.`,
+      },
+      {
+        type: "steps",
+        title: "Where it stands",
+        columns: 4,
+        items: [
+          { title: "Telegram bot", status: "Built", text: "Triage, booking through an operator, reminders, ratings and privacy controls." },
+          { title: "Web platform", status: "Built", text: "Four kinds of account, in review before it joins the main code." },
+          { title: "Doctor's review", status: "Next", tone: "planned", text: "A doctor has to approve the red-flag rules and the three protocols." },
+          { title: "Clinic pilot", status: "Planned", tone: "planned", text: "Sign dental clinics in one district in person, then test with real bookings." },
+        ],
+      },
+      {
+        type: "chips",
+        title: "Built with",
+        items: ["Python", "FastAPI", "Jinja", "aiogram", "SQLAlchemy", "PostgreSQL", "SQLite", "cryptography (Fernet)", "scrypt", "YAML protocols", "Claude API (optional)", "pytest", "Docker", "GitHub Actions"],
       },
     ],
   },

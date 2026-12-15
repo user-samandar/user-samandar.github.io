@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mening tenderlarim · E-Tender AI</title>
+  <meta name="description" content="E-Tender AI etender.uzex.uz dagi tenderlarni kuzatib boradi, kompaniyangizga mosini topadi, oddiy tilda tushuntiradi va muddat o&#39;tib ketmasidan Telegram orqali xabar beradi.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/app.css">
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+</head>
+<body><div id="demo-bar" style="position:sticky;top:0;z-index:999;background:#101b32;color:#fff;font:600 13px/1.4 Inter,system-ui,sans-serif;padding:.5rem 1rem;display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;justify-content:space-between">
+<span>Demo · Intermediary · made-up data · read-only</span><a href="../index.html" style="color:#9fc0ff">Switch role</a></div>
+<div id="demo-note" role="status" hidden style="position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:1000;background:#101b32;color:#fff;font:500 14px/1.4 Inter,system-ui,sans-serif;padding:.7rem 1rem;border-radius:10px;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.25)">This is a read-only demo: nothing is saved or sent here.</div>
+<script>(function(){var n=document.getElementById("demo-note"),t;function show(e){e.preventDefault();n.hidden=false;clearTimeout(t);t=setTimeout(function(){n.hidden=true},2600)}
+document.addEventListener("submit",function(e){var f=e.target;if(f.getAttribute("action")==="../index.html")return;show(e)},true);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-demo-off]");if(a)show(e)},true)})();</script>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="nav__brand" href="app.html"><span class="nav__mark" aria-hidden="true" translate="no">ET</span>E-Tender AI</a>
+      <nav class="nav__links" aria-label="E-Tender AI">
+        
+          
+          
+          
+            <a href="app.html" >Tenderlar</a>
+          
+            <a href="app-board.html" aria-current="page">Mening tenderlarim</a>
+          
+            <a href="app-partners.html" >Hamkorlar</a>
+          
+            <a href="app-documents.html" >Hujjatlar</a>
+          
+            <a href="app-settings.html" >Sozlamalar</a>
+          
+          
+          <form method="get" action="../index.html">
+            <input type="hidden" name="csrf_token" value="">
+            <button class="link-button" type="submit">Chiqish</button>
+          </form>
+        
+        <span class="lang-switch" translate="no" role="group" aria-label="Til">
+          
+            <a href="#" data-demo-off="1" lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a>
+          
+            <a href="#" data-demo-off="1" lang="uz-Cyrl" title="Ўзбекча" >ЎЗ</a>
+          
+            <a href="#" data-demo-off="1" lang="ru" title="Русский" >RU</a>
+          
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<section class="page-hero">
+  <div class="container">
+    <h1>Mening tenderlarim</h1>
+    <p>Saqlangan tenderlar holati bo&#39;yicha. Holatni ro&#39;yxatdan tanlab o&#39;zgartiring.</p>
+    <div class="actions">
+      
+      <a class="btn btn--small" href="#" data-demo-off="1" download title="Doskadagi tenderlar muddatlari va shartnoma sanalari bitta faylda: oching, telefon ularni kalendarga qo&#39;shadi.">📅 Muddatlarni kalendarga</a>
+    </div>
+  </div>
+</section>
+<section class="page-body">
+  <div class="container">
+    
+    <form class="filters" method="get" action="app-board.html" style="margin-bottom:1rem">
+      
+      <div class="field">
+        <label for="partner-filter">Hamkor</label>
+        <select id="partner-filter" name="partner" data-autosubmit>
+          <option value="" selected>Barcha hamkorlar</option>
+          <option value="2" >Namuna Qurilish MChJ</option><option value="1" >Namuna Texno MChJ</option>
+          <option value="none" >Hamkorsiz</option>
+        </select>
+      </div>
+      
+      
+      <noscript><button class="btn" type="submit">Ko&#39;rsatish</button></noscript>
+    </form>
+    
+    
+    
+    
+    <div class="board-summary" aria-label="Komissiya">
+      <strong>💰 Hamkorlardan olinadigan komissiya: 23 316 000 so&#39;m (4 ta tender)</strong>
+    </div>
+    
+    <div class="board">
+      
+      <section class="board-column" aria-label="Topildi">
+        <h2><span>Topildi</span><span class="muted">1</span></h2>
+        
+        
+        
+        <article class="board-card" id="card-9">
+          <a class="title" href="app-tenders-d-5007.html">Server, Kommutator</a>
+          <span class="muted small">Namuna davlat universiteti</span>
+          <span class="partner-tag">👤 Namuna Qurilish MChJ</span>
+          <span><span class="badge badge--ok">21 kun qoldi</span></span>
+          
+            
+            <span class="badge badge--soon">Hujjatlar: 0/3 tayyor</span>
+          
+          
+          <div class="bid-steps">
+            <span class="small muted">Ariza bosqichlari: 0/3</span>
+            
+            
+            <form method="post" action="#">
+              <input type="hidden" name="csrf_token" value="">
+              <input type="hidden" name="next" value="/app/board">
+              <input type="hidden" name="step" value="docs">
+              <button class="bid-step" type="submit" aria-pressed="false">○ Hujjatlar tayyor</button>
+            </form>
+            
+            
+            <form method="post" action="#">
+              <input type="hidden" name="csrf_token" value="">
+              <input type="hidden" name="next" value="/app/board">
+              <input type="hidden" name="step" value="uploaded">
+              <button class="bid-step" type="submit" aria-pressed="false">○ Portalga yuklandi</button>
+            </form>
+            
+            
+            <form method="post" action="#">
+              <input type="hidden" name="csrf_token" value="">
+              <input type="hidden" name="next" value="/app/board">
+              <input type="hidden" name="step" value="submitted">
+              <button class="bid-step" type="submit" aria-pressed="false">○ Taklif yuborildi</button>
+            </form>
+            
+          </div>
+          
+          
+          
+          <form method="post" action="#">
+            <input type="hidden" name="csrf_token" value="">
+            <label class="visually-hidden" for="status-9">Holati</label>
+            <select id="status-9" name="status" data-autosubmit>
+              <option value="found" selected>Topildi</option><option value="studying" >O&#39;rganilmoqda</option><option value="preparing" >Tayyorlanmoqda</option><option value="submitted" >Topshirildi</option><option value="won" >Yutildi</option><option value="lost" >Yutqazildi</option>
+            </select>
+            <noscript><button class="btn btn--small" type="submit">O&#39;zgartirish</button></noscript>
+          </form>
+          
+          <details class="commission">
+            <summary class="small">💰 Komissiya: 10 860 000 so&#39;m · <span class="commission__unpaid">to&#39;lanmagan</span></summary>
+            
+            <form method="post" action="#" style="display:grid;gap:.4rem;margin-top:.4rem">
+              <input type="hidden" name="csrf_token" value="">
+              <input type="hidden" name="next" value="/app/board">
+              <label class="small" for="commission-9">Hamkor bilan kelishilgan summa yoki foiz</label>
+              <input id="commission-9" name="amount" type="text" maxlength="30" value="10 860 000" placeholder="5 000 000 yoki 3%" aria-describedby="commission-hint-9">
+              <span class="field__hint" id="commission-hint-9">Foiz yutgan narxdan, u bo&#39;lmasa boshlang&#39;ich narxdan hisoblanadi. Bo&#39;sh qoldirsangiz, o&#39;chiriladi.</span>
+              <button class="btn btn--small" type="submit">Saqlash</button>
+            </form>
+            
+            <form method="post" action="#" style="margin-top:.4rem">
+              <input type="hidden" name="csrf_token" value="">
+              <input type="hidden" name="next" value="/app/board">
+              <button class="btn btn--small" type="submit">✓ To&#39;landi deb belgilash</button>
+            </form>
+            
+          </details>
+          
+          
+          <form method="post" action="#">
+            <input type="hidden" name="csrf_token" value="">
+            <input type="hidden" name="next" value="/app/board">
+            <label class="visually-hidden" for="partner-9">Hamkor</label>
+            <select id="partner-9" name="partner_id" data-autosubmit>
+              <option value="">Hamkorsiz</option>
+              <option value="2" selected>Namuna Qurilish MChJ</option><option value="1" >Namuna Texno MChJ</option>
+            </select>
+            <noscript><button class="btn btn--small" type="submit">O&#39;zgartirish</button></noscript>
+          </form>
+          
+          
+          <a class="small" href="app-tenders-d-5007.html#comments">💬 Izoh yozish</a>
+          <details>
+            <summary class="small">Eslatma</summary>
+            <form method="post" action="#" style="display:grid;gap:.4rem;margin-top:.4rem">
+              <input type="hidden" name="csrf_token" value="">
+              <textarea name="note" maxlength="2000" aria-label="Eslatma"></textarea>
+              <button class="btn btn--small" type="submit">Eslatmani saqlash</button>
+            </form>
+          </details>
+          <form method="post" action="#" data-confirm="Tenderni doskadan olib tashlaysizmi?">
+            <input type="hidden" name="csrf_token" value="">
+            <button class="btn btn--small btn--danger" type="submit">Doskadan olib tashlash</button>
+          </form>
+        </article>
+        
+      </section>
+      
+      <section class="board-column" aria-label="O&#39;rganilmoqda">
+        <h2><span>O&#39;rganilmoqda</span><span class="muted">1</span></h2>
+        
+        
+        
+        <article class="board-card" id="card-6">
+          <a class="title" href="app-tenders-d-5001.html">Noutbuk, Printer</a>
+          <span class="muted small">Namuna shahar xalq ta&#39;limi bo&#39;limi</span>
+          <span class="partner-tag">👤 Namuna Texno MChJ</span>
+          <span><span class="badge badge--soon">3 kun qoldi</span></span>
+          
+            
+            <span class="badge badge--soon">Hujjatlar: 0/3 tayyor</span>
+          
+          
+          <div class="bid-steps">
+            <span class="small muted">Ariza bosqichlari: 0/4</span>
+            
+            
+            <form method="post" action="#">
+              <input type="hidden" name="csrf_token" value="">
+              <input type="hidden" name="next" value="/app/board">
+              <input type="hidden" name="step" value="docs">
+              <button class="bid-step" type="submit" aria-pressed="false">○ Hujjatlar tayyor</button>
+            </form>
+            
+            
+            <form method="post" action="#">
+              <input type="hidden" name="csrf_token" value="">
+              <input type="hidden" name="next" value="/app/board">
+              <input type="hidden" name="step" value="guarantee">
+              <button class="bid-step" type="submit" aria-pressed="false">○ Kafolat to&#39;landi</button>
+            </form>
+            
+            
+            <form method="post" action="#">
+              <input type="hidden" name="csrf_token" value="">
+              <input type="hidden" name="next" value="/app/board">
+              <input type="hidden" name="step" value="uploaded">
+              <button class="bid-step" type="submit" aria-pressed="false">○ Portalga yuklandi</button>
+            </form>
+            
+            
+            <form method="post" action="#">
+              <input type="hidden" name="csrf_token" value="">
+              <input type="hidden" name="next" value="/app/board">
+              <input type="hidden" name="step" value="submitted">
+              <button class="bid-step" type="submit" aria-pressed="false">○ Taklif yuborildi</button>
+            </form>
+            
+          </div>
+          
+          
+          
+          <form method="post" action="#">
+            <input type="hidden" name="csrf_token" value="">
+            <label class="visually-hidden" for="status-6">Holati</label>
+            <select id="status-6" name="status" data-autosubmit>
+              <option value="found" >Topildi</option><option value="studying" selected>O&#39;rganilmoqda</option><option value="preparing" >Tayyorlanmoqda</option><option value="submitted" >Topshirildi</option><option value="won" >Yutildi</option><option value="lost" >Yutqazildi</option>
+            </select>
+            <noscript><button class="btn btn--small" type="submit">O&#39;zgartirish</button></noscript>
+          </form>
+          
+          <details class="commission">
+            <summary class="small">💰 Komissiya: 5 976 000 so&#39;m · <span class="commission__unpaid">to&#39;lanmagan</span></summary>
+            
+            <form method="post" action="#" style="display:grid;gap:.4rem;margin-top:.4rem">
+              <input type="hidden" name="csrf_token" value="">
+              <input type="hidden" name="next" value="/app/board">
+              <label class="small" for="commission-6">Hamkor bilan kelishilgan summa yoki foiz</label>
+              <input id="commission-6" name="amount" type="text" maxlength="30" value="5 976 000" placeholder="5 000 000 yoki 3%" aria-describedby="commission-hint-6">
+              <span class="field__hint" id="commission-hint-6">Foiz yutgan narxdan, u bo&#39;lmasa boshlang&#39;ich narxdan hisoblanadi. Bo&#39;sh qoldirsangiz, o&#39;chiriladi.</span>
+              <button class="btn btn--small" type="submit">Saqlash</button>
+            </form>
+            
+            <form method="post" action="#" style="margin-top:.4rem">
+              <input type="hidden" name="csrf_token" value="">
+              <input type="hidden" name="next" value="/app/board">
+              <button class="btn btn--small" type="submit">✓ To&#39;landi deb belgilash</button>
+            </form>
+            
+          </details>
+          
+          
+          <form method="post" action="#">
+            <input type="hidden" name="csrf_token" value="">
+            <input type="hidden" name="next" value="/app/board">
+            <label class="visually-hidden" for="partner-6">Hamkor</label>
+            <select id="partner-6" name="partner_id" data-autosubmit>
+              <option value="">Hamkorsiz</option>
+              <option value="2" >Namuna Qurilish MChJ</option><option value="1" selected>Namuna Texno MChJ</option>
+            </select>
+            <noscript><button class="btn btn--small" type="submit">O&#39;zgartirish</button></noscript>
+          </form>
+          
+          
+          <a class="small" href="app-tenders-d-5001.html#comments">💬 Izoh yozish</a>
+          <details>
+            <summary class="small">Eslatma</summary>
+            <form method="post" action="#" style="display:grid;gap:.4rem;margin-top:.4rem">
+              <input type="hidden" name="csrf_token" value="">
+              <textarea name="note" maxlength="2000" aria-label="Eslatma"></textarea>
+              <button class="btn btn--small" type="submit">Eslatmani saqlash</button>
+            </form>
+          </details>
+          <form method="post" action="#" data-confirm="Tenderni doskadan olib tashlaysizmi?">
+            <input type="hidden" name="csrf_token" value="">
+            <button class="btn btn--small btn--danger" type="submit">Doskadan olib tashlash</button>
+          </form>
+        </article>
+        
+      </section>
+      
+      <section class="board-column" aria-label="Tayyorlanmoqda">
+        <h2><span>Tayyorlanmoqda</span><span class="muted">1</span></h2>
+        
+        
+        
+        <article class="board-card" id="card-7">
+          <a class="title" href="app-tenders-d-5002.html">Ofis stoli, Ofis stuli</a>
+          <span class="muted small">Namuna shahar xalq ta&#39;limi bo&#39;limi</span>
+          <span class="partner-tag">👤 Namuna Qurilish MChJ</span>
+          <span><span class="badge badge--ok">6 kun qoldi</span></span>
+          
+            
+            <span class="badge badge--soon">Hujjatlar: 0/3 tayyor</span>
+          
+          
+          <div class="bid-steps">
+            <span class="small muted">Ariza bosqichlari: 0/4</span>
+            
+            
+            <form method="post" action="#">
+              <input type="hidden" name="csrf_token" value="">
+              <input type="hidden" name="next" value="/app/board">
+              <input type="hidden" name="step" value="docs">
+              <button class="bid-step" type="submit" aria-pressed="false">○ Hujjatlar tayyor</button>
+            </form>
+            
+            
+            <form method="post" action="#">
+              <input type="hidden" name="csrf_token" value="">
+              <input type="hidden" name="next" value="/app/board">
+              <input type="hidden" name="step" value="guarantee">
+              <button class="bid-step" type="submit" aria-pressed="false">○ Kafolat to&#39;landi</button>
+            </form>
+            
+            
+            <form method="post" action="#">
+              <input type="hidden" name="csrf_token" value="">
+              <input type="hidden" name="next" value="/app/board">
+              <input type="hidden" name="step" value="uploaded">
+              <button class="bid-step" type="submit" aria-pressed="false">○ Portalga yuklandi</button>
+            </form>
+            
+            
+            <form method="post" action="#">
+              <input type="hidden" name="csrf_token" value="">
+              <input type="hidden" name="next" value="/app/board">
+              <input type="hidden" name="step" value="submitted">
+              <button class="bid-step" type="submit" aria-pressed="false">○ Taklif yuborildi</button>
+            </form>
+            
+          </div>
+          
+          
+          
+          <form method="post" action="#">
+            <input type="hidden" name="csrf_token" value="">
+            <label class="visually-hidden" for="status-7">Holati</label>
+            <select id="status-7" name="status" data-autosubmit>
+              <option value="found" >Topildi</option><option value="studying" >O&#39;rganilmoqda</option><option value="preparing" selected>Tayyorlanmoqda</option><option value="submitted" >Topshirildi</option><option value="won" >Yutildi</option><option value="lost" >Yutqazildi</option>
+            </select>
+            <noscript><button class="btn btn--small" type="submit">O&#39;zgartirish</button></noscript>
+          </form>
+          
+          <details class="commission">
+            <summary class="small">💰 Komissiya: 3 240 000 so&#39;m · <span class="commission__unpaid">to&#39;lanmagan</span></summary>
+            
+            <form method="post" action="#" style="display:grid;gap:.4rem;margin-top:.4rem">
+              <input type="hidden" name="csrf_token" value="">
+              <input type="hidden" name="next" value="/app/board">
+              <label class="small" for="commission-7">Hamkor bilan kelishilgan summa yoki foiz</label>
+              <input id="commission-7" name="amount" type="text" maxlength="30" value="3 240 000" placeholder="5 000 000 yoki 3%" aria-describedby="commission-hint-7">
+              <span class="field__hint" id="commission-hint-7">Foiz yutgan narxdan, u bo&#39;lmasa boshlang&#39;ich narxdan hisoblanadi. Bo&#39;sh qoldirsangiz, o&#39;chiriladi.</span>
+              <button class="btn btn--small" type="submit">Saqlash</button>
+            </form>
+            
+            <form method="post" action="#" style="margin-top:.4rem">
+              <input type="hidden" name="csrf_token" value="">
+              <input type="hidden" name="next" value="/app/board">
+              <button class="btn btn--small" type="submit">✓ To&#39;landi deb belgilash</button>
+            </form>
+            
+          </details>
+          
+          
+          <form method="post" action="#">
+            <input type="hidden" name="csrf_token" value="">
+            <input type="hidden" name="next" value="/app/board">
+            <label class="visually-hidden" for="partner-7">Hamkor</label>
+            <select id="partner-7" name="partner_id" data-autosubmit>
+              <option value="">Hamkorsiz</option>
+              <option value="2" selected>Namuna Qurilish MChJ</option><option value="1" >Namuna Texno MChJ</option>
+            </select>
+            <noscript><button class="btn btn--small" type="submit">O&#39;zgartirish</button></noscript>
+          </form>
+          
+          
+          <a class="small" href="app-tenders-d-5002.html#comments">💬 Izoh yozish</a>
+          <details>
+            <summary class="small">Eslatma</summary>
+            <form method="post" action="#" style="display:grid;gap:.4rem;margin-top:.4rem">
+              <input type="hidden" name="csrf_token" value="">
+              <textarea name="note" maxlength="2000" aria-label="Eslatma"></textarea>
+              <button class="btn btn--small" type="submit">Eslatmani saqlash</button>
+            </form>
+          </details>
+          <form method="post" action="#" data-confirm="Tenderni doskadan olib tashlaysizmi?">
+            <input type="hidden" name="csrf_token" value="">
+            <button class="btn btn--small btn--danger" type="submit">Doskadan olib tashlash</button>
+          </form>
+        </article>
+        
+      </section>
+      
+      <section class="board-column" aria-label="Topshirildi">
+        <h2><span>Topshirildi</span><span class="muted">1</span></h2>
+        
+        
+        
+        <article class="board-card" id="card-8">
+          <a class="title" href="app-tenders-d-5017.html">Ofis stoli, Ofis stuli</a>
+          <span class="muted small">Namuna shahar xalq ta&#39;limi bo&#39;limi</span>
+          <span class="partner-tag">👤 Namuna Texno MChJ</span>
+          <span><span class="badge badge--ok">9 kun qoldi</span></span>
+          
+            
+            <span class="badge badge--soon">Hujjatlar: 0/3 tayyor</span>
+          
+          
+          <div class="bid-steps">
+            <span class="small muted">Ariza bosqichlari: 1/4</span>
+            
+            
+            <form method="post" action="#">
+              <input type="hidden" name="csrf_token" value="">
+              <input type="hidden" name="next" value="/app/board">
+              <input type="hidden" name="step" value="docs">
+              <button class="bid-step" type="submit" aria-pressed="false">○ Hujjatlar tayyor</button>
+            </form>
+            
+            
+            <form method="post" action="#">
+              <input type="hidden" name="csrf_token" value="">
+              <input type="hidden" name="next" value="/app/board">
+              <input type="hidden" name="step" value="guarantee">
+              <button class="bid-step" type="submit" aria-pressed="false">○ Kafolat to&#39;landi</button>
+            </form>
+            
+            
+            <form method="post" action="#">
+              <input type="hidden" name="csrf_token" value="">
+              <input type="hidden" name="next" value="/app/board">
+              <input type="hidden" name="step" value="uploaded">
+              <button class="bid-step" type="submit" aria-pressed="false">○ Portalga yuklandi</button>
+            </form>
+            
+            
+            <form method="post" action="#">
+              <input type="hidden" name="csrf_token" value="">
+              <input type="hidden" name="next" value="/app/board">
+              <input type="hidden" name="step" value="submitted">
+              <button class="bid-step is-done" type="submit" aria-pressed="true">✓ Taklif yuborildi</button>
+            </form>
+            
+          </div>
+          
+          
+          
+          <form method="post" action="#">
+            <input type="hidden" name="csrf_token" value="">
+            <label class="visually-hidden" for="status-8">Holati</label>
+            <select id="status-8" name="status" data-autosubmit>
+              <option value="found" >Topildi</option><option value="studying" >O&#39;rganilmoqda</option><option value="preparing" >Tayyorlanmoqda</option><option value="submitted" selected>Topshirildi</option><option value="won" >Yutildi</option><option value="lost" >Yutqazildi</option>
+            </select>
+            <noscript><button class="btn btn--small" type="submit">O&#39;zgartirish</button></noscript>
+          </form>
+          
+          <details class="commission">
+            <summary class="small">💰 Komissiya: 3 240 000 so&#39;m · <span class="commission__unpaid">to&#39;lanmagan</span></summary>
+            
+            <form method="post" action="#" style="display:grid;gap:.4rem;margin-top:.4rem">
+              <input type="hidden" name="csrf_token" value="">
+              <input type="hidden" name="next" value="/app/board">
+              <label class="small" for="commission-8">Hamkor bilan kelishilgan summa yoki foiz</label>
+              <input id="commission-8" name="amount" type="text" maxlength="30" value="3 240 000" placeholder="5 000 000 yoki 3%" aria-describedby="commission-hint-8">
+              <span class="field__hint" id="commission-hint-8">Foiz yutgan narxdan, u bo&#39;lmasa boshlang&#39;ich narxdan hisoblanadi. Bo&#39;sh qoldirsangiz, o&#39;chiriladi.</span>
+              <button class="btn btn--small" type="submit">Saqlash</button>
+            </form>
+            
+            <form method="post" action="#" style="margin-top:.4rem">
+              <input type="hidden" name="csrf_token" value="">
+              <input type="hidden" name="next" value="/app/board">
+              <button class="btn btn--small" type="submit">✓ To&#39;landi deb belgilash</button>
+            </form>
+            
+          </details>
+          
+          
+          <form method="post" action="#">
+            <input type="hidden" name="csrf_token" value="">
+            <input type="hidden" name="next" value="/app/board">
+            <label class="visually-hidden" for="partner-8">Hamkor</label>
+            <select id="partner-8" name="partner_id" data-autosubmit>
+              <option value="">Hamkorsiz</option>
+              <option value="2" >Namuna Qurilish MChJ</option><option value="1" selected>Namuna Texno MChJ</option>
+            </select>
+            <noscript><button class="btn btn--small" type="submit">O&#39;zgartirish</button></noscript>
+          </form>
+          
+          
+          <a class="small" href="app-tenders-d-5017.html#comments">💬 Izoh yozish</a>
+          <details>
+            <summary class="small">Eslatma</summary>
+            <form method="post" action="#" style="display:grid;gap:.4rem;margin-top:.4rem">
+              <input type="hidden" name="csrf_token" value="">
+              <textarea name="note" maxlength="2000" aria-label="Eslatma"></textarea>
+              <button class="btn btn--small" type="submit">Eslatmani saqlash</button>
+            </form>
+          </details>
+          <form method="post" action="#" data-confirm="Tenderni doskadan olib tashlaysizmi?">
+            <input type="hidden" name="csrf_token" value="">
+            <button class="btn btn--small btn--danger" type="submit">Doskadan olib tashlash</button>
+          </form>
+        </article>
+        
+      </section>
+      
+      <section class="board-column" aria-label="Yutildi">
+        <h2><span>Yutildi</span><span class="muted">0</span></h2>
+        
+        <p class="muted small" style="margin:0">Bo&#39;sh</p>
+        
+      </section>
+      
+      <section class="board-column" aria-label="Yutqazildi">
+        <h2><span>Yutqazildi</span><span class="muted">0</span></h2>
+        
+        <p class="muted small" style="margin:0">Bo&#39;sh</p>
+        
+      </section>
+      
+    </div>
+    
+  </div>
+</section>
+</main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <div>
+        <span>© 2026 E-Tender AI · Toshkent, O&#39;zbekiston</span>
+        <p>E-Tender AI mustaqil xizmat. UZEX va etender.uzex.uz bilan bog&#39;liq emas.</p>
+      </div>
+      <div class="footer-links">
+        <a href="guide.html">Birinchi tender qo&#39;llanmasi</a>
+        <a href="terms.html">Foydalanish shartlari</a><a href="privacy.html">Maxfiylik siyosati</a>
+        
+        <a href="app.html">Kabinet</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Server, Kommutator · E-Tender AI</title>
+  <meta name="description" content="E-Tender AI etender.uzex.uz dagi tenderlarni kuzatib boradi, kompaniyangizga mosini topadi, oddiy tilda tushuntiradi va muddat o&#39;tib ketmasidan Telegram orqali xabar beradi.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/app.css">
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+</head>
+<body><div id="demo-bar" style="position:sticky;top:0;z-index:999;background:#101b32;color:#fff;font:600 13px/1.4 Inter,system-ui,sans-serif;padding:.5rem 1rem;display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;justify-content:space-between">
+<span>Demo · Intermediary · made-up data · read-only</span><a href="../index.html" style="color:#9fc0ff">Switch role</a></div>
+<div id="demo-note" role="status" hidden style="position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:1000;background:#101b32;color:#fff;font:500 14px/1.4 Inter,system-ui,sans-serif;padding:.7rem 1rem;border-radius:10px;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.25)">This is a read-only demo: nothing is saved or sent here.</div>
+<script>(function(){var n=document.getElementById("demo-note"),t;function show(e){e.preventDefault();n.hidden=false;clearTimeout(t);t=setTimeout(function(){n.hidden=true},2600)}
+document.addEventListener("submit",function(e){var f=e.target;if(f.getAttribute("action")==="../index.html")return;show(e)},true);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-demo-off]");if(a)show(e)},true)})();</script>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="nav__brand" href="app.html"><span class="nav__mark" aria-hidden="true" translate="no">ET</span>E-Tender AI</a>
+      <nav class="nav__links" aria-label="E-Tender AI">
+        
+          
+          
+          
+            <a href="app.html" aria-current="page">Tenderlar</a>
+          
+            <a href="app-board.html" >Mening tenderlarim</a>
+          
+            <a href="app-partners.html" >Hamkorlar</a>
+          
+            <a href="app-documents.html" >Hujjatlar</a>
+          
+            <a href="app-settings.html" >Sozlamalar</a>
+          
+          
+          <form method="get" action="../index.html">
+            <input type="hidden" name="csrf_token" value="">
+            <button class="link-button" type="submit">Chiqish</button>
+          </form>
+        
+        <span class="lang-switch" translate="no" role="group" aria-label="Til">
+          
+            <a href="#" data-demo-off="1" lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a>
+          
+            <a href="#" data-demo-off="1" lang="uz-Cyrl" title="Ўзбекча" >ЎЗ</a>
+          
+            <a href="#" data-demo-off="1" lang="ru" title="Русский" >RU</a>
+          
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+
+<section class="page-hero">
+  <div class="container">
+    <a class="small" href="app.html">← Tenderlar ro&#39;yxatiga qaytish</a>
+    <h1>Server, Kommutator</h1>
+    <div class="tender-card__meta">
+      <span class="badge badge--expired">Muddati tugagan: 30.09.2026</span>
+      <span><a href="app-customers-200000004.html">Namuna davlat universiteti</a></span>
+      <span>Farg&#39;ona viloyati</span>
+      <span>№ D-5031</span>
+    </div>
+  </div>
+</section>
+<section class="page-body">
+  <div class="container detail-grid">
+    <div>
+      
+      <div class="panel advice advice--closed">
+        <div class="advice__head">
+          <span class="muted small">Bu tender bilan ishlashga arziydimi?</span>
+          <strong class="advice__verdict">Ariza qabul qilish tugagan</strong>
+        </div>
+        
+      </div>
+      
+
+      <div class="panel">
+        <h2>Qisqacha</h2>
+        <p style="margin:0">Tender № D-5031. Buyurtmachi: Namuna davlat universiteti, Farg&#39;ona viloyati. Xarid predmeti: Server, Kommutator. Boshlang&#39;ich narx: 362 000 000 so&#39;m. Takliflarni topshirish muddati: 30.09.2026 18:00. Talab qilinadigan hujjatlar: 3 ta. Minimal o&#39;tish bali: 70. Baholash: texnik taklif 60%, narx 40%.</p>
+      </div>
+
+      
+
+      <div class="panel">
+        <h2 style="display:flex;justify-content:space-between;gap:1rem;align-items:center">
+          <span>Kerakli hujjatlar</span>
+          <span class="badge badge--soon">Tayyor: 0/3</span>
+        </h2>
+        
+        <ul class="checklist">
+          
+          <li>
+            <span>Litsenziya
+              
+              <details class="doc-note"><summary class="small">Bu nima va qayerdan olinadi?</summary>
+                <p class="small">Litsenziyalanadigan faoliyat (qurilish, tibbiyot, qo&#39;riqlash va boshqalar) uchun ruxsatnoma.</p>
+                <p class="small"><strong>Qayerdan:</strong> Litsenziyalovchi organdan; ariza my.gov.uz orqali ham topshiriladi.</p>
+                <p class="small"><strong>Qancha vaqt:</strong> Haftalar olishi mumkin: tender e&#39;lon qilingandan keyin olishga ulgurmaysiz, oldindan tekshiring.</p>
+              </details></span>
+            <a class="badge badge--expired" href="app-documents-name-litsenziya.html#upload">Yo&#39;q — yuklash</a>
+          </li>
+          
+          <li>
+            <span>Balans hisoboti
+              
+              <details class="doc-note"><summary class="small">Bu nima va qayerdan olinadi?</summary>
+                <p class="small">So&#39;nggi hisobot davri uchun buxgalteriya balansi yoki moliyaviy hisobot: kompaniyaning moliyaviy holati.</p>
+                <p class="small"><strong>Qayerdan:</strong> Buxgalteringizdan; soliq xizmatiga topshirilgan nusxasi (qabul belgisi bilan).</p>
+                <p class="small"><strong>Qancha vaqt:</strong> Topshirilgan bo&#39;lsa, darhol.</p>
+              </details></span>
+            <a class="badge badge--expired" href="app-documents-name-balans-20hisoboti.html#upload">Yo&#39;q — yuklash</a>
+          </li>
+          
+          <li>
+            <span>Soliq qarzi yo&#39;qligi haqida ma&#39;lumotnoma
+              
+              <details class="doc-note"><summary class="small">Bu nima va qayerdan olinadi?</summary>
+                <p class="small">Soliq va majburiy to&#39;lovlar bo&#39;yicha muddati o&#39;tgan qarz yo&#39;qligi haqida ma&#39;lumotnoma.</p>
+                <p class="small"><strong>Qayerdan:</strong> Soliq xizmatining shaxsiy kabinetida (my.soliq.uz) onlayn so&#39;rash mumkin.</p>
+                <p class="small"><strong>Qancha vaqt:</strong> Odatda bir kun ichida. Ko&#39;pincha yaqinda olingani so&#39;raladi: topshirishdan oldin yangisini oling.</p>
+              </details></span>
+            <a class="badge badge--expired" href="app-documents-name-soliq-20qarzi-20yo-27qligi-20haqida-20ma-27lumotnoma.html#upload">Yo&#39;q — yuklash</a>
+          </li>
+          
+        </ul>
+        
+      </div>
+
+      
+
+      
+
+      
+      <div class="panel">
+        <h2>Malaka talablari</h2>
+        <ul class="checklist"><li><span>Shunga o&#39;xshash ishlar tajribasi</span></li></ul>
+      </div>
+      
+
+      
+      <div class="panel">
+        <h2>Xarid predmeti</h2>
+        
+        
+        <div class="table-wrap">
+          <table class="price-lines">
+            <thead><tr><th>Mahsulot</th><th class="num">Soni</th><th class="num">Birlik narxi</th><th class="num">Odatdagi narx</th></tr></thead>
+            <tbody>
+            
+              <tr>
+                <td>Server</td>
+                <td class="num nowrap">2</td>
+                <td class="num nowrap">145 000 000 so&#39;m</td>
+                <td class="num nowrap"><span class="muted">—</span></td>
+              </tr>
+            
+              <tr>
+                <td>Kommutator</td>
+                <td class="num nowrap">6</td>
+                <td class="num nowrap">12 000 000 so&#39;m</td>
+                <td class="num nowrap"><span class="muted">—</span></td>
+              </tr>
+            
+            </tbody>
+          </table>
+        </div>
+        
+        
+        <p class="muted" style="margin:.8rem 0 0">Server uskunalari xaridi</p>
+      </div>
+      
+
+      
+
+
+<div class="panel" id="similar">
+  
+  <h2>O&#39;xshash ochiq tenderlar</h2>
+  
+<ul class="mini-list">
+  
+  
+  <li>
+    <a href="app-tenders-d-5007.html">Server, Kommutator</a>
+    <span class="muted small">Namuna davlat universiteti · Farg&#39;ona viloyati</span>
+    <span class="mini-list__meta small"><span class="nowrap">362 000 000 so&#39;m</span><span class="badge badge--ok">21 kun qoldi</span></span>
+  </li>
+  
+</ul>
+
+  
+  
+  <h2 style="margin-top:1.2rem">Shu buyurtmachining boshqa ochiq tenderlari</h2>
+  
+<ul class="mini-list">
+  
+  
+  <li>
+    <a href="app-tenders-d-5020.html">Mikroskop</a>
+    <span class="muted small">Namuna davlat universiteti · Farg&#39;ona viloyati</span>
+    <span class="mini-list__meta small"><span class="nowrap">162 500 000 so&#39;m</span><span class="badge badge--ok">21 kun qoldi</span></span>
+  </li>
+  
+  
+  <li>
+    <a href="app-tenders-d-5008.html">Mikroskop</a>
+    <span class="muted small">Namuna davlat universiteti · Farg&#39;ona viloyati</span>
+    <span class="mini-list__meta small"><span class="nowrap">162 500 000 so&#39;m</span><span class="badge badge--ok">24 kun qoldi</span></span>
+  </li>
+  
+  
+  <li>
+    <a href="app-tenders-d-5024.html">Kartrij</a>
+    <span class="muted small">Namuna davlat universiteti · Farg&#39;ona viloyati</span>
+    <span class="mini-list__meta small"><span class="nowrap">84 000 000 so&#39;m</span><span class="badge badge--ok">37 kun qoldi</span></span>
+  </li>
+  
+</ul>
+
+  
+</div>
+
+    </div>
+
+    <aside>
+      <div class="panel">
+        <h2>Asosiy shartlar</h2>
+        <dl class="facts">
+          <dt>Boshlang&#39;ich narx</dt><dd class="nowrap">362 000 000 so&#39;m</dd>
+          <dt>Topshirish muddati</dt><dd>30.09.2026</dd>
+          <dt>Ariza uchun berilgan vaqt</dt><dd>18 kun</dd>
+          <dt>Tuman</dt><dd>Farg&#39;ona shahri</dd>
+          <dt>Holati</dt><dd>Yakunlangan</dd>
+          <dt>Turi</dt><dd>Tender</dd>
+          <dt>Minimal o&#39;tish bali</dt><dd>70</dd>
+          <dt>Baholash (texnik / narx)</dt><dd>60% / 40%</dd>
+          <dt>Avans</dt><dd>15%</dd>
+          <dt>Kafolat</dt><dd>0%</dd>
+        </dl>
+      </div>
+      
+      
+      
+      
+<div class="panel" id="customer">
+  <h2>Buyurtmachi haqida</h2>
+  <dl class="facts">
+    <dt>Bizdagi tenderlari</dt><dd>10</dd>
+    <dt>Hozir ochiq</dt><dd>6</dd>
+    <dt>Oyiga o&#39;rtacha</dt><dd>≈ 1.4</dd>
+    <dt>Bekor qilgani</dt>
+    <dd>0</dd>
+    
+    <dt>Avans</dt>
+    <dd>odatda 50%</dd>
+    
+    <dt>Ariza berish muddati</dt><dd>odatda 18 kun</dd>
+    <dt>Kafolat</dt><dd>odatda 2%</dd>
+    <dt>Odatiy narx</dt><dd class="nowrap">123 250 000 so&#39;m</dd>
+    
+  </dl>
+  
+  <h3 class="panel__subtitle">Ko&#39;p xarid qiladi</h3>
+  <ul class="buy-tags"><li>Kompyuter <span class="muted">· 7</span></li><li>Ta&#39;lim <span class="muted">· 3</span></li></ul>
+  
+  
+  <a class="btn btn--block" style="margin-top:1rem" href="app-customers-200000004.html">Barcha tenderlari →</a>
+  
+  <p class="field__hint" style="margin:.7rem 0 0">Biz 05.06.2026 dan beri yig&#39;gan tenderlar bo&#39;yicha. Portaldagi to&#39;liq tarix emas.</p>
+</div>
+      
+      <div class="panel">
+        
+          <form method="post" action="#">
+            <input type="hidden" name="csrf_token" value="">
+            <input type="hidden" name="next" value="/app/tenders/D-5031">
+            <button class="btn btn--primary btn--block" type="submit">+ Doskaga qo&#39;shish</button>
+          </form>
+        
+        <a class="btn btn--block" style="margin-top:.6rem" href="https://etender.uzex.uz/lot/5031" target="_blank" rel="noopener">etender.uzex.uz da ochish ↗</a>
+        <p class="calendar-links small"><a href="guide.html">Birinchi marta qatnashyapsizmi? Qo&#39;llanma →</a></p>
+        
+      </div>
+      <div class="panel" id="share">
+        <h2>Hamkorga yuborish</h2>
+        <form class="form" method="post" action="#" target="_blank">
+          <input type="hidden" name="csrf_token" value="">
+          
+          <div class="field">
+            <label for="share-partner">Kimga</label>
+            <select id="share-partner" name="partner_id">
+              <option value="">— tanlanmagan —</option>
+              <option value="2" >Namuna Qurilish MChJ</option><option value="1" >Namuna Texno MChJ</option>
+            </select>
+          </div>
+          
+          <button class="btn btn--primary btn--block" type="submit">Telegram orqali yuborish ↗</button>
+        </form>
+        <p class="field__hint" style="margin:.5rem 0 0">Telegram tayyor xabar bilan ochiladi: hamkoringiz chatini tanlang.</p>
+        <button type="button" class="btn btn--block" data-copy="share-text" data-copied="Nusxalandi ✓" style="margin-top:.6rem" hidden>Matnni nusxalash</button>
+        <details style="margin-top:.6rem">
+          <summary class="small">Xabar matni (WhatsApp va boshqalar uchun)</summary>
+          <textarea id="share-text" readonly rows="9" style="margin-top:.5rem" aria-label="Xabar matni (WhatsApp va boshqalar uchun)">Sizga mos tender:
+📋 Server, Kommutator
+Buyurtmachi: Namuna davlat universiteti, Farg&#39;ona viloyati
+Narx: 362 000 000 so&#39;m · Muddat: 30.09.2026 18:00
+Hujjatlar: Litsenziya, Balans hisoboti, Soliq qarzi yo&#39;qligi haqida ma&#39;lumotnoma
+https://etender.uzex.uz/lot/5031</textarea>
+        </details>
+      </div>
+      
+      
+      
+    </aside>
+  </div>
+</section>
+</main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <div>
+        <span>© 2026 E-Tender AI · Toshkent, O&#39;zbekiston</span>
+        <p>E-Tender AI mustaqil xizmat. UZEX va etender.uzex.uz bilan bog&#39;liq emas.</p>
+      </div>
+      <div class="footer-links">
+        <a href="guide.html">Birinchi tender qo&#39;llanmasi</a>
+        <a href="terms.html">Foydalanish shartlari</a><a href="privacy.html">Maxfiylik siyosati</a>
+        
+        <a href="app.html">Kabinet</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/js/app.js" defer></script>
+</body>
+</html>

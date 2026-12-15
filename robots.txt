@@ -1,4 +1,6 @@
 User-agent: *
+# Saved demo copies of my projects, with made-up data: not for search results.
+Disallow: /demos/
 Allow: /
 
 Sitemap: https://karimov-dev.uz/sitemap.xml

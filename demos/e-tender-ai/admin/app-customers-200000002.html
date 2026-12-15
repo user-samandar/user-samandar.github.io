@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Namuna shahar xalq ta&#39;limi bo&#39;limi · E-Tender AI</title>
+  <meta name="description" content="E-Tender AI etender.uzex.uz dagi tenderlarni kuzatib boradi, kompaniyangizga mosini topadi, oddiy tilda tushuntiradi va muddat o&#39;tib ketmasidan Telegram orqali xabar beradi.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/app.css">
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+</head>
+<body><div id="demo-bar" style="position:sticky;top:0;z-index:999;background:#101b32;color:#fff;font:600 13px/1.4 Inter,system-ui,sans-serif;padding:.5rem 1rem;display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;justify-content:space-between">
+<span>Demo · Admin · made-up data · read-only</span><a href="../index.html" style="color:#9fc0ff">Switch role</a></div>
+<div id="demo-note" role="status" hidden style="position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:1000;background:#101b32;color:#fff;font:500 14px/1.4 Inter,system-ui,sans-serif;padding:.7rem 1rem;border-radius:10px;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.25)">This is a read-only demo: nothing is saved or sent here.</div>
+<script>(function(){var n=document.getElementById("demo-note"),t;function show(e){e.preventDefault();n.hidden=false;clearTimeout(t);t=setTimeout(function(){n.hidden=true},2600)}
+document.addEventListener("submit",function(e){var f=e.target;if(f.getAttribute("action")==="../index.html")return;show(e)},true);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-demo-off]");if(a)show(e)},true)})();</script>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="nav__brand" href="app.html"><span class="nav__mark" aria-hidden="true" translate="no">ET</span>E-Tender AI</a>
+      <nav class="nav__links" aria-label="E-Tender AI">
+        
+          
+          
+          
+            <a href="app.html" >Tenderlar</a>
+          
+            <a href="app-board.html" >Mening tenderlarim</a>
+          
+            <a href="app-documents.html" >Hujjatlar</a>
+          
+            <a href="app-settings.html" >Sozlamalar</a>
+          
+          <a href="admin.html" >Boshqaruv</a>
+          <form method="get" action="../index.html">
+            <input type="hidden" name="csrf_token" value="">
+            <button class="link-button" type="submit">Chiqish</button>
+          </form>
+        
+        <span class="lang-switch" translate="no" role="group" aria-label="Til">
+          
+            <a href="#" data-demo-off="1" lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a>
+          
+            <a href="#" data-demo-off="1" lang="uz-Cyrl" title="Ўзбекча" >ЎЗ</a>
+          
+            <a href="#" data-demo-off="1" lang="ru" title="Русский" >RU</a>
+          
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<section class="page-hero">
+  <div class="container">
+    <a class="small" href="app.html">← Tenderlar ro&#39;yxatiga qaytish</a>
+    <h1>Namuna shahar xalq ta&#39;limi bo&#39;limi</h1>
+    <div class="tender-card__meta">
+      <span>STIR: 200000002</span>
+      <span>Toshkent shahri</span>
+    </div>
+  </div>
+</section>
+<section class="page-body">
+  <div class="container detail-grid">
+    <div>
+      
+      <h2 style="margin-top:0">Ochiq tenderlari</h2>
+      
+        <div class="tender-list">
+
+<article class="tender-card ">
+  <div class="tender-card__top">
+    <span class="badge badge--soon">3 kun qoldi</span>
+    
+    
+  </div>
+  <h3><a href="app-tenders-d-5001.html">Noutbuk, Printer</a></h3>
+  <div class="tender-card__meta">
+    <span><a class="quiet-link" href="app-customers-200000002.html">Namuna shahar xalq ta&#39;limi bo&#39;limi</a></span>
+    <span>Toshkent shahri</span>
+    <span>№ D-5001</span>
+  </div>
+  <div class="tender-card__meta">
+    <span>Boshlang&#39;ich narx: <strong>199 200 000 so&#39;m</strong></span>
+    <span>Topshirish muddati: <strong>18.12.2026</strong></span>
+  </div>
+  
+  
+  <p class="tender-card__summary">Tender № D-5001. Buyurtmachi: Namuna shahar xalq ta&#39;limi bo&#39;limi, Toshkent shahri. Xarid predmeti: Noutbuk, Printer. Boshlang&#39;ich narx: 199 200 000 so&#39;m. Takliflarni topshirish muddati: 18.12.2026 18:00. Talab qilinadigan hujjatlar: 3 ta. Minimal o&#39;tish bali: 70. Baholash: texnik taklif 60%, narx 40%.</p>
+  <div class="tender-card__actions">
+    <a class="btn btn--small" href="app-tenders-d-5001.html">Batafsil</a>
+    
+      <form method="post" action="#">
+        <input type="hidden" name="csrf_token" value="">
+        <input type="hidden" name="next" value="/app/customers/200000002">
+        
+        <button class="btn btn--small" type="submit">+ Doskaga qo&#39;shish</button>
+      </form>
+    
+    <form method="post" action="#" target="_blank">
+      <input type="hidden" name="csrf_token" value="">
+      
+      <button class="btn btn--small" type="submit">↗ Hamkorga yuborish</button>
+    </form>
+    
+  </div>
+</article>
+
+<article class="tender-card ">
+  <div class="tender-card__top">
+    <span class="badge badge--ok">6 kun qoldi</span>
+    
+    
+  </div>
+  <h3><a href="app-tenders-d-5002.html">Ofis stoli, Ofis stuli</a></h3>
+  <div class="tender-card__meta">
+    <span><a class="quiet-link" href="app-customers-200000002.html">Namuna shahar xalq ta&#39;limi bo&#39;limi</a></span>
+    <span>Toshkent shahri</span>
+    <span>№ D-5002</span>
+  </div>
+  <div class="tender-card__meta">
+    <span>Boshlang&#39;ich narx: <strong>108 000 000 so&#39;m</strong></span>
+    <span>Topshirish muddati: <strong>21.12.2026</strong></span>
+  </div>
+  
+  
+  <div class="risk-chips"><span class="risk-chip risk-chip--medium" title="Avans to&#39;lanmaydi: yetkazib berishgacha xarajatlarni o&#39;z hisobingizdan qoplaysiz.">Avanssiz</span><span class="risk-chip risk-chip--medium" title="Kafolat 5% (5 400 000 so&#39;m): bu mablag&#39;ni yoki bank kafolatini oldindan tayyorlang.">Kafolat 5%</span></div>
+  
+  <p class="tender-card__summary">Tender № D-5002. Buyurtmachi: Namuna shahar xalq ta&#39;limi bo&#39;limi, Toshkent shahri. Xarid predmeti: Ofis stoli, Ofis stuli. Boshlang&#39;ich narx: 108 000 000 so&#39;m. Takliflarni topshirish muddati: 21.12.2026 18:00. Talab qilinadigan hujjatlar: 3 ta. Minimal o&#39;tish bali: 70. Baholash: texnik taklif 60%, narx 40%.</p>
+  <div class="tender-card__actions">
+    <a class="btn btn--small" href="app-tenders-d-5002.html">Batafsil</a>
+    
+      <form method="post" action="#">
+        <input type="hidden" name="csrf_token" value="">
+        <input type="hidden" name="next" value="/app/customers/200000002">
+        
+        <button class="btn btn--small" type="submit">+ Doskaga qo&#39;shish</button>
+      </form>
+    
+    <form method="post" action="#" target="_blank">
+      <input type="hidden" name="csrf_token" value="">
+      
+      <button class="btn btn--small" type="submit">↗ Hamkorga yuborish</button>
+    </form>
+    
+  </div>
+</article>
+
+<article class="tender-card ">
+  <div class="tender-card__top">
+    <span class="badge badge--ok">9 kun qoldi</span>
+    
+    
+  </div>
+  <h3><a href="app-tenders-d-5017.html">Ofis stoli, Ofis stuli</a></h3>
+  <div class="tender-card__meta">
+    <span><a class="quiet-link" href="app-customers-200000002.html">Namuna shahar xalq ta&#39;limi bo&#39;limi</a></span>
+    <span>Toshkent shahri</span>
+    <span>№ D-5017</span>
+  </div>
+  <div class="tender-card__meta">
+    <span>Boshlang&#39;ich narx: <strong>108 000 000 so&#39;m</strong></span>
+    <span>Topshirish muddati: <strong>24.12.2026</strong></span>
+  </div>
+  
+  
+  <div class="risk-chips"><span class="risk-chip risk-chip--medium" title="Avans to&#39;lanmaydi: yetkazib berishgacha xarajatlarni o&#39;z hisobingizdan qoplaysiz.">Avanssiz</span><span class="risk-chip risk-chip--medium" title="Kafolat 5% (5 400 000 so&#39;m): bu mablag&#39;ni yoki bank kafolatini oldindan tayyorlang.">Kafolat 5%</span></div>
+  
+  <p class="tender-card__summary">Tender № D-5017. Buyurtmachi: Namuna shahar xalq ta&#39;limi bo&#39;limi, Toshkent shahri. Xarid predmeti: Ofis stoli, Ofis stuli. Boshlang&#39;ich narx: 108 000 000 so&#39;m. Takliflarni topshirish muddati: 24.12.2026 18:00. Talab qilinadigan hujjatlar: 3 ta. Minimal o&#39;tish bali: 70. Baholash: texnik taklif 60%, narx 40%.</p>
+  <div class="tender-card__actions">
+    <a class="btn btn--small" href="app-tenders-d-5017.html">Batafsil</a>
+    
+      <form method="post" action="#">
+        <input type="hidden" name="csrf_token" value="">
+        <input type="hidden" name="next" value="/app/customers/200000002">
+        
+        <button class="btn btn--small" type="submit">+ Doskaga qo&#39;shish</button>
+      </form>
+    
+    <form method="post" action="#" target="_blank">
+      <input type="hidden" name="csrf_token" value="">
+      
+      <button class="btn btn--small" type="submit">↗ Hamkorga yuborish</button>
+    </form>
+    
+  </div>
+</article>
+
+<article class="tender-card ">
+  <div class="tender-card__top">
+    <span class="badge badge--ok">27 kun qoldi</span>
+    
+    
+  </div>
+  <h3><a href="app-tenders-d-5009.html">A4 qog&#39;oz, Papka</a></h3>
+  <div class="tender-card__meta">
+    <span><a class="quiet-link" href="app-customers-200000002.html">Namuna shahar xalq ta&#39;limi bo&#39;limi</a></span>
+    <span>Toshkent shahri</span>
+    <span>№ D-5009</span>
+  </div>
+  <div class="tender-card__meta">
+    <span>Boshlang&#39;ich narx: <strong>100 200 000 so&#39;m</strong></span>
+    <span>Topshirish muddati: <strong>11.01.2027</strong></span>
+  </div>
+  
+  
+  <p class="tender-card__summary">Tender № D-5009. Buyurtmachi: Namuna shahar xalq ta&#39;limi bo&#39;limi, Toshkent shahri. Xarid predmeti: A4 qog&#39;oz, Papka. Boshlang&#39;ich narx: 100 200 000 so&#39;m. Takliflarni topshirish muddati: 11.01.2027 18:00. Talab qilinadigan hujjatlar: 3 ta. Minimal o&#39;tish bali: 70. Baholash: texnik taklif 60%, narx 40%.</p>
+  <div class="tender-card__actions">
+    <a class="btn btn--small" href="app-tenders-d-5009.html">Batafsil</a>
+    
+      <form method="post" action="#">
+        <input type="hidden" name="csrf_token" value="">
+        <input type="hidden" name="next" value="/app/customers/200000002">
+        
+        <button class="btn btn--small" type="submit">+ Doskaga qo&#39;shish</button>
+      </form>
+    
+    <form method="post" action="#" target="_blank">
+      <input type="hidden" name="csrf_token" value="">
+      
+      <button class="btn btn--small" type="submit">↗ Hamkorga yuborish</button>
+    </form>
+    
+  </div>
+</article>
+
+<article class="tender-card ">
+  <div class="tender-card__top">
+    <span class="badge badge--ok">29 kun qoldi</span>
+    
+    
+  </div>
+  <h3><a href="app-tenders-d-5022.html">Guruch, O&#39;simlik yog&#39;i</a></h3>
+  <div class="tender-card__meta">
+    <span><a class="quiet-link" href="app-customers-200000002.html">Namuna shahar xalq ta&#39;limi bo&#39;limi</a></span>
+    <span>Toshkent shahri</span>
+    <span>№ D-5022</span>
+  </div>
+  <div class="tender-card__meta">
+    <span>Boshlang&#39;ich narx: <strong>64 800 000 so&#39;m</strong></span>
+    <span>Topshirish muddati: <strong>13.01.2027</strong></span>
+  </div>
+  
+  
+  <p class="tender-card__summary">Tender № D-5022. Buyurtmachi: Namuna shahar xalq ta&#39;limi bo&#39;limi, Toshkent shahri. Xarid predmeti: Guruch, O&#39;simlik yog&#39;i. Boshlang&#39;ich narx: 64 800 000 so&#39;m. Takliflarni topshirish muddati: 13.01.2027 18:00. Talab qilinadigan hujjatlar: 3 ta. Minimal o&#39;tish bali: 70. Baholash: texnik taklif 60%, narx 40%.</p>
+  <div class="tender-card__actions">
+    <a class="btn btn--small" href="app-tenders-d-5022.html">Batafsil</a>
+    
+      <form method="post" action="#">
+        <input type="hidden" name="csrf_token" value="">
+        <input type="hidden" name="next" value="/app/customers/200000002">
+        
+        <button class="btn btn--small" type="submit">+ Doskaga qo&#39;shish</button>
+      </form>
+    
+    <form method="post" action="#" target="_blank">
+      <input type="hidden" name="csrf_token" value="">
+      
+      <button class="btn btn--small" type="submit">↗ Hamkorga yuborish</button>
+    </form>
+    
+  </div>
+</article>
+
+<article class="tender-card ">
+  <div class="tender-card__top">
+    <span class="badge badge--ok">36 kun qoldi</span>
+    
+    
+  </div>
+  <h3><a href="app-tenders-d-5012.html">Guruch, O&#39;simlik yog&#39;i</a></h3>
+  <div class="tender-card__meta">
+    <span><a class="quiet-link" href="app-customers-200000002.html">Namuna shahar xalq ta&#39;limi bo&#39;limi</a></span>
+    <span>Toshkent shahri</span>
+    <span>№ D-5012</span>
+  </div>
+  <div class="tender-card__meta">
+    <span>Boshlang&#39;ich narx: <strong>64 800 000 so&#39;m</strong></span>
+    <span>Topshirish muddati: <strong>20.01.2027</strong></span>
+  </div>
+  
+  
+  <p class="tender-card__summary">Tender № D-5012. Buyurtmachi: Namuna shahar xalq ta&#39;limi bo&#39;limi, Toshkent shahri. Xarid predmeti: Guruch, O&#39;simlik yog&#39;i. Boshlang&#39;ich narx: 64 800 000 so&#39;m. Takliflarni topshirish muddati: 20.01.2027 18:00. Talab qilinadigan hujjatlar: 3 ta. Minimal o&#39;tish bali: 70. Baholash: texnik taklif 60%, narx 40%.</p>
+  <div class="tender-card__actions">
+    <a class="btn btn--small" href="app-tenders-d-5012.html">Batafsil</a>
+    
+      <form method="post" action="#">
+        <input type="hidden" name="csrf_token" value="">
+        <input type="hidden" name="next" value="/app/customers/200000002">
+        
+        <button class="btn btn--small" type="submit">+ Doskaga qo&#39;shish</button>
+      </form>
+    
+    <form method="post" action="#" target="_blank">
+      <input type="hidden" name="csrf_token" value="">
+      
+      <button class="btn btn--small" type="submit">↗ Hamkorga yuborish</button>
+    </form>
+    
+  </div>
+</article></div>
+      
+      
+        <h2>Oxirgi yopilgan tenderlari</h2>
+        <div class="tender-list">
+
+<article class="tender-card tender-card--expired">
+  <div class="tender-card__top">
+    <span class="badge badge--expired">Muddati tugagan: 05.12.2026</span>
+    
+    
+  </div>
+  <h3><a href="app-tenders-d-5025.html">Noutbuk, Printer</a></h3>
+  <div class="tender-card__meta">
+    <span><a class="quiet-link" href="app-customers-200000002.html">Namuna shahar xalq ta&#39;limi bo&#39;limi</a></span>
+    <span>Toshkent shahri</span>
+    <span>№ D-5025</span>
+  </div>
+  <div class="tender-card__meta">
+    <span>Boshlang&#39;ich narx: <strong>199 200 000 so&#39;m</strong></span>
+    <span>Topshirish muddati: <strong>05.12.2026</strong></span>
+  </div>
+  
+  
+  <p class="tender-card__summary">Tender № D-5025. Buyurtmachi: Namuna shahar xalq ta&#39;limi bo&#39;limi, Toshkent shahri. Xarid predmeti: Noutbuk, Printer. Boshlang&#39;ich narx: 199 200 000 so&#39;m. Takliflarni topshirish muddati: 05.12.2026 18:00. Talab qilinadigan hujjatlar: 3 ta. Minimal o&#39;tish bali: 70. Baholash: texnik taklif 60%, narx 40%.</p>
+  <div class="tender-card__actions">
+    <a class="btn btn--small" href="app-tenders-d-5025.html">Batafsil</a>
+    
+      <form method="post" action="#">
+        <input type="hidden" name="csrf_token" value="">
+        <input type="hidden" name="next" value="/app/customers/200000002">
+        
+        <button class="btn btn--small" type="submit">+ Doskaga qo&#39;shish</button>
+      </form>
+    
+    <form method="post" action="#" target="_blank">
+      <input type="hidden" name="csrf_token" value="">
+      
+      <button class="btn btn--small" type="submit">↗ Hamkorga yuborish</button>
+    </form>
+    
+  </div>
+</article>
+
+<article class="tender-card tender-card--expired">
+  <div class="tender-card__top">
+    <span class="badge badge--expired">Muddati tugagan: 24.11.2026</span>
+    
+    
+  </div>
+  <h3><a href="app-tenders-d-5026.html">Ofis stoli, Ofis stuli</a></h3>
+  <div class="tender-card__meta">
+    <span><a class="quiet-link" href="app-customers-200000002.html">Namuna shahar xalq ta&#39;limi bo&#39;limi</a></span>
+    <span>Toshkent shahri</span>
+    <span>№ D-5026</span>
+  </div>
+  <div class="tender-card__meta">
+    <span>Boshlang&#39;ich narx: <strong>108 000 000 so&#39;m</strong></span>
+    <span>Topshirish muddati: <strong>24.11.2026</strong></span>
+  </div>
+  
+  
+  <div class="risk-chips"><span class="risk-chip risk-chip--medium" title="Avans to&#39;lanmaydi: yetkazib berishgacha xarajatlarni o&#39;z hisobingizdan qoplaysiz.">Avanssiz</span><span class="risk-chip risk-chip--medium" title="Kafolat 5% (5 400 000 so&#39;m): bu mablag&#39;ni yoki bank kafolatini oldindan tayyorlang.">Kafolat 5%</span></div>
+  
+  <p class="tender-card__summary">Tender № D-5026. Buyurtmachi: Namuna shahar xalq ta&#39;limi bo&#39;limi, Toshkent shahri. Xarid predmeti: Ofis stoli, Ofis stuli. Boshlang&#39;ich narx: 108 000 000 so&#39;m. Takliflarni topshirish muddati: 24.11.2026 18:00. Talab qilinadigan hujjatlar: 3 ta. Minimal o&#39;tish bali: 70. Baholash: texnik taklif 60%, narx 40%.</p>
+  <div class="tender-card__actions">
+    <a class="btn btn--small" href="app-tenders-d-5026.html">Batafsil</a>
+    
+      <form method="post" action="#">
+        <input type="hidden" name="csrf_token" value="">
+        <input type="hidden" name="next" value="/app/customers/200000002">
+        
+        <button class="btn btn--small" type="submit">+ Doskaga qo&#39;shish</button>
+      </form>
+    
+    <form method="post" action="#" target="_blank">
+      <input type="hidden" name="csrf_token" value="">
+      
+      <button class="btn btn--small" type="submit">↗ Hamkorga yuborish</button>
+    </form>
+    
+  </div>
+</article>
+
+<article class="tender-card tender-card--expired">
+  <div class="tender-card__top">
+    <span class="badge badge--expired">Muddati tugagan: 08.09.2026</span>
+    
+    
+  </div>
+  <h3><a href="app-tenders-d-5033.html">A4 qog&#39;oz, Papka</a></h3>
+  <div class="tender-card__meta">
+    <span><a class="quiet-link" href="app-customers-200000002.html">Namuna shahar xalq ta&#39;limi bo&#39;limi</a></span>
+    <span>Toshkent shahri</span>
+    <span>№ D-5033</span>
+  </div>
+  <div class="tender-card__meta">
+    <span>Boshlang&#39;ich narx: <strong>100 200 000 so&#39;m</strong></span>
+    <span>Topshirish muddati: <strong>08.09.2026</strong></span>
+  </div>
+  
+  
+  <p class="tender-card__summary">Tender № D-5033. Buyurtmachi: Namuna shahar xalq ta&#39;limi bo&#39;limi, Toshkent shahri. Xarid predmeti: A4 qog&#39;oz, Papka. Boshlang&#39;ich narx: 100 200 000 so&#39;m. Takliflarni topshirish muddati: 08.09.2026 18:00. Talab qilinadigan hujjatlar: 3 ta. Minimal o&#39;tish bali: 70. Baholash: texnik taklif 60%, narx 40%.</p>
+  <div class="tender-card__actions">
+    <a class="btn btn--small" href="app-tenders-d-5033.html">Batafsil</a>
+    
+      <form method="post" action="#">
+        <input type="hidden" name="csrf_token" value="">
+        <input type="hidden" name="next" value="/app/customers/200000002">
+        
+        <button class="btn btn--small" type="submit">+ Doskaga qo&#39;shish</button>
+      </form>
+    
+    <form method="post" action="#" target="_blank">
+      <input type="hidden" name="csrf_token" value="">
+      
+      <button class="btn btn--small" type="submit">↗ Hamkorga yuborish</button>
+    </form>
+    
+  </div>
+</article>
+
+<article class="tender-card tender-card--expired">
+  <div class="tender-card__top">
+    <span class="badge badge--expired">Muddati tugagan: 06.08.2026</span>
+    
+    
+  </div>
+  <h3><a href="app-tenders-d-5036.html">Guruch, O&#39;simlik yog&#39;i</a></h3>
+  <div class="tender-card__meta">
+    <span><a class="quiet-link" href="app-customers-200000002.html">Namuna shahar xalq ta&#39;limi bo&#39;limi</a></span>
+    <span>Toshkent shahri</span>
+    <span>№ D-5036</span>
+  </div>
+  <div class="tender-card__meta">
+    <span>Boshlang&#39;ich narx: <strong>64 800 000 so&#39;m</strong></span>
+    <span>Topshirish muddati: <strong>06.08.2026</strong></span>
+  </div>
+  
+  
+  <p class="tender-card__summary">Tender № D-5036. Buyurtmachi: Namuna shahar xalq ta&#39;limi bo&#39;limi, Toshkent shahri. Xarid predmeti: Guruch, O&#39;simlik yog&#39;i. Boshlang&#39;ich narx: 64 800 000 so&#39;m. Takliflarni topshirish muddati: 06.08.2026 18:00. Talab qilinadigan hujjatlar: 3 ta. Minimal o&#39;tish bali: 70. Baholash: texnik taklif 60%, narx 40%.</p>
+  <div class="tender-card__actions">
+    <a class="btn btn--small" href="app-tenders-d-5036.html">Batafsil</a>
+    
+      <form method="post" action="#">
+        <input type="hidden" name="csrf_token" value="">
+        <input type="hidden" name="next" value="/app/customers/200000002">
+        
+        <button class="btn btn--small" type="submit">+ Doskaga qo&#39;shish</button>
+      </form>
+    
+    <form method="post" action="#" target="_blank">
+      <input type="hidden" name="csrf_token" value="">
+      
+      <button class="btn btn--small" type="submit">↗ Hamkorga yuborish</button>
+    </form>
+    
+  </div>
+</article></div>
+      
+    </div>
+    <aside>
+      
+<div class="panel" id="customer">
+  <h2>Buyurtmachi haqida</h2>
+  <dl class="facts">
+    <dt>Bizdagi tenderlari</dt><dd>10</dd>
+    <dt>Hozir ochiq</dt><dd>6</dd>
+    <dt>Oyiga o&#39;rtacha</dt><dd>≈ 1.8</dd>
+    <dt>Bekor qilgani</dt>
+    <dd>0</dd>
+    
+    <dt>Avans</dt>
+    <dd>odatda 30%</dd>
+    
+    <dt>Ariza berish muddati</dt><dd>odatda 14 kun</dd>
+    <dt>Kafolat</dt><dd>odatda 3%</dd>
+    <dt>Odatiy narx</dt><dd class="nowrap">104 100 000 so&#39;m</dd>
+    
+  </dl>
+  
+  <h3 class="panel__subtitle">Ko&#39;p xarid qiladi</h3>
+  <ul class="buy-tags"><li>Mebel <span class="muted">· 3</span></li><li>Oziq-ovqat <span class="muted">· 3</span></li><li>Kompyuter <span class="muted">· 2</span></li><li>Kanselyariya <span class="muted">· 2</span></li></ul>
+  
+  
+  <p class="field__hint" style="margin:.7rem 0 0">Biz 23.07.2026 dan beri yig&#39;gan tenderlar bo&#39;yicha. Portaldagi to&#39;liq tarix emas.</p>
+</div>
+    </aside>
+  </div>
+</section>
+</main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <div>
+        <span>© 2026 E-Tender AI · Toshkent, O&#39;zbekiston</span>
+        <p>E-Tender AI mustaqil xizmat. UZEX va etender.uzex.uz bilan bog&#39;liq emas.</p>
+      </div>
+      <div class="footer-links">
+        <a href="guide.html">Birinchi tender qo&#39;llanmasi</a>
+        <a href="terms.html">Foydalanish shartlari</a><a href="privacy.html">Maxfiylik siyosati</a>
+        
+        <a href="app.html">Kabinet</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/js/app.js" defer></script>
+</body>
+</html>
