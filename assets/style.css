@@ -694,6 +694,17 @@ dialog.booking::backdrop { background: rgba(16, 27, 50, .5); -webkit-backdrop-fi
 .pay-steps strong { font-weight: 800; }
 .pay-steps span { color: var(--muted); }
 .donate-thanks { margin: 1.4rem 0 0; color: var(--muted); font-weight: 600; text-align: center; }
+.pay-amount { display: grid; gap: .35rem; width: 100%; color: var(--muted); font-size: .85rem; font-weight: 600; }
+.pay-amount__field { display: flex; align-items: center; gap: .5rem; padding: 0 .9rem 0 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; transition: border-color .15s ease, box-shadow .15s ease; }
+.pay-amount__field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.pay-amount input { flex: 1; min-width: 0; padding: .65rem .9rem; border: 0; border-radius: 12px; background: transparent; color: var(--text); font: inherit; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; outline: none; }
+.pay-amount b { color: var(--muted); font-size: .95rem; }
+.pay-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; width: 100%; }
+.pay-btn { justify-content: center; padding: .8rem .75rem; border-radius: 10px; font-size: .92rem; }
+.pay-btn:disabled { opacity: .6; cursor: progress; }
+.donate-status { margin: 0 0 1rem; padding: .9rem 1.1rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--text); font-weight: 600; }
+.donate-status--paid { border-color: #b7ebcd; background: #ecfdf3; color: #0f766e; }
+.donate-status--cancelled, .donate-status--refunded, .donate-status--error, .donate-status--waiting { border-color: #f6dfb5; background: #fff8ec; color: #84520f; }
 
 /* ---- News stories ---------------------------------------------------------------------- */
 .news-feed { display: grid; gap: .75rem; max-width: 980px; }

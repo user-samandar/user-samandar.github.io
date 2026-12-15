@@ -1212,8 +1212,30 @@
     return '<button type="button" class="cbtn' + (primary ? " cbtn--primary" : "") + '" data-copy="' + esc(text) + '" aria-label="' + esc(label) + '">' +
       '<span class="cbtn__idle">' + icon("copy") + esc(label) + '</span><span class="cbtn__done">' + icon("check") + "Copied</span></button>";
   }
+  // Pay with Click / Pay with Payme (donate.checkout in content.js): on once `endpoint` is set.
+  function checkoutOf(p) { return p && p.checkout && p.checkout.endpoint ? p.checkout : null; }
+  function payButtons(amount) {
+    return '<div class="pay-buttons">' + [["click", "Click"], ["payme", "Payme"]].map(function (x) {
+      return '<button type="button" class="cbtn cbtn--primary pay-btn" data-pay="' + x[0] + '" data-amount="' + amount + '">Pay with ' + x[1] + "</button>";
+    }).join("") + "</div>";
+  }
+  function checkoutBox(ck) {
+    var min = Number(ck.min) || 1000, max = Number(ck.max) || 10000000, start = Number(ck.amount) || 50000;
+    return '<article class="donate-box" id="pay"><span class="donate-box__icon">' + icon("card") + "</span><h2>" + fmt(ck.title || "Any amount") + "</h2>" +
+      (ck.text ? "<p>" + fmt(ck.text) + "</p>" : "") +
+      '<label class="pay-amount"><span>' + esc(ck.amountLabel || "Amount") + '</span><span class="pay-amount__field">' +
+      '<input type="number" inputmode="numeric" min="' + min + '" max="' + max + '" step="1" value="' + start + '" data-pay-amount>' +
+      "<b>" + esc(ck.currency || "so'm") + "</b></span></label>" + payButtons(start) +
+      (ck.note ? '<p class="donate-box__note">' + fmt(ck.note) + "</p>" : "") + "</article>";
+  }
+  // donate.html?donation=<number>: Payme or Click sent the donor back here.
+  function donationParam() {
+    var id = "";
+    try { id = new URLSearchParams(location.search).get("donation") || ""; } catch (e) { id = ""; }
+    return /^[a-f0-9]{24}$/.test(id) ? id : "";
+  }
   RENDER.donate = function (p) {
-    var co = p.coffee, m = p.methods || {};
+    var co = p.coffee, m = p.methods || {}, ck = checkoutOf(p);
     var digits = String(m.cardNumber || "").replace(/\D/g, "");
     var coffee = "";
     if (co) {
@@ -1226,14 +1248,15 @@
           return '<label class="coffee-pick__option"><input type="radio" name="coffees" value="' + n + '"' + (i === 0 ? " checked" : "") + "><span><b>" + n + "</b>" + (n === 1 ? "coffee" : "coffees") + "</span></label>";
         }).join("") + "</fieldset>" +
         '<div class="coffee-total"><span>Total</span><strong data-coffee-total aria-live="polite">' + money(price * opts[0], cur) + "</strong></div>" +
-        '<div class="donate-box__actions">' + copyButton(String(price * opts[0]), "Copy amount").replace("data-copy=", "data-coffee-copy data-copy=") +
-        '<a class="cbtn cbtn--primary" href="#card">' + fmt(co.sendLabel || "Send it to my card") + " ↓</a></div>" +
+        (ck ? payButtons(price * opts[0]) :
+          '<div class="donate-box__actions">' + copyButton(String(price * opts[0]), "Copy amount").replace("data-copy=", "data-coffee-copy data-copy=") +
+          '<a class="cbtn cbtn--primary" href="#card">' + fmt(co.sendLabel || "Send it to my card") + " ↓</a></div>") +
         '<p class="donate-box__note">' + money(price, cur) + " " + esc(co.perLabel || "per coffee") + "</p></article>";
     }
     var steps = arr(m.apps).map(function (a) {
       return "<li><strong>" + fmt(a.name) + "</strong><span>" + fmt(a.steps) + "</span></li>";
     }).join("");
-    var methods = '<article class="donate-box" id="card"><span class="donate-box__icon">' + icon("card") + "</span><h2>" + fmt(m.title) + "</h2>" +
+    var methods = ck ? checkoutBox(ck) : '<article class="donate-box" id="card"><span class="donate-box__icon">' + icon("card") + "</span><h2>" + fmt(m.title) + "</h2>" +
       (m.text ? "<p>" + fmt(m.text) + "</p>" : "") +
       '<div class="pay-card' + (digits ? "" : " pay-card--empty") + '"><div class="pay-card__top"><span class="pay-card__chip" aria-hidden="true"></span>' +
       '<span class="pay-card__type">' + esc(m.cardType || "") + "</span></div>" +
@@ -1241,9 +1264,65 @@
       '<p class="pay-card__name">' + esc(m.cardName || plain(S.name)) + "</p></div>" +
       '<div class="donate-box__actions">' + (digits ? copyButton(digits, "Copy card number", true) : '<p class="pay-soon">' + fmt(m.soon || "Card details are coming soon.") + "</p>") + "</div>" +
       (steps ? '<ul class="pay-steps">' + steps + "</ul>" : "") + "</article>";
-    var html = '<div class="donate-grid">' + coffee + methods + "</div>" + (p.thanks ? '<p class="donate-thanks">' + fmt(p.thanks) + "</p>" : "");
+    var back = ck && donationParam();
+    var status = back ? '<p class="donate-status" data-donation="' + back + '" role="status" aria-live="polite">' + fmt(donateText(ck, "checking")) + "</p>" : "";
+    var html = status + '<div class="donate-grid">' + coffee + methods + "</div>" + (p.thanks ? '<p class="donate-thanks">' + fmt(p.thanks) + "</p>" : "");
     return pageHero(p) + stack([html], true) + '<div class="toast" role="status" aria-live="polite"></div>';
   };
+
+  var DONATE_TEXTS = {
+    checking: "Checking your payment…",
+    paid: "**Thank you!** Your donation of {amount} arrived.",
+    cancelled: "The payment didn't go through, so nothing was taken. You can try again below.",
+    refunded: "This donation was refunded.",
+    waiting: "Your payment is still being confirmed. If you paid, it will arrive in a minute or two. Thank you!",
+    error: "I couldn't check your payment just now. If you paid, it's on its way. Thank you!",
+  };
+  function donateText(ck, key) { return (ck.messages && ck.messages[key]) || DONATE_TEXTS[key]; }
+  function startCheckout(btn) {
+    var ck = checkoutOf(S.donate), method = btn.getAttribute("data-pay"), name = method === "payme" ? "Payme" : "Click";
+    var box = btn.closest(".donate-box"), input = box && box.querySelector("[data-pay-amount]");
+    var amount = Number(input ? input.value : btn.getAttribute("data-amount"));
+    var min = Number(ck.min) || 1000, max = Number(ck.max) || 10000000, cur = ck.currency || "so'm";
+    if (!(Number.isInteger(amount) && amount >= min && amount <= max)) {
+      toast("Choose a whole amount from " + money(min, cur) + " to " + money(max, cur) + ".");
+      if (input) input.focus();
+      return;
+    }
+    if (BUNDLE) { toast("On the live site, this opens " + name + "'s payment page."); return; }
+    trackVisit("link", name + " checkout", true);
+    var buttons = box.querySelectorAll("[data-pay]");
+    buttons.forEach(function (b) { b.disabled = true; });
+    btn.textContent = "Opening " + name + "…";
+    fetch(ck.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ method: method, amount: amount, lang: document.documentElement.lang }) })
+      .then(function (res) { return res.ok ? res.json() : Promise.reject(new Error("HTTP " + res.status)); })
+      .then(function (d) { if (!d || !d.url) throw new Error("no url"); location.href = d.url; })
+      .catch(function () {
+        toast("I couldn't open " + name + " just now. Please try again in a minute.");
+        buttons.forEach(function (b) { b.disabled = false; });
+        btn.textContent = "Pay with " + name;
+      });
+  }
+  // Payme and Click tell the bot a moment after they send the donor back, so ask a few times.
+  function checkDonation() {
+    var el = document.querySelector("[data-donation]"), ck = checkoutOf(S.donate);
+    if (!el || !ck || BUNDLE || !window.fetch) return;
+    var id = el.getAttribute("data-donation"), tries = 0;
+    function say(key, amount) {
+      el.className = "donate-status donate-status--" + key;
+      el.innerHTML = fmt(donateText(ck, key).replace("{amount}", money(amount, ck.currency || "so'm")));
+    }
+    (function ask() {
+      fetch(ck.endpoint + "?id=" + id)
+        .then(function (res) { return res.ok ? res.json() : Promise.reject(new Error("HTTP " + res.status)); })
+        .then(function (d) {
+          if (d.state === "paid" || d.state === "cancelled" || d.state === "refunded") return say(d.state, d.amount);
+          if (++tries < 8) setTimeout(ask, 2500);
+          else say("waiting");
+        })
+        .catch(function () { say("error"); });
+    })();
+  }
 
   /* ---- Pages built from sections (the "More" menu and project pages) ---- */
   // Hobbies, Countries, Recommendations, Studies, Thoughts, AI experiments, the E-Tender AI,
@@ -1658,6 +1737,8 @@
       // Contact page
       var copyBtn = t.closest && t.closest("[data-copy]");
       if (copyBtn) copyFrom(copyBtn);
+      var payBtn = t.closest && t.closest("[data-pay]");
+      if (payBtn && !payBtn.disabled) startCheckout(payBtn);
       var qrBtn = t.closest && t.closest("[data-qr]");
       if (qrBtn) toggleQr(qrBtn);
       if (t.closest && t.closest("[data-vcard]")) saveContact();
@@ -1770,8 +1851,11 @@
       var total = (Number(box.getAttribute("data-price")) || 0) * Number(el.value);
       box.querySelector("[data-coffee-total]").textContent = money(total, box.getAttribute("data-currency") || "");
       var btn = box.querySelector("[data-coffee-copy]");
-      btn.setAttribute("data-copy", String(total));
-      btn.classList.remove("is-done");
+      if (btn) {
+        btn.setAttribute("data-copy", String(total));
+        btn.classList.remove("is-done");
+      }
+      box.querySelectorAll("[data-pay]").forEach(function (b) { b.setAttribute("data-amount", String(total)); });
     });
     // Keep the local time on the Contact page current
     setInterval(function () {
@@ -1918,6 +2002,7 @@
     document.documentElement.lang = translated ? lang : (base && base.languageCode) || "en";
     setTitle(key, page, id);
     seo(key, id, translated ? lang : null);
+    if (key === "donate" && base) checkDonation();
     if (key === "news" && base) {
       var story = id;
       if (!story && !BUNDLE && location.hash) { try { story = decodeURIComponent(location.hash.slice(1)); } catch (e) { story = ""; } }
@@ -1993,7 +2078,11 @@
     } catch (e) { /* storage blocked */ }
     return (blocked = !!(navigator.globalPrivacyControl || navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.webdriver));
   }
-  function popupConfig() { return (S && S.visits && S.visits.popup) || {}; }
+  function popupConfig() {
+    var p = (S && S.visits && S.visits.popup) || {}, ck = checkoutOf(S && S.donate);
+    if (!ck || !ck.privacy || !p.details) return p;
+    return merge(p, { details: p.details + "\n" + ck.privacy }); // a changed popup asks everyone again, as it should
+  }
   // The popup appears when the log is switched on and this browser may be asked; in the preview too, so you can see it.
   function consentWanted() {
     if (!popupConfig().text || visitsOff()) return false;

@@ -1354,6 +1354,24 @@ It was also my first time travelling on my own. After the program I spent a few 
       ],
     },
 
+    // Pay with Click and Payme on their own pages. Off while `endpoint` is empty:
+    // the page then shows the card above. To switch it on, set up donations in
+    // your bot first (its README, "Donations with Click and Payme"), then put the
+    // bot's address + /api/donate here. With it on, the card box becomes
+    // "Any amount", the coffee box gets the same buttons, and the privacy popup
+    // gets the `privacy` line below.
+    checkout: {
+      endpoint: "",          // e.g. "https://samandar-bot.vercel.app/api/donate"
+      title: "Any amount",
+      text: "Choose how much, then pay with Click or Payme using any Uzcard or Humo card.",
+      amount: 50000,         // the amount filled in at first
+      min: 1000,             // keep min and max the same as DONATION_MIN and DONATION_MAX in the bot
+      max: 10000000,
+      currency: "so'm",
+      note: "You pay on Click's or Payme's own secure page, then come back here.",
+      privacy: "- **If you donate:** you pay on Click's or Payme's own page, so I never see your card. My bot only learns the amount and whether it went through, keeps that for 13 months, and tells me in Telegram.",
+    },
+
     thanks: "Thank you for supporting my work!",
   },
 
