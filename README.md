@@ -108,6 +108,8 @@ The **Save contact** button downloads a contact card (`.vcf`) with your name, ti
 
 ## The "More" menu
 
+To hide a page for a while, add its name to `off` near the top of `content.js` (for example `off: ["projects"]`). It disappears from the menus, buttons and link rows, and its address shows "Page not found"; take it out of the list to bring the page back as it was.
+
 **More** at the top right opens a menu when the mouse moves over it; on phones, tap it. Each page in it is a block at the end of `content.js`, and `moreMenu` near the top lists them in order. In each block, `menuLabel`, `menuText` and `menuIcon` are the page's name, the short line under it and its icon in the menu.
 
 | Page | File | What goes in it |

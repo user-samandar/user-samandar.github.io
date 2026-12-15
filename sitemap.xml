@@ -2,7 +2,6 @@
 <!-- The list of pages for search engines. Add a line when you add a page. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://karimov-dev.uz/</loc></url>
-  <url><loc>https://karimov-dev.uz/projects.html</loc></url>
   <url><loc>https://karimov-dev.uz/internship.html</loc></url>
   <url><loc>https://karimov-dev.uz/e-tender-ai.html</loc></url>
   <url><loc>https://karimov-dev.uz/doc-ai.html</loc></url>
