@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Jamoa · E-Tender AI</title>
+  <meta name="description" content="E-Tender AI etender.uzex.uz dagi tenderlarni kuzatib boradi, kompaniyangizga mosini topadi, oddiy tilda tushuntiradi va muddat o&#39;tib ketmasidan Telegram orqali xabar beradi.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/app.css">
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+</head>
+<body><div id="demo-bar" style="position:sticky;top:0;z-index:999;background:#101b32;color:#fff;font:600 13px/1.4 Inter,system-ui,sans-serif;padding:.5rem 1rem;display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;justify-content:space-between">
+<span>Demo · Seller (supplier company) · made-up data · read-only</span><a href="../index.html" style="color:#9fc0ff">Switch role</a></div>
+<div id="demo-note" role="status" hidden style="position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:1000;background:#101b32;color:#fff;font:500 14px/1.4 Inter,system-ui,sans-serif;padding:.7rem 1rem;border-radius:10px;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.25)">This is a read-only demo: nothing is saved or sent here.</div>
+<script>(function(){var n=document.getElementById("demo-note"),t;function show(e){e.preventDefault();n.hidden=false;clearTimeout(t);t=setTimeout(function(){n.hidden=true},2600)}
+document.addEventListener("submit",function(e){var f=e.target;if(f.getAttribute("action")==="../index.html")return;show(e)},true);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-demo-off]");if(a)show(e)},true)})();</script>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="nav__brand" href="app.html"><span class="nav__mark" aria-hidden="true" translate="no">ET</span>E-Tender AI</a>
+      <nav class="nav__links" aria-label="E-Tender AI">
+        
+          
+          
+          
+            <a href="app.html" >Tenderlar</a>
+          
+            <a href="app-board.html" >Mening tenderlarim</a>
+          
+            <a href="app-documents.html" >Hujjatlar</a>
+          
+            <a href="app-settings.html" aria-current="page">Sozlamalar</a>
+          
+          
+          <form method="get" action="../index.html">
+            <input type="hidden" name="csrf_token" value="">
+            <button class="link-button" type="submit">Chiqish</button>
+          </form>
+        
+        <span class="lang-switch" translate="no" role="group" aria-label="Til">
+          
+            <a href="#" data-demo-off="1" lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a>
+          
+            <a href="#" data-demo-off="1" lang="uz-Cyrl" title="Ўзбекча" >ЎЗ</a>
+          
+            <a href="#" data-demo-off="1" lang="ru" title="Русский" >RU</a>
+          
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<section class="page-hero">
+  <div class="container">
+    <a class="small" href="app-settings.html">← Sozlamalar</a>
+    <h1>Jamoa</h1>
+    <p>Hamkasblaringizni taklif qiling. Har biri o&#39;z login va Telegrami bilan kiradi, doska, hujjatlar, hamkorlar va shartnomalar esa umumiy bo&#39;ladi.</p>
+  </div>
+</section>
+<section class="page-body">
+  <div class="container detail-grid">
+    <div>
+      
+      
+
+      
+
+      <div class="panel">
+        <h2 style="display:flex;justify-content:space-between;gap:1rem"><span>Jamoa a&#39;zolari</span><span class="muted">1 / 5</span></h2>
+        <ul class="checklist">
+          
+          <li>
+            <span>
+              <strong>Demo sotuvchi</strong>
+              <span class="badge badge--info">Egasi</span>
+              <span class="badge badge--ok">Siz</span>
+              <br><span class="muted small">demo-seller@etender.demo</span>
+            </span>
+            
+          </li>
+          
+        </ul>
+        <p class="muted small" style="margin:.8rem 0 0">Hozircha jamoada faqat siz. Hamkasbingizga taklif kodi bering.</p>
+        
+      </div>
+
+      
+      <div class="panel">
+        <h2>Taklif kodlari</h2>
+        
+        <p class="muted small" style="margin:0 0 .8rem">Faol taklif kodi yo&#39;q.</p>
+        
+        
+        <form method="post" action="#" style="margin-top:.8rem">
+          <input type="hidden" name="csrf_token" value="">
+          <button class="btn btn--primary" type="submit">+ Taklif kodi yaratish</button>
+        </form>
+        
+      </div>
+      
+    </div>
+
+    <aside>
+      
+<div class="panel" id="join">
+  <h2>Jamoaga qo&#39;shilish</h2>
+  <p class="small" style="margin:0 0 .8rem">Hamkasbingiz bergan taklif kodini kiriting.</p>
+  
+  <form class="form" method="post" action="#">
+    <input type="hidden" name="csrf_token" value="">
+    <input type="hidden" name="next" value="/app/team">
+    <div class="field">
+      <label for="team-code">Taklif kodi</label>
+      <input id="team-code" name="code" type="text" autocomplete="off" autocapitalize="characters" maxlength="12" placeholder="K7P2-9QXM" required>
+    </div>
+    
+    <label class="check"><input type="checkbox" name="accept_team" value="1" required><span>Men quyidagini qabul qilaman: <a href="terms-team.html" target="_blank" rel="noopener">jamoa a&#39;zosining maxfiylik kelishuvi</a></span></label>
+    
+    <button class="btn btn--primary btn--block" type="submit">Qo&#39;shilish</button>
+    <p class="field__hint" style="margin:.5rem 0 0">Qo&#39;shilgach, jamoaning doskasi va hujjatlari bilan ishlaysiz; o&#39;zingizniki yashiriladi va jamoadan chiqsangiz qaytadi.</p>
+  </form>
+</div>
+      <div class="panel">
+        <h2>Qanday ishlaydi</h2>
+        <ul class="plain-list small">
+          <li>Umumiy: kompaniya profili, doska, hujjatlar, hamkorlar, shartnomalar va tarif.</li>
+          <li>Har kimniki: login, til, Telegram va xabarnomalar.</li>
+          <li>Doskada tenderni kimgadir biriktiring va izoh yozing: eslatmalar mas&#39;ul kishiga keladi.</li>
+          <li>Profilni o&#39;zgartirish, taklif qilish va chiqarishni faqat jamoa egasi qila oladi.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <div>
+        <span>© 2026 E-Tender AI · Toshkent, O&#39;zbekiston</span>
+        <p>E-Tender AI mustaqil xizmat. UZEX va etender.uzex.uz bilan bog&#39;liq emas.</p>
+      </div>
+      <div class="footer-links">
+        <a href="guide.html">Birinchi tender qo&#39;llanmasi</a>
+        <a href="terms.html">Foydalanish shartlari</a><a href="privacy.html">Maxfiylik siyosati</a>
+        
+        <a href="app.html">Kabinet</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/js/app.js" defer></script>
+</body>
+</html>

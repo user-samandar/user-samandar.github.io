@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kafolat va kredit · E-Tender AI</title>
+  <meta name="description" content="E-Tender AI etender.uzex.uz dagi tenderlarni kuzatib boradi, kompaniyangizga mosini topadi, oddiy tilda tushuntiradi va muddat o&#39;tib ketmasidan Telegram orqali xabar beradi.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/app.css">
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+</head>
+<body><div id="demo-bar" style="position:sticky;top:0;z-index:999;background:#101b32;color:#fff;font:600 13px/1.4 Inter,system-ui,sans-serif;padding:.5rem 1rem;display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;justify-content:space-between">
+<span>Demo · Admin · made-up data · read-only</span><a href="../index.html" style="color:#9fc0ff">Switch role</a></div>
+<div id="demo-note" role="status" hidden style="position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:1000;background:#101b32;color:#fff;font:500 14px/1.4 Inter,system-ui,sans-serif;padding:.7rem 1rem;border-radius:10px;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.25)">This is a read-only demo: nothing is saved or sent here.</div>
+<script>(function(){var n=document.getElementById("demo-note"),t;function show(e){e.preventDefault();n.hidden=false;clearTimeout(t);t=setTimeout(function(){n.hidden=true},2600)}
+document.addEventListener("submit",function(e){var f=e.target;if(f.getAttribute("action")==="../index.html")return;show(e)},true);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-demo-off]");if(a)show(e)},true)})();</script>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="nav__brand" href="app.html"><span class="nav__mark" aria-hidden="true" translate="no">ET</span>E-Tender AI</a>
+      <nav class="nav__links" aria-label="E-Tender AI">
+        
+          
+          
+          
+            <a href="app.html" >Tenderlar</a>
+          
+            <a href="app-board.html" >Mening tenderlarim</a>
+          
+            <a href="app-documents.html" >Hujjatlar</a>
+          
+            <a href="app-settings.html" >Sozlamalar</a>
+          
+          <a href="admin.html" aria-current="page">Boshqaruv</a>
+          <form method="get" action="../index.html">
+            <input type="hidden" name="csrf_token" value="">
+            <button class="link-button" type="submit">Chiqish</button>
+          </form>
+        
+        <span class="lang-switch" translate="no" role="group" aria-label="Til">
+          
+            <a href="#" data-demo-off="1" lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a>
+          
+            <a href="#" data-demo-off="1" lang="uz-Cyrl" title="Ўзбекча" >ЎЗ</a>
+          
+            <a href="#" data-demo-off="1" lang="ru" title="Русский" >RU</a>
+          
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<section class="page-hero">
+  <div class="container">
+    <h1>Kafolat va kredit</h1>
+    <p>Mijozlarning kafolat va kredit so&#39;rovlari. Qaysi bankka yuborganingizni va bank to&#39;lagan haqni yozib boring.</p>
+    <nav class="actions" style="margin-top:1rem" aria-label="Boshqaruv paneli">
+  <a class="btn btn--small " href="admin.html">Umumiy holat</a>
+  <a class="btn btn--small " href="admin-users.html">Foydalanuvchilar</a>
+  <a class="btn btn--small " href="admin-requests.html">So&#39;rovlar</a>
+  <a class="btn btn--small btn--primary" href="admin-finance.html">Kafolat va kredit</a>
+  <a class="btn btn--small " href="admin-followup.html">Mijozlar bilan aloqa</a>
+  <a class="btn btn--small " href="admin-channels.html">Telegram kanal</a>
+</nav>
+  </div>
+</section>
+<section class="page-body">
+  <div class="container">
+    
+    <nav class="actions" style="margin-bottom:1rem" aria-label="Holati">
+      
+      <a class="btn btn--small btn--primary" href="#" data-demo-off="1">Ishlanadiganlar</a>
+      
+      <a class="btn btn--small " href="#" data-demo-off="1">Yangi</a>
+      
+      <a class="btn btn--small " href="#" data-demo-off="1">Ishlanmoqda</a>
+      
+      <a class="btn btn--small " href="#" data-demo-off="1">Bajarildi</a>
+      
+      <a class="btn btn--small " href="#" data-demo-off="1">Rad etildi</a>
+      
+      <a class="btn btn--small " href="#" data-demo-off="1">Hammasi</a>
+      
+    </nav>
+    <p class="muted small">Banklardan olingan jami haq: <strong>—</strong></p>
+    
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>So&#39;rov</th><th>Foydalanuvchi</th><th>Tender</th><th>Holati</th></tr></thead>
+        <tbody>
+        
+          
+          <tr>
+            <td>
+              <strong>Bank kafolati</strong><br>
+              <span class="nowrap">5 976 000 so&#39;m</span><br>
+              <span class="muted small">15.12.2026 13:14</span>
+              <p class="small" style="margin:.4rem 0 0;white-space:pre-line">Demo so&#39;rov.</p>
+            </td>
+            <td>
+              <strong>Demo sotuvchi</strong>
+              <br><span class="small">Demo Savdo MChJ · STIR 300000001</span>
+              <br><a class="small" href="tel:+998900000001">+998900000001</a>
+            </td>
+            <td>
+              <a href="app-tenders-d-5001.html"><strong>Noutbuk, Printer</strong></a><br>
+              <span class="muted small">№ D-5001</span><br>
+              <span class="small">Topshirish muddati: <strong>18.12.2026</strong></span>
+            </td>
+            <td>
+              <form method="post" action="#" style="display:grid;gap:.4rem;min-width:210px">
+                <input type="hidden" name="csrf_token" value="">
+                <input type="hidden" name="view" value="open">
+                <label class="visually-hidden" for="status-1">Holati</label>
+                <select id="status-1" name="status">
+                  <option value="new" selected>Yangi</option><option value="in_progress" >Ishlanmoqda</option><option value="done" >Bajarildi</option><option value="declined" >Rad etildi</option>
+                </select>
+                <label class="small" for="bank-1">Qaysi bankka yuborildi</label>
+                <input id="bank-1" name="bank" type="text" maxlength="200" value="">
+                <label class="small" for="fee-1">Bankdan olingan haq (so&#39;m)</label>
+                <input id="fee-1" name="fee" type="text" inputmode="numeric" maxlength="24" value="">
+                <label class="visually-hidden" for="note-1">Izohingiz (narx, kim bajaradi...)</label>
+                <textarea id="note-1" name="admin_note" rows="2" maxlength="2000" placeholder="Izohingiz (narx, kim bajaradi...)"></textarea>
+                <button class="btn btn--small" type="submit">Saqlash</button>
+              </form>
+            </td>
+          </tr>
+        
+        </tbody>
+      </table>
+    </div>
+    
+  </div>
+</section>
+</main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <div>
+        <span>© 2026 E-Tender AI · Toshkent, O&#39;zbekiston</span>
+        <p>E-Tender AI mustaqil xizmat. UZEX va etender.uzex.uz bilan bog&#39;liq emas.</p>
+      </div>
+      <div class="footer-links">
+        <a href="guide.html">Birinchi tender qo&#39;llanmasi</a>
+        <a href="terms.html">Foydalanish shartlari</a><a href="privacy.html">Maxfiylik siyosati</a>
+        
+        <a href="app.html">Kabinet</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/js/app.js" defer></script>
+</body>
+</html>

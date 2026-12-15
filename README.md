@@ -46,6 +46,16 @@ To add a video, put it in `images/news` too and list it under `videos` with a pi
 
 Photos open full-screen when clicked; visitors can move between them with the arrows, the keyboard or a swipe. Keep each photo under about 500 KB (around 1600 pixels wide is plenty) so the page loads quickly, or send them to Claude to resize. Photos from phones can contain the location where they were taken, so it's worth removing that before publishing.
 
+## The E-Tender AI demo (`demos/e-tender-ai/`)
+
+The "Try it" block on `e-tender-ai.html` opens `demos/e-tender-ai/`: saved, read-only copies of the real application's pages for four roles (seller, intermediary, buyer, admin), with made-up tenders and companies. Don't edit these files by hand. To refresh them after the application changes, run in the `tender-ai` repository:
+
+```
+python tools/build_demo.py path/to/user-samandar.github.io/demos/e-tender-ai
+```
+
+and commit the result here. `robots.txt` keeps the folder out of search results.
+
 ## The project pages (E-Tender AI, IZB CRM, RestaurantMS and Tasbih)
 
 `e-tender-ai.html`, `izb-crm.html`, `restaurant-ms.html` and `tasbih-app.html` describe each project in full: why it exists, what it does, screenshots, how it works, where it stands and what it's built with. "Read more" on the Projects page opens them, and so do the cards on the home page. They are the `etender`, `izbcrm`, `restaurantms` and `tasbih` blocks in `content.js`, right after the Projects page, and they're built from `sections` like the "More" menu pages. These section types suit projects best:

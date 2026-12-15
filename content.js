@@ -233,7 +233,7 @@ I'm most interested in machine learning, cybersecurity and autonomous systems. L
           label: "Procurement intelligence · In development",
           title: "E-Tender AI",
           text: "Finds the government tenders in Uzbekistan that fit a supplier, explains each one and helps decide whether to bid, on the web and in Telegram, in Uzbek and Russian. Built with Python and FastAPI, with a Qwen2.5 model fine-tuned with LoRA on 66,000+ scraped tender records. It runs as an MVP, and the launch is next.",
-          links: [{ label: "Read more →", url: "e-tender-ai.html" }],
+          links: [{ label: "Read more →", url: "e-tender-ai.html" }, { label: "Live demo ↗", url: "https://karimov-dev.uz/demos/e-tender-ai/" }],
         },
         {
           id: "izb-crm",
@@ -303,7 +303,21 @@ I'm most interested in machine learning, cybersecurity and autonomous systems. L
     title: "E-Tender AI",
     intro: "A tender assistant for Uzbekistan's government procurement. It follows the tenders published on [etender.uzex.uz](https://etender.uzex.uz/), finds the ones that fit each supplier, explains them in plain words and helps decide whether to bid. It works on the web and in Telegram, in Uzbek and Russian.",
     facts: ["Founder · Alpaca Projects", "MVP", "Python · FastAPI", "Telegram bot", "Qwen2.5 · LoRA", "Uzbek and Russian"],
+    buttons: [
+      { label: "Try the live demo", url: "https://karimov-dev.uz/demos/e-tender-ai/", primary: true },
+    ],
     sections: [
+      {
+        type: "demo",
+        title: "Try it",
+        text: "Sign in as a seller, an intermediary, a buyer or the admin and look around. The pages are saved copies of the real application with made-up tenders and companies, so they are read-only: buttons that would save or send something only show a note. The interface is in Uzbek, as its users see it.",
+        url: "https://karimov-dev.uz/demos/e-tender-ai/",
+        name: "the E-Tender AI live demo",
+        poster: "images/projects/e-tender-ai/demo-seller.webp",
+        alt: "The seller's tender feed in the demo, with a matching tender for laptops and printers",
+        button: "Start the demo",
+        note: "Four roles: the seller's feed and board, the intermediary's workspace with clients and commissions, the buyer's own tenders with the warnings suppliers see, and the admin panel.",
+      },
       {
         type: "text",
         title: "Why I'm building it",

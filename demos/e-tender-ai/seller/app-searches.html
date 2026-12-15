@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Qidiruvlarim · E-Tender AI</title>
+  <meta name="description" content="E-Tender AI etender.uzex.uz dagi tenderlarni kuzatib boradi, kompaniyangizga mosini topadi, oddiy tilda tushuntiradi va muddat o&#39;tib ketmasidan Telegram orqali xabar beradi.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/app.css">
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+</head>
+<body><div id="demo-bar" style="position:sticky;top:0;z-index:999;background:#101b32;color:#fff;font:600 13px/1.4 Inter,system-ui,sans-serif;padding:.5rem 1rem;display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;justify-content:space-between">
+<span>Demo · Seller (supplier company) · made-up data · read-only</span><a href="../index.html" style="color:#9fc0ff">Switch role</a></div>
+<div id="demo-note" role="status" hidden style="position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:1000;background:#101b32;color:#fff;font:500 14px/1.4 Inter,system-ui,sans-serif;padding:.7rem 1rem;border-radius:10px;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.25)">This is a read-only demo: nothing is saved or sent here.</div>
+<script>(function(){var n=document.getElementById("demo-note"),t;function show(e){e.preventDefault();n.hidden=false;clearTimeout(t);t=setTimeout(function(){n.hidden=true},2600)}
+document.addEventListener("submit",function(e){var f=e.target;if(f.getAttribute("action")==="../index.html")return;show(e)},true);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-demo-off]");if(a)show(e)},true)})();</script>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="nav__brand" href="app.html"><span class="nav__mark" aria-hidden="true" translate="no">ET</span>E-Tender AI</a>
+      <nav class="nav__links" aria-label="E-Tender AI">
+        
+          
+          
+          
+            <a href="app.html" >Tenderlar</a>
+          
+            <a href="app-board.html" >Mening tenderlarim</a>
+          
+            <a href="app-documents.html" >Hujjatlar</a>
+          
+            <a href="app-settings.html" >Sozlamalar</a>
+          
+          
+          <form method="get" action="../index.html">
+            <input type="hidden" name="csrf_token" value="">
+            <button class="link-button" type="submit">Chiqish</button>
+          </form>
+        
+        <span class="lang-switch" translate="no" role="group" aria-label="Til">
+          
+            <a href="#" data-demo-off="1" lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a>
+          
+            <a href="#" data-demo-off="1" lang="uz-Cyrl" title="Ўзбекча" >ЎЗ</a>
+          
+            <a href="#" data-demo-off="1" lang="ru" title="Русский" >RU</a>
+          
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<section class="page-hero">
+  <div class="container">
+    <a class="small" href="app.html">← Tenderlar ro&#39;yxatiga qaytish</a>
+    <h1>Qidiruvlarim</h1>
+    <p>Asosiy profildan tashqari yana 5 tagacha qidiruv saqlang, masalan «Noutbuklar, Toshkent» va «Mebel, viloyatlar». Har biri tasmada alohida ko&#39;rinadi, xohlasangiz xabarnoma ham yuboradi.</p>
+  </div>
+</section>
+<section class="page-body">
+  <div class="container detail-grid">
+    <div>
+      
+      
+      <article class="panel">
+        <h2>Asosiy profil</h2>
+        
+        <p class="muted small" style="margin:0">noutbuk, printer, stoli, stuli, server, kommutator · Barcha hududlar</p>
+        <div class="actions" style="margin-top:.8rem">
+          <a class="btn btn--small" href="app.html">Tenderlarni ko&#39;rish →</a>
+          <a class="btn btn--small" href="app-settings.html">Profilni o&#39;zgartirish</a>
+        </div>
+      </article>
+      
+    </div>
+    <aside>
+      
+      <div class="panel" id="add">
+        <h2>Yangi qidiruv</h2>
+        
+        <form class="form" method="post" action="app-searches.html">
+          <input type="hidden" name="csrf_token" value="">
+          
+<div class="field">
+  <label for="new-name">Nomi (ixtiyoriy)</label>
+  <input id="new-name" name="name" type="text" maxlength="80" value="" placeholder="Masalan: Noutbuklar, Toshkent">
+</div>
+<div class="field">
+  <label for="new-keywords">Kalit so&#39;zlar</label>
+  <textarea id="new-keywords" name="keywords" rows="2" required></textarea>
+</div>
+<details class="field" >
+  <summary class="field__label">Bu so&#39;zlar bor tenderlarni ko&#39;rsatmaslik (ixtiyoriy)</summary>
+  <label class="visually-hidden" for="new-excluded">Bu so&#39;zlar bor tenderlarni ko&#39;rsatmaslik (ixtiyoriy)</label>
+  <textarea id="new-excluded" name="excluded" rows="2" style="margin-top:.5rem"></textarea>
+</details>
+<details class="field" >
+  <summary class="field__label">Hududlar</summary>
+  <div class="check-grid check-grid--compact" style="margin-top:.5rem">
+    
+    <label class="check"><input type="checkbox" name="regions" value="Toshkent shahri" >Toshkent shahri</label>
+    
+    <label class="check"><input type="checkbox" name="regions" value="Toshkent viloyati" >Toshkent viloyati</label>
+    
+    <label class="check"><input type="checkbox" name="regions" value="Andijon viloyati" >Andijon viloyati</label>
+    
+    <label class="check"><input type="checkbox" name="regions" value="Buxoro viloyati" >Buxoro viloyati</label>
+    
+    <label class="check"><input type="checkbox" name="regions" value="Farg&#39;ona viloyati" >Farg&#39;ona viloyati</label>
+    
+    <label class="check"><input type="checkbox" name="regions" value="Jizzax viloyati" >Jizzax viloyati</label>
+    
+    <label class="check"><input type="checkbox" name="regions" value="Xorazm viloyati" >Xorazm viloyati</label>
+    
+    <label class="check"><input type="checkbox" name="regions" value="Namangan viloyati" >Namangan viloyati</label>
+    
+    <label class="check"><input type="checkbox" name="regions" value="Navoiy viloyati" >Navoiy viloyati</label>
+    
+    <label class="check"><input type="checkbox" name="regions" value="Qashqadaryo viloyati" >Qashqadaryo viloyati</label>
+    
+    <label class="check"><input type="checkbox" name="regions" value="Qoraqalpog&#39;iston Respublikasi" >Qoraqalpog&#39;iston Respublikasi</label>
+    
+    <label class="check"><input type="checkbox" name="regions" value="Samarqand viloyati" >Samarqand viloyati</label>
+    
+    <label class="check"><input type="checkbox" name="regions" value="Sirdaryo viloyati" >Sirdaryo viloyati</label>
+    
+    <label class="check"><input type="checkbox" name="regions" value="Surxondaryo viloyati" >Surxondaryo viloyati</label>
+    
+  </div>
+  <span class="field__hint">Hech biri tanlanmasa: barcha hududlar.</span>
+</details>
+<div class="field-row">
+  <div class="field">
+    <label for="new-min_price">Eng kam summa (so&#39;m)</label>
+    <input id="new-min_price" name="min_price" type="text" inputmode="numeric" value="">
+  </div>
+  <div class="field">
+    <label for="new-max_price">Eng ko&#39;p summa (so&#39;m)</label>
+    <input id="new-max_price" name="max_price" type="text" inputmode="numeric" value="">
+  </div>
+</div>
+<label class="check"><input type="checkbox" name="alerts" value="1" checked>Yangi tenderlar haqida xabar berish</label>
+          <button class="btn btn--primary" type="submit">Qidiruvni saqlash</button>
+        </form>
+      </div>
+      
+    </aside>
+  </div>
+</section>
+</main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <div>
+        <span>© 2026 E-Tender AI · Toshkent, O&#39;zbekiston</span>
+        <p>E-Tender AI mustaqil xizmat. UZEX va etender.uzex.uz bilan bog&#39;liq emas.</p>
+      </div>
+      <div class="footer-links">
+        <a href="guide.html">Birinchi tender qo&#39;llanmasi</a>
+        <a href="terms.html">Foydalanish shartlari</a><a href="privacy.html">Maxfiylik siyosati</a>
+        
+        <a href="app.html">Kabinet</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/js/app.js" defer></script>
+</body>
+</html>

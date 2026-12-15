@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Foydalanuvchilar · E-Tender AI</title>
+  <meta name="description" content="E-Tender AI etender.uzex.uz dagi tenderlarni kuzatib boradi, kompaniyangizga mosini topadi, oddiy tilda tushuntiradi va muddat o&#39;tib ketmasidan Telegram orqali xabar beradi.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/app.css">
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+</head>
+<body><div id="demo-bar" style="position:sticky;top:0;z-index:999;background:#101b32;color:#fff;font:600 13px/1.4 Inter,system-ui,sans-serif;padding:.5rem 1rem;display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;justify-content:space-between">
+<span>Demo · Admin · made-up data · read-only</span><a href="../index.html" style="color:#9fc0ff">Switch role</a></div>
+<div id="demo-note" role="status" hidden style="position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:1000;background:#101b32;color:#fff;font:500 14px/1.4 Inter,system-ui,sans-serif;padding:.7rem 1rem;border-radius:10px;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.25)">This is a read-only demo: nothing is saved or sent here.</div>
+<script>(function(){var n=document.getElementById("demo-note"),t;function show(e){e.preventDefault();n.hidden=false;clearTimeout(t);t=setTimeout(function(){n.hidden=true},2600)}
+document.addEventListener("submit",function(e){var f=e.target;if(f.getAttribute("action")==="../index.html")return;show(e)},true);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-demo-off]");if(a)show(e)},true)})();</script>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="nav__brand" href="app.html"><span class="nav__mark" aria-hidden="true" translate="no">ET</span>E-Tender AI</a>
+      <nav class="nav__links" aria-label="E-Tender AI">
+        
+          
+          
+          
+            <a href="app.html" >Tenderlar</a>
+          
+            <a href="app-board.html" >Mening tenderlarim</a>
+          
+            <a href="app-documents.html" >Hujjatlar</a>
+          
+            <a href="app-settings.html" >Sozlamalar</a>
+          
+          <a href="admin.html" aria-current="page">Boshqaruv</a>
+          <form method="get" action="../index.html">
+            <input type="hidden" name="csrf_token" value="">
+            <button class="link-button" type="submit">Chiqish</button>
+          </form>
+        
+        <span class="lang-switch" translate="no" role="group" aria-label="Til">
+          
+            <a href="#" data-demo-off="1" lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a>
+          
+            <a href="#" data-demo-off="1" lang="uz-Cyrl" title="Ўзбекча" >ЎЗ</a>
+          
+            <a href="#" data-demo-off="1" lang="ru" title="Русский" >RU</a>
+          
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<section class="page-hero">
+  <div class="container">
+    <h1>Foydalanuvchilar</h1>
+    <p>To&#39;lov olganingizda shu yerda Start yoki Biznes tarifini qo&#39;ying. Taklif bilan kelgan foydalanuvchining birinchi to&#39;lovi unga ham, uni taklif qilganga ham +14 kun beradi.</p>
+    <nav class="actions" style="margin-top:1rem" aria-label="Boshqaruv paneli">
+  <a class="btn btn--small " href="admin.html">Umumiy holat</a>
+  <a class="btn btn--small btn--primary" href="admin-users.html">Foydalanuvchilar</a>
+  <a class="btn btn--small " href="admin-requests.html">So&#39;rovlar</a>
+  <a class="btn btn--small " href="admin-finance.html">Kafolat va kredit</a>
+  <a class="btn btn--small " href="admin-followup.html">Mijozlar bilan aloqa</a>
+  <a class="btn btn--small " href="admin-channels.html">Telegram kanal</a>
+</nav>
+  </div>
+</section>
+<section class="page-body">
+  <div class="container">
+    
+    
+
+    <form class="filters" method="get" action="admin-users.html" role="search">
+      <div class="field field--grow">
+        <label for="q">Qidirish</label>
+        <input id="q" name="q" type="search" value="" placeholder="Ism, telefon, email, kompaniya yoki STIR">
+      </div>
+      <button class="btn btn--primary" type="submit">Qidirish</button>
+    </form>
+
+    
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Foydalanuvchi</th><th>Kompaniya</th><th>Tarif</th><th>Holati</th><th>Amallar</th></tr></thead>
+        <tbody>
+        
+          
+          <tr>
+            <td>
+              <strong>Namuna Qurilish Servis</strong><br>
+              <span class="small">+998900000009</span><br>
+              
+              
+              <span class="muted small">Ro&#39;yxatdan o&#39;tgan: 15.12.2026 13:14</span>
+            </td>
+            <td>
+              <span class="badge badge--info">Kompaniya</span><br>
+              Namuna Qurilish Servis MChJ<br><span class="muted small">STIR 300000009</span>
+              
+            </td>
+            <td>
+              <span class="badge badge--info">Sinov muddati</span>
+              <form method="post" action="#" style="display:grid;gap:.35rem;margin-top:.5rem;min-width:180px">
+                <input type="hidden" name="csrf_token" value="">
+                <label class="visually-hidden" for="plan-5">Tarif</label>
+                <select id="plan-5" name="plan">
+                  <option value="trial" selected>Sinov muddati</option><option value="free" >Bepul</option><option value="start" >Start</option><option value="biznes" >Biznes</option>
+                </select>
+                <label class="small" for="until-5">Muddati</label>
+                <input id="until-5" name="plan_until" type="date" value="2027-01-14">
+                <button class="btn btn--small" type="submit">Tarifni saqlash</button>
+              </form>
+            </td>
+            <td>
+              <span class="badge badge--ok">Faol</span><br>
+              <span class="muted small">Telegram yo&#39;q</span>
+            </td>
+            <td>
+              
+                
+                <form method="post" action="#" data-confirm="Bu foydalanuvchini bloklaysizmi? U tizimga kira olmaydi.">
+                  <input type="hidden" name="csrf_token" value="">
+                  <button class="btn btn--small btn--danger" type="submit">Bloklash</button>
+                </form>
+                
+              
+            </td>
+          </tr>
+        
+          
+          <tr>
+            <td>
+              <strong>Demo admin</strong> <span class="badge badge--info">Siz</span><br>
+              <span class="small">demo-admin@etender.demo</span><br>
+              
+              
+              <span class="muted small">Ro&#39;yxatdan o&#39;tgan: 15.12.2026 13:14</span>
+            </td>
+            <td>
+              <span class="badge badge--info">Kompaniya</span><br>
+              E-Tender AI (demo)<br><span class="muted small">STIR 300000004</span>
+              
+            </td>
+            <td>
+              <span class="badge badge--ok">Biznes · 15.12.2027 gacha</span>
+              <form method="post" action="#" style="display:grid;gap:.35rem;margin-top:.5rem;min-width:180px">
+                <input type="hidden" name="csrf_token" value="">
+                <label class="visually-hidden" for="plan-4">Tarif</label>
+                <select id="plan-4" name="plan">
+                  <option value="trial" >Sinov muddati</option><option value="free" >Bepul</option><option value="start" >Start</option><option value="biznes" selected>Biznes</option>
+                </select>
+                <label class="small" for="until-4">Muddati</label>
+                <input id="until-4" name="plan_until" type="date" value="2027-12-15">
+                <button class="btn btn--small" type="submit">Tarifni saqlash</button>
+              </form>
+            </td>
+            <td>
+              <span class="badge badge--ok">Faol</span><br>
+              <span class="muted small">Telegram yo&#39;q</span>
+            </td>
+            <td>
+              
+            </td>
+          </tr>
+        
+          
+          <tr>
+            <td>
+              <strong>Demo buyurtmachi</strong><br>
+              <span class="small">demo-buyer@etender.demo</span><br>
+              
+              
+              <span class="muted small">Ro&#39;yxatdan o&#39;tgan: 15.12.2026 13:14</span>
+            </td>
+            <td>
+              <span class="badge badge--info">Buyurtmachi tashkilot</span><br>
+              
+                
+                Namuna shahar xalq ta&#39;limi bo&#39;limi<br><span class="muted small">STIR 200000002</span><br>
+                  <span class="badge badge--ok">Tekshirilgan</span>
+                  
+                
+              
+            </td>
+            <td>
+              <span class="badge badge--info">Bepul</span>
+              <form method="post" action="#" style="display:grid;gap:.35rem;margin-top:.5rem;min-width:180px">
+                <input type="hidden" name="csrf_token" value="">
+                <label class="visually-hidden" for="plan-3">Tarif</label>
+                <select id="plan-3" name="plan">
+                  <option value="trial" >Sinov muddati</option><option value="free" selected>Bepul</option><option value="start" >Start</option><option value="biznes" >Biznes</option>
+                </select>
+                <label class="small" for="until-3">Muddati</label>
+                <input id="until-3" name="plan_until" type="date" value="2027-01-14">
+                <button class="btn btn--small" type="submit">Tarifni saqlash</button>
+              </form>
+            </td>
+            <td>
+              <span class="badge badge--ok">Faol</span><br>
+              <span class="muted small">Telegram yo&#39;q</span>
+            </td>
+            <td>
+              
+                
+                <form method="post" action="#" data-confirm="Bu foydalanuvchini bloklaysizmi? U tizimga kira olmaydi.">
+                  <input type="hidden" name="csrf_token" value="">
+                  <button class="btn btn--small btn--danger" type="submit">Bloklash</button>
+                </form>
+                
+              
+            </td>
+          </tr>
+        
+          
+          <tr>
+            <td>
+              <strong>Demo vositachi</strong><br>
+              <span class="small">demo-intermediary@etender.demo</span><br>
+              
+              
+              <span class="muted small">Ro&#39;yxatdan o&#39;tgan: 15.12.2026 13:14</span>
+            </td>
+            <td>
+              <span class="badge badge--info">Jismoniy shaxs</span><br>
+              Demo vositachi
+              
+            </td>
+            <td>
+              <span class="badge badge--ok">Biznes · 15.12.2027 gacha</span>
+              <form method="post" action="#" style="display:grid;gap:.35rem;margin-top:.5rem;min-width:180px">
+                <input type="hidden" name="csrf_token" value="">
+                <label class="visually-hidden" for="plan-2">Tarif</label>
+                <select id="plan-2" name="plan">
+                  <option value="trial" >Sinov muddati</option><option value="free" >Bepul</option><option value="start" >Start</option><option value="biznes" selected>Biznes</option>
+                </select>
+                <label class="small" for="until-2">Muddati</label>
+                <input id="until-2" name="plan_until" type="date" value="2027-12-15">
+                <button class="btn btn--small" type="submit">Tarifni saqlash</button>
+              </form>
+            </td>
+            <td>
+              <span class="badge badge--ok">Faol</span><br>
+              <span class="muted small">Telegram yo&#39;q</span>
+            </td>
+            <td>
+              
+                
+                <form method="post" action="#" data-confirm="Bu foydalanuvchini bloklaysizmi? U tizimga kira olmaydi.">
+                  <input type="hidden" name="csrf_token" value="">
+                  <button class="btn btn--small btn--danger" type="submit">Bloklash</button>
+                </form>
+                
+              
+            </td>
+          </tr>
+        
+          
+          <tr>
+            <td>
+              <strong>Demo sotuvchi</strong><br>
+              <span class="small">demo-seller@etender.demo</span><br>
+              
+              
+              <span class="muted small">Ro&#39;yxatdan o&#39;tgan: 15.12.2026 13:14</span>
+            </td>
+            <td>
+              <span class="badge badge--info">Kompaniya</span><br>
+              Demo Savdo MChJ<br><span class="muted small">STIR 300000001</span>
+              
+            </td>
+            <td>
+              <span class="badge badge--ok">Biznes · 15.12.2027 gacha</span>
+              <form method="post" action="#" style="display:grid;gap:.35rem;margin-top:.5rem;min-width:180px">
+                <input type="hidden" name="csrf_token" value="">
+                <label class="visually-hidden" for="plan-1">Tarif</label>
+                <select id="plan-1" name="plan">
+                  <option value="trial" >Sinov muddati</option><option value="free" >Bepul</option><option value="start" >Start</option><option value="biznes" selected>Biznes</option>
+                </select>
+                <label class="small" for="until-1">Muddati</label>
+                <input id="until-1" name="plan_until" type="date" value="2027-12-15">
+                <button class="btn btn--small" type="submit">Tarifni saqlash</button>
+              </form>
+            </td>
+            <td>
+              <span class="badge badge--ok">Faol</span><br>
+              <span class="muted small">Telegram yo&#39;q</span>
+            </td>
+            <td>
+              
+                
+                <form method="post" action="#" data-confirm="Bu foydalanuvchini bloklaysizmi? U tizimga kira olmaydi.">
+                  <input type="hidden" name="csrf_token" value="">
+                  <button class="btn btn--small btn--danger" type="submit">Bloklash</button>
+                </form>
+                
+              
+            </td>
+          </tr>
+        
+        </tbody>
+      </table>
+    </div>
+    <div class="actions" style="margin-top:1rem">
+      
+      
+    </div>
+    
+  </div>
+</section>
+</main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <div>
+        <span>© 2026 E-Tender AI · Toshkent, O&#39;zbekiston</span>
+        <p>E-Tender AI mustaqil xizmat. UZEX va etender.uzex.uz bilan bog&#39;liq emas.</p>
+      </div>
+      <div class="footer-links">
+        <a href="guide.html">Birinchi tender qo&#39;llanmasi</a>
+        <a href="terms.html">Foydalanish shartlari</a><a href="privacy.html">Maxfiylik siyosati</a>
+        
+        <a href="app.html">Kabinet</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Yetkazib beruvchilar · E-Tender AI</title>
+  <meta name="description" content="E-Tender AI etender.uzex.uz dagi tenderlarni kuzatib boradi, kompaniyangizga mosini topadi, oddiy tilda tushuntiradi va muddat o&#39;tib ketmasidan Telegram orqali xabar beradi.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/app.css">
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+</head>
+<body><div id="demo-bar" style="position:sticky;top:0;z-index:999;background:#101b32;color:#fff;font:600 13px/1.4 Inter,system-ui,sans-serif;padding:.5rem 1rem;display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;justify-content:space-between">
+<span>Demo · Buyer (buying organisation) · made-up data · read-only</span><a href="../index.html" style="color:#9fc0ff">Switch role</a></div>
+<div id="demo-note" role="status" hidden style="position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:1000;background:#101b32;color:#fff;font:500 14px/1.4 Inter,system-ui,sans-serif;padding:.7rem 1rem;border-radius:10px;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.25)">This is a read-only demo: nothing is saved or sent here.</div>
+<script>(function(){var n=document.getElementById("demo-note"),t;function show(e){e.preventDefault();n.hidden=false;clearTimeout(t);t=setTimeout(function(){n.hidden=true},2600)}
+document.addEventListener("submit",function(e){var f=e.target;if(f.getAttribute("action")==="../index.html")return;show(e)},true);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-demo-off]");if(a)show(e)},true)})();</script>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="nav__brand" href="app-buyer.html"><span class="nav__mark" aria-hidden="true" translate="no">ET</span>E-Tender AI</a>
+      <nav class="nav__links" aria-label="E-Tender AI">
+        
+          
+            <a href="app-buyer.html" >Tenderlarimiz</a>
+            <a href="app-buyer-suppliers.html" aria-current="page">Yetkazib beruvchilar</a>
+            <a href="app-buyer-setup.html" >Tashkilot</a>
+          
+          
+          
+          
+          <form method="get" action="../index.html">
+            <input type="hidden" name="csrf_token" value="">
+            <button class="link-button" type="submit">Chiqish</button>
+          </form>
+        
+        <span class="lang-switch" translate="no" role="group" aria-label="Til">
+          
+            <a href="#" data-demo-off="1" lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a>
+          
+            <a href="#" data-demo-off="1" lang="uz-Cyrl" title="Ўзбекча" >ЎЗ</a>
+          
+            <a href="#" data-demo-off="1" lang="ru" title="Русский" >RU</a>
+          
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<section class="page-hero">
+  <div class="container">
+    <h1>Yetkazib beruvchilar</h1>
+    <p>O&#39;zini buyurtmachilarga ko&#39;rsatishga rozi bo&#39;lgan yetkazib beruvchilar.</p>
+  </div>
+</section>
+<section class="page-body section--soft">
+  <div class="container">
+    <form class="form" method="get" action="app-buyer-suppliers.html" style="margin-bottom:1.25rem">
+      <div class="field">
+        <label for="q">Nima kerak?</label>
+        <input id="q" name="q" type="search" maxlength="100" value="" placeholder="masalan: mebel, kompyuter">
+      </div>
+      <div class="field">
+        <label for="region">Hududlar</label>
+        <select id="region" name="region">
+          <option value="">Barcha hududlar</option>
+          <option value="Toshkent shahri" >Toshkent shahri</option><option value="Toshkent viloyati" >Toshkent viloyati</option><option value="Andijon viloyati" >Andijon viloyati</option><option value="Buxoro viloyati" >Buxoro viloyati</option><option value="Farg&#39;ona viloyati" >Farg&#39;ona viloyati</option><option value="Jizzax viloyati" >Jizzax viloyati</option><option value="Xorazm viloyati" >Xorazm viloyati</option><option value="Namangan viloyati" >Namangan viloyati</option><option value="Navoiy viloyati" >Navoiy viloyati</option><option value="Qashqadaryo viloyati" >Qashqadaryo viloyati</option><option value="Qoraqalpog&#39;iston Respublikasi" >Qoraqalpog&#39;iston Respublikasi</option><option value="Samarqand viloyati" >Samarqand viloyati</option><option value="Sirdaryo viloyati" >Sirdaryo viloyati</option><option value="Surxondaryo viloyati" >Surxondaryo viloyati</option>
+        </select>
+      </div>
+      <div><button class="btn btn--primary" type="submit">Qidirish</button></div>
+    </form>
+    
+      <p class="muted small">Topildi: 2 ta</p>
+      <div class="supplier-list">
+        
+        <article class="supplier">
+          <h3>Demo Savdo MChJ <span class="badge badge--info">Kompaniya</span></h3>
+          <p class="muted small" style="margin:0 0 .4rem">Tovar yetkazib beruvchilar</p>
+          <ul class="buy-tags"><li>noutbuk</li><li>printer</li><li>stoli</li><li>stuli</li><li>server</li><li>kommutator</li></ul>
+          <p style="margin:.6rem 0 0">Aloqa: <span class="supplier__contact">demo-seller@etender.demo</span></p>
+        </article>
+        
+        <article class="supplier">
+          <h3>Namuna Qurilish Servis MChJ <span class="badge badge--info">Kompaniya</span></h3>
+          <p class="muted small" style="margin:0 0 .4rem">Qurilish kompaniyalari · Samarqand viloyati</p>
+          <ul class="buy-tags"><li>asfalt</li><li>yo&#39;l</li><li>ta&#39;mirlash</li><li>quvur</li></ul>
+          <p style="margin:.6rem 0 0">Aloqa: <span class="supplier__contact">+998900000009</span></p>
+        </article>
+        
+      </div>
+    
+    <p class="field__hint" style="margin-top:1rem">Bu ro&#39;yxat tavsiya emas: yetkazib beruvchini o&#39;zingiz tekshiring. Xarid faqat rasmiy portal orqali o&#39;tadi.</p>
+  </div>
+</section>
+</main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <div>
+        <span>© 2026 E-Tender AI · Toshkent, O&#39;zbekiston</span>
+        <p>E-Tender AI mustaqil xizmat. UZEX va etender.uzex.uz bilan bog&#39;liq emas.</p>
+      </div>
+      <div class="footer-links">
+        <a href="guide.html">Birinchi tender qo&#39;llanmasi</a>
+        <a href="terms.html">Foydalanish shartlari</a><a href="privacy.html">Maxfiylik siyosati</a>
+        
+        <a href="app.html">Kabinet</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/js/app.js" defer></script>
+</body>
+</html>

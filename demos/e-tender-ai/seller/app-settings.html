@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sozlamalar · E-Tender AI</title>
+  <meta name="description" content="E-Tender AI etender.uzex.uz dagi tenderlarni kuzatib boradi, kompaniyangizga mosini topadi, oddiy tilda tushuntiradi va muddat o&#39;tib ketmasidan Telegram orqali xabar beradi.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/app.css">
+  <link rel="icon" href="../static/favicon.svg" type="image/svg+xml">
+</head>
+<body><div id="demo-bar" style="position:sticky;top:0;z-index:999;background:#101b32;color:#fff;font:600 13px/1.4 Inter,system-ui,sans-serif;padding:.5rem 1rem;display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;justify-content:space-between">
+<span>Demo · Seller (supplier company) · made-up data · read-only</span><a href="../index.html" style="color:#9fc0ff">Switch role</a></div>
+<div id="demo-note" role="status" hidden style="position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:1000;background:#101b32;color:#fff;font:500 14px/1.4 Inter,system-ui,sans-serif;padding:.7rem 1rem;border-radius:10px;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.25)">This is a read-only demo: nothing is saved or sent here.</div>
+<script>(function(){var n=document.getElementById("demo-note"),t;function show(e){e.preventDefault();n.hidden=false;clearTimeout(t);t=setTimeout(function(){n.hidden=true},2600)}
+document.addEventListener("submit",function(e){var f=e.target;if(f.getAttribute("action")==="../index.html")return;show(e)},true);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-demo-off]");if(a)show(e)},true)})();</script>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="nav__brand" href="app.html"><span class="nav__mark" aria-hidden="true" translate="no">ET</span>E-Tender AI</a>
+      <nav class="nav__links" aria-label="E-Tender AI">
+        
+          
+          
+          
+            <a href="app.html" >Tenderlar</a>
+          
+            <a href="app-board.html" >Mening tenderlarim</a>
+          
+            <a href="app-documents.html" >Hujjatlar</a>
+          
+            <a href="app-settings.html" aria-current="page">Sozlamalar</a>
+          
+          
+          <form method="get" action="../index.html">
+            <input type="hidden" name="csrf_token" value="">
+            <button class="link-button" type="submit">Chiqish</button>
+          </form>
+        
+        <span class="lang-switch" translate="no" role="group" aria-label="Til">
+          
+            <a href="#" data-demo-off="1" lang="uz" title="O&#39;zbekcha" aria-current="true">UZ</a>
+          
+            <a href="#" data-demo-off="1" lang="uz-Cyrl" title="Ўзбекча" >ЎЗ</a>
+          
+            <a href="#" data-demo-off="1" lang="ru" title="Русский" >RU</a>
+          
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+<section class="page-hero">
+  <div class="container">
+    <h1>Sozlamalar</h1>
+    <p>Kompaniya, xabarnomalar va tarif.</p>
+  </div>
+</section>
+<section class="page-body section--soft">
+  <div class="container">
+    
+    
+
+    <div class="grid-3" style="margin-bottom:1rem">
+      <div class="card">
+        <span class="label">Akkaunt</span>
+        <h3>Demo sotuvchi</h3>
+        <p>Kirish usuli: demo-seller@etender.demo</p>
+        <p class="small" style="margin-top:.5rem">
+          
+          <a href="app-team.html">👥 Jamoa →</a><br>
+          <a href="app-searches.html">🔎 Qidiruvlarim →</a>
+        </p>
+      </div>
+      <div class="card">
+        <span class="label">Tarif</span>
+        
+        <h3><span class="badge badge--ok">Biznes · 15.12.2027 gacha</span></h3>
+        <p>Tarifni uzaytirish uchun administrator bilan bog&#39;laning.
+          <a href="https://t.me/demo" target="_blank" rel="noopener"><strong>@demo</strong></a>
+          </p>
+      </div>
+      <div class="card">
+  <span class="label">Telegram</span>
+  
+    <h3><span class="badge badge--expired">Ulanmagan</span></h3>
+    <p>Telegram bot hali sozlanmagan.</p>
+  
+</div>
+    </div>
+
+    <div class="panel referral" id="invite" style="margin-bottom:1rem">
+      <h2>🎁 Do&#39;stingizni taklif qiling</h2>
+      <p>Tenderda qatnashadigan tanishingizni taklif qiling: u birinchi marta tarif uchun to&#39;lov qilganda, sizga ham, unga ham +14 kun bepul.</p>
+      <p>Taklif kodingiz: <strong class="referral__code">88GJ97</strong></p>
+      <div class="field">
+        <label for="referral-link">Taklif havolasi</label>
+        <input id="referral-link" type="text" readonly value="http://localhost:8000/signup?ref=88GJ97">
+      </div>
+      <div class="actions" style="margin-top:.6rem">
+        <a class="btn btn--primary btn--small" href="https://t.me/share/url?url=http%3A%2F%2Flocalhost%3A8000%2Fsignup%3Fref%3D88GJ97&amp;text=Men%20E-Tender%20AI%20orqali%20o%27zimga%20mos%20davlat%20xaridlarini%20topaman.%20Ro%27yxatdan%20o%27ting%2C%20taklif%20kodim%3A%2088GJ97.%20Tarifga%20to%27lov%20qilganingizda%20ikkalamizga%20%2B14%20kun%20bepul." target="_blank" rel="noopener">Telegram orqali yuborish ↗</a>
+        <button type="button" class="btn btn--small" data-copy="referral-link" data-copied="Nusxalandi ✓" hidden>Havolani nusxalash</button>
+      </div>
+      <p class="small" style="margin:.8rem 0 0">Kodingiz bilan ro&#39;yxatdan o&#39;tganlar: 0 ta, bonus berilgani: 0 ta.</p>
+      <p class="field__hint" style="margin:.3rem 0 0">Bonus ko&#39;pi bilan 10 ta taklif uchun beriladi. Sayt manzili hozircha o&#39;zgarib turadi: havola ochilmasa, do&#39;stingiz ro&#39;yxatdan o&#39;tishda kodni yozsin.</p>
+    </div>
+
+    <form class="form" method="post" action="app-settings.html">
+      <input type="hidden" name="csrf_token" value="">
+      
+      
+<div data-account="company">
+<section class="form-section">
+  <h2><span class="step-number">1</span><span data-when="company">Kompaniya</span><span data-when="individual">Siz haqingizda</span></h2>
+  <p>Kim ekaningizni bilishimiz uchun.</p>
+  <div class="form">
+    
+<fieldset class="field" style="border:0;padding:0;margin:0">
+  <legend class="field__label" style="margin-bottom:.35rem">Siz kim sifatida ishlaysiz?</legend>
+  <div class="choice-grid choice-grid--2">
+    
+    <div class="choice">
+      <input type="radio" id="account-individual" name="account_type" value="individual"  required>
+      <label for="account-individual">Jismoniy shaxs<span>Vositachi, agent yoki yakka tadbirkor: tenderlarni topib, yetkazib beruvchilar bilan ishlaysiz.</span></label>
+    </div>
+    
+    <div class="choice">
+      <input type="radio" id="account-company" name="account_type" value="company" checked required>
+      <label for="account-company">Kompaniya<span>Tenderlarda o&#39;z nomidan qatnashadigan tashkilot: MChJ, AJ va boshqalar.</span></label>
+    </div>
+    
+  </div>
+</fieldset>
+    <div class="field-row">
+      <div class="field">
+        <label for="name"><span data-when="company">Kompaniya nomi</span><span data-when="individual">Ism va familiya</span></label>
+        <input id="name" name="name" type="text" maxlength="200" required value="Demo Savdo MChJ">
+      </div>
+      <div class="field">
+        <label for="stir">STIR (INN)</label>
+        
+        <input id="stir" name="stir" type="text" inputmode="numeric" pattern="[0-9 ]{9,11}" maxlength="11" value="300000001" aria-describedby="stir-hint">
+        <span class="field__hint" id="stir-hint"><span data-when="company">9 ta raqam</span><span data-when="individual">Ixtiyoriy: yakka tadbirkor bo&#39;lsangiz, 9 ta raqam</span></span>
+      </div>
+    </div>
+    <fieldset class="field" style="border:0;padding:0;margin:0">
+      <legend class="field__label" style="margin-bottom:.35rem"><span data-when="company">Faoliyat turi</span><span data-when="individual">Qaysi sohadagi tenderlar kerak</span></legend>
+      <div class="choice-grid">
+        
+        <div class="choice">
+          <input type="radio" id="segment-goods" name="segment" value="goods" checked required>
+          <label for="segment-goods">Tovar yetkazib beruvchilar<span>Kompyuter, mebel, oziq-ovqat, dori-darmon, ehtiyot qismlar va boshqa tovarlar xaridlari.</span></label>
+        </div>
+        
+        <div class="choice">
+          <input type="radio" id="segment-construction" name="segment" value="construction"  required>
+          <label for="segment-construction">Qurilish kompaniyalari<span>Qurilish, ta&#39;mirlash, yo&#39;l, elektr va muhandislik ishlari bo&#39;yicha tenderlar.</span></label>
+        </div>
+        
+        <div class="choice">
+          <input type="radio" id="segment-consulting" name="segment" value="consulting"  required>
+          <label for="segment-consulting">Konsultantlar va xizmatlar<span>Audit, o&#39;qitish, IT, loyihalash va boshqa xizmatlar bo&#39;yicha buyurtmalar.</span></label>
+        </div>
+        
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section class="form-section">
+  <h2><span class="step-number">2</span><span data-when="company">Nima sotasiz yoki qanday ish bajarasiz</span><span data-when="individual">Qanday tenderlarni qidiryapsiz</span></h2>
+  <p><span data-when="company">Kalit so&#39;zlarni vergul bilan yozing yoki quyidagilardan tanlang. Rus va o&#39;zbek tilidagi tenderlar ham topiladi.</span><span data-when="individual">Siz yoki hamkorlaringiz yetkazib bera oladigan tovar va xizmatlarni vergul bilan yozing yoki quyidagilardan tanlang.</span></p>
+  <div class="form">
+    <div class="field">
+      <label for="keywords">Kalit so&#39;zlar</label>
+      <textarea id="keywords" name="keywords" data-chips required>noutbuk, printer, stoli, stuli, server, kommutator</textarea>
+    </div>
+    <div class="field">
+      <label for="excluded">Bu so&#39;zlar bor tenderlarni ko&#39;rsatmaslik (ixtiyoriy)</label>
+      <textarea id="excluded" name="excluded" rows="2" aria-describedby="excluded-hint"></textarea>
+      <span class="field__hint" id="excluded-hint">Vergul bilan ajrating. Masalan, noutbuk kerak, lekin ta&#39;mirlash emas: «ta&#39;mirlash, ijara».</span>
+    </div>
+    
+    <div class="field">
+      <span class="field__label">Tavsiyalar: Tovarlar</span>
+      <div class="chips">
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="kompyuter" aria-pressed="false">+ kompyuter</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="noutbuk" aria-pressed="false">+ noutbuk</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="printer" aria-pressed="false">+ printer</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="mebel" aria-pressed="false">+ mebel</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="kanselyariya tovarlari" aria-pressed="false">+ kanselyariya tovarlari</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="oziq-ovqat" aria-pressed="false">+ oziq-ovqat</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="dori vositalari" aria-pressed="false">+ dori vositalari</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="tibbiy jihozlar" aria-pressed="false">+ tibbiy jihozlar</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="avtomobil" aria-pressed="false">+ avtomobil</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="ehtiyot qismlar" aria-pressed="false">+ ehtiyot qismlar</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="kiyim" aria-pressed="false">+ kiyim</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="maishiy texnika" aria-pressed="false">+ maishiy texnika</button>
+        
+      </div>
+    </div>
+    
+    <div class="field">
+      <span class="field__label">Tavsiyalar: Qurilish</span>
+      <div class="chips">
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="qurilish" aria-pressed="false">+ qurilish</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="ta&#39;mirlash" aria-pressed="false">+ ta&#39;mirlash</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="rekonstruksiya" aria-pressed="false">+ rekonstruksiya</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="asfalt" aria-pressed="false">+ asfalt</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="yo&#39;l" aria-pressed="false">+ yo&#39;l</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="ko&#39;prik" aria-pressed="false">+ ko&#39;prik</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="elektr montaj" aria-pressed="false">+ elektr montaj</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="santexnika" aria-pressed="false">+ santexnika</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="tom" aria-pressed="false">+ tom</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="fasad" aria-pressed="false">+ fasad</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="qurilish materiallari" aria-pressed="false">+ qurilish materiallari</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="loyihalash" aria-pressed="false">+ loyihalash</button>
+        
+      </div>
+    </div>
+    
+    <div class="field">
+      <span class="field__label">Tavsiyalar: Xizmatlar</span>
+      <div class="chips">
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="konsalting" aria-pressed="false">+ konsalting</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="audit" aria-pressed="false">+ audit</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="o&#39;qitish" aria-pressed="false">+ o&#39;qitish</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="dasturiy ta&#39;minot" aria-pressed="false">+ dasturiy ta&#39;minot</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="IT xizmatlari" aria-pressed="false">+ IT xizmatlari</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="loyihalash" aria-pressed="false">+ loyihalash</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="tadqiqot" aria-pressed="false">+ tadqiqot</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="tarjima" aria-pressed="false">+ tarjima</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="marketing" aria-pressed="false">+ marketing</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="yuridik xizmatlar" aria-pressed="false">+ yuridik xizmatlar</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="baholash" aria-pressed="false">+ baholash</button>
+        
+        <button type="button" class="chip" data-target="keywords" data-keyword="monitoring" aria-pressed="false">+ monitoring</button>
+        
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<section class="form-section">
+  <h2><span class="step-number">3</span>Hudud va byudjet</h2>
+  <p>Hech bir hudud tanlanmasa, butun O&#39;zbekiston bo&#39;yicha qidiramiz.</p>
+  <div class="form">
+    <fieldset class="field" style="border:0;padding:0;margin:0">
+      <legend class="field__label" style="margin-bottom:.35rem">Hududlar</legend>
+      <div class="check-grid">
+        
+        <label class="check"><input type="checkbox" name="regions" value="Toshkent shahri" >Toshkent shahri</label>
+        
+        <label class="check"><input type="checkbox" name="regions" value="Toshkent viloyati" >Toshkent viloyati</label>
+        
+        <label class="check"><input type="checkbox" name="regions" value="Andijon viloyati" >Andijon viloyati</label>
+        
+        <label class="check"><input type="checkbox" name="regions" value="Buxoro viloyati" >Buxoro viloyati</label>
+        
+        <label class="check"><input type="checkbox" name="regions" value="Farg&#39;ona viloyati" >Farg&#39;ona viloyati</label>
+        
+        <label class="check"><input type="checkbox" name="regions" value="Jizzax viloyati" >Jizzax viloyati</label>
+        
+        <label class="check"><input type="checkbox" name="regions" value="Xorazm viloyati" >Xorazm viloyati</label>
+        
+        <label class="check"><input type="checkbox" name="regions" value="Namangan viloyati" >Namangan viloyati</label>
+        
+        <label class="check"><input type="checkbox" name="regions" value="Navoiy viloyati" >Navoiy viloyati</label>
+        
+        <label class="check"><input type="checkbox" name="regions" value="Qashqadaryo viloyati" >Qashqadaryo viloyati</label>
+        
+        <label class="check"><input type="checkbox" name="regions" value="Qoraqalpog&#39;iston Respublikasi" >Qoraqalpog&#39;iston Respublikasi</label>
+        
+        <label class="check"><input type="checkbox" name="regions" value="Samarqand viloyati" >Samarqand viloyati</label>
+        
+        <label class="check"><input type="checkbox" name="regions" value="Sirdaryo viloyati" >Sirdaryo viloyati</label>
+        
+        <label class="check"><input type="checkbox" name="regions" value="Surxondaryo viloyati" >Surxondaryo viloyati</label>
+        
+      </div>
+    </fieldset>
+    <div class="field-row">
+      <div class="field">
+        <label for="min_price">Eng kam summa (so&#39;m)</label>
+        <input id="min_price" name="min_price" type="text" inputmode="numeric" value="" placeholder="10 000 000">
+        <span class="field__hint">Ixtiyoriy</span>
+      </div>
+      <div class="field">
+        <label for="max_price">Eng ko&#39;p summa (so&#39;m)</label>
+        <input id="max_price" name="max_price" type="text" inputmode="numeric" value="" placeholder="500 000 000">
+        <span class="field__hint">Ixtiyoriy</span>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+      
+      <section class="form-section">
+        <h2>Umumiy statistika</h2>
+        <label class="check"><input type="checkbox" name="stats_consent" value="1" >Natijalarim va to&#39;lov sanalarim shaxsimni ko&#39;rsatmasdan umumiy statistikada hisoblanishiga roziman</label>
+        <p class="field__hint" style="margin:.3rem 0 0">Masalan: buyurtmachi to&#39;lovni o&#39;rtacha qancha kechiktirishi. Kamida 3 ta hisob ma&#39;lumoti bo&#39;lgandagina ko&#39;rsatiladi. Istalgan payt o&#39;chirishingiz mumkin.</p>
+      </section>
+      
+      <section class="form-section">
+        <h2>Buyurtmachilarga ko&#39;rinish</h2>
+        <label class="check"><input type="checkbox" name="listed" value="1" checked>Kompaniyamni buyurtmachi tashkilotlarga ko&#39;rsatish</label>
+        <p class="field__hint" style="margin:.3rem 0 0">Belgilasangiz, buyurtmachilar nomingiz, faoliyat turi, kalit so&#39;zlar, hududlar va aloqa (demo-seller@etender.demo) ni ko&#39;radi. Istalgan payt o&#39;chirishingiz mumkin.</p>
+      </section>
+      
+      <section class="form-section">
+        <h2><span class="step-number">4</span>Xabarnomalar</h2>
+        <p>Yangi tenderlar haqida</p>
+        <div class="choice-grid">
+          
+          <div class="choice">
+            <input type="radio" id="notify-instant" name="notify_mode" value="instant" >
+            <label for="notify-instant">Darhol<span>Yangi mos tender chiqishi bilan (22:00–08:00 da jim).</span></label>
+          </div>
+          
+          <div class="choice">
+            <input type="radio" id="notify-daily" name="notify_mode" value="daily" checked>
+            <label for="notify-daily">Har kuni 9:00 da<span>Kuniga bitta xabar: barcha yangi tenderlar.</span></label>
+          </div>
+          
+          <div class="choice">
+            <input type="radio" id="notify-off" name="notify_mode" value="off" >
+            <label for="notify-off">Yubormang<span>Muddat eslatmalari baribir keladi.</span></label>
+          </div>
+          
+        </div>
+        
+      </section>
+      <div><button class="btn btn--primary" type="submit">Saqlash</button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <div>
+        <span>© 2026 E-Tender AI · Toshkent, O&#39;zbekiston</span>
+        <p>E-Tender AI mustaqil xizmat. UZEX va etender.uzex.uz bilan bog&#39;liq emas.</p>
+      </div>
+      <div class="footer-links">
+        <a href="guide.html">Birinchi tender qo&#39;llanmasi</a>
+        <a href="terms.html">Foydalanish shartlari</a><a href="privacy.html">Maxfiylik siyosati</a>
+        
+        <a href="app.html">Kabinet</a>
+      </div>
+    </div>
+  </footer>
+  <script src="../static/js/app.js" defer></script>
+</body>
+</html>
