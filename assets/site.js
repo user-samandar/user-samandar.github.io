@@ -71,6 +71,12 @@
   /* ---- Small helpers --------------------------------------------------- */
   var S; // the SITE object, set on start
   function arr(x) { return Array.isArray(x) ? x : []; }
+  // A page listed in content.js `off`: shown nowhere, and its address says "Page not found".
+  function isOff(key) { return !!key && arr(S && S.off).indexOf(key) > -1; }
+  function offUrl(url) {
+    var m = /^(?:\.\/)?([a-z0-9-]+\.html)(?:[?#]|$)/i.exec(String(url == null ? "" : url));
+    return !!(m && isOff(KEY_BY_FILE[m[1]]));
+  }
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -153,6 +159,7 @@
   function slug(s) { return plain(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
 
   function link(url, label, cls) {
+    if (offUrl(url)) return "";
     return "<a" + (cls ? ' class="' + cls + '"' : "") + hrefAttr(url) + ">" + fmt(label) + "</a>";
   }
   function buttons(list, pill) {
@@ -262,7 +269,7 @@
   function pageHref(key) { return BUNDLE ? (key === "home" ? "#/" : "#/" + key) : FILES[key]; }
   // One page in the "More" menu: its icon, name and the short line under it (menuIcon, menuLabel, menuText).
   function moreLink(key, current) {
-    if (!FILES[key]) return "";
+    if (!FILES[key] || isOff(key)) return "";
     var pg = S[key] || {};
     return '<a href="' + esc(pageHref(key)) + '" class="more-link"' + (key === current ? ' aria-current="page"' : "") + ">" +
       (pg.menuIcon ? '<span class="more-link__icon">' + icon(pg.menuIcon) + "</span>" : "") +
@@ -270,12 +277,12 @@
       (pg.menuText ? '<span class="more-link__hint">' + fmt(noLinks(pg.menuText)) + "</span>" : "") + "</span></a>";
   }
   function navLink(key, current) {
-    if (!FILES[key]) return "";
+    if (!FILES[key] || isOff(key)) return "";
     var here = key === current || (current === "article" && key === "writing");
     return '<a href="' + esc(pageHref(key)) + '"' + (here ? ' aria-current="page"' : "") + ">" + fmt(label(key)) + "</a>";
   }
   function header(current) {
-    var more = arr(S.moreMenu).filter(function (k) { return FILES[k]; });
+    var more = arr(S.moreMenu).filter(function (k) { return FILES[k] && !isOff(k); });
     var inMore = more.indexOf(current) > -1 || (current === "article" && more.indexOf("writing") > -1);
     var moreHtml = more.length
       ? '<details class="more-menu"><summary' + (inMore ? ' class="is-current"' : "") + ">More" + icon("chevron") + "</summary>" +
@@ -1835,6 +1842,12 @@
     // Only once the site is online at the address written in content.js
     if (site.hostname !== location.hostname) return;
     var base = site.href.replace(/\/?$/, "/");
+    if (key === "missing") {
+      var robots = document.querySelector('meta[name="robots"]') || document.head.appendChild(document.createElement("meta"));
+      robots.setAttribute("name", "robots");
+      robots.setAttribute("content", "noindex");
+      return;
+    }
     var path = key === "home" ? "" : FILES[key] || "";
     if (key === "article" && id) path += "?post=" + encodeURIComponent(id);
     else if (key === "course" && id) path += "?course=" + encodeURIComponent(id);
@@ -1899,7 +1912,7 @@
     var base;
     if (key === "article") base = S.writing || null;
     else if (key === "course") { var course = findCourse(id); base = course ? course.page : null; }
-    else base = S[key] || null;
+    else base = isOff(key) ? null : S[key] || null;
     var translated = !!(base && lang && base.translations && base.translations[lang]);
     var page = translated ? merge(base, base.translations[lang]) : base;
     var main;
