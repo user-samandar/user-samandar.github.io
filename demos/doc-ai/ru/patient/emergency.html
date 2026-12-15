@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Это может быть экстренная ситуация · Doc AI</title>
+  <link rel="stylesheet" href="../../static/app.css">
+  <link rel="icon" href="../../static/icon.svg" type="image/svg+xml">
+</head>
+<body class=""><div id="demo-bar" style="position:sticky;top:0;z-index:9;background:#0a564f;color:#fff;font:600 13px/1.4 system-ui,sans-serif;padding:.5rem 1rem;display:flex;gap:.5rem 1rem;flex-wrap:wrap;align-items:center;justify-content:space-between">
+<span>Demo · Patient · made-up data · read-only</span><span><a href="emergency.html" style="color:#bfe9e3;margin-right:1rem">See an emergency</a><a href="../../index.html" style="color:#bfe9e3">Switch role</a></span></div>
+<div id="demo-note" role="status" hidden style="position:fixed;left:50%;bottom:1.2rem;transform:translateX(-50%);z-index:10;background:#12262b;color:#fff;font:500 14px/1.4 system-ui,sans-serif;padding:.7rem 1rem;border-radius:10px;max-width:90vw">This is a read-only demo: nothing is saved or sent here.</div>
+<script>(function(){var n=document.getElementById("demo-note"),t;function show(e){e.preventDefault();n.hidden=false;clearTimeout(t);t=setTimeout(function(){n.hidden=true},2600)}
+document.addEventListener("submit",function(e){var f=e.target;if(f.hasAttribute("data-demo-go")){e.preventDefault();location.href=f.getAttribute("action");return}show(e)},true);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".langs button");if(b){e.preventDefault();e.stopPropagation();if(["en","uz","ru"].indexOf(b.value)<0){show(e);return}var p=location.pathname.split("/");p[p.length-3]=b.value;location.href=p.join("/");return}
+var a=e.target.closest&&e.target.closest("[data-demo-off]");if(a)show(e)},true)})();</script>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+  <header class="top">
+    <div class="top-in">
+      <a class="brand" href="home.html"><span class="mark" aria-hidden="true"></span>Doc AI</a>
+      <nav class="top-nav" aria-label="Doc AI">
+        
+          <a href="home.html" >Моя страница</a>
+          <a href="data.html" >Мои данные</a>
+        
+      </nav>
+      <div class="top-end">
+        <form method="post" action="#" class="langs">
+          
+          <input type="hidden" name="back" value="/app/check/11">
+          
+            <button name="lang" value="uz"  lang="uz">Oʻzbekcha</button>
+          
+            <button name="lang" value="uz_cyrl"  lang="uz">Ўзбекча</button>
+          
+            <button name="lang" value="ru" aria-pressed="true" lang="ru">Русский</button>
+          
+            <button name="lang" value="en"  lang="en">English</button>
+          
+        </form>
+        
+          <form method="get" action="../../index.html" data-demo-go="1">
+            
+            <button class="link">Выйти</button>
+          </form>
+        
+      </div>
+    </div>
+  </header>
+  <p class="strip">Демонстрационный режим: клиники и пациенты вымышлены.</p>
+  <main id="main">
+    
+    
+    
+<section class="alarm" role="alert">
+  <h1>Это может быть экстренная ситуация</h1>
+  <p class="lead">Сейчас же позвоните 103 (скорая помощь) или 112.</p>
+  <p class="actions">
+    <a class="btn danger big" href="tel:103">Позвонить 103</a>
+    <a class="btn big" href="tel:112">Позвонить 112</a>
+  </p>
+  <p>Причина: боль или сдавливание в груди, затруднённое дыхание.</p>
+  
+    <p>Если рядом никого нет, сообщите также кому-то из близких.</p>
+  
+</section>
+<details class="quiet">
+  <summary>Это ошибка?</summary>
+  <form method="post" action="#" class="form">
+    
+    <input type="hidden" name="kind" value="dismiss">
+    <label class="check"><input type="checkbox" name="sure" value="1" required><span>Подтверждаю: сейчас у меня нет этого симптома.</span></label>
+    <button class="btn">Вернуться к вопросам</button>
+  </form>
+</details>
+
+  </main>
+  <footer class="foot">Doc AI не ставит диагноз и не назначает лекарства. При угрозе жизни звоните 103 или 112.</footer>
+  
+</body>
+</html>

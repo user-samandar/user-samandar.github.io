@@ -58,7 +58,7 @@ and commit the result here. `robots.txt` keeps the folder out of search results.
 
 ## The Doc AI demo (`demos/doc-ai/`)
 
-The "Try it" block on `doc-ai.html` opens `demos/doc-ai/`: saved, read-only copies of the web platform's pages for four roles (patient, clinic administrator, operator, admin), with made-up clinics and patients. The patient's part is one recorded story. Don't edit these files by hand. To refresh them, run in the `doc-ai` repository, into an empty folder, and copy the result here:
+The "Try it" block on `doc-ai.html` opens `demos/doc-ai/`: saved, read-only copies of the web platform's pages for four roles (patient, clinic administrator, operator, admin), with made-up clinics and patients, in English, Uzbek and Russian. The patient's part is one recorded story. Don't edit these files by hand. To refresh them, run in the `doc-ai` repository, into an empty folder, and copy the result here:
 
 ```
 python tools/build_demo.py path/to/new-folder

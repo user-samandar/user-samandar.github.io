@@ -239,7 +239,7 @@ I'm most interested in machine learning, cybersecurity and autonomous systems. L
           id: "doc-ai",
           label: "Health · Pilot",
           title: "Doc AI",
-          text: "Tells a patient how urgent a problem is and which doctor to see, shows nearby clinics with prices and books a visit, in Telegram and on the web, in Uzbek and Russian. Fixed red-flag rules run before any AI, and it never names a disease or a medicine. Built with Python and FastAPI. It's pilot code: a doctor's review comes before real patients.",
+          text: "Tells a patient how urgent a problem is and which doctor to see, shows nearby clinics with prices and books a visit, in Telegram and on the web, in Uzbek, Russian and English. Fixed red-flag rules run before any AI, and it never names a disease or a medicine. Built with Python and FastAPI. It's pilot code: a doctor's review comes before real patients.",
           links: [{ label: "Read more →", url: "doc-ai.html" }, { label: "Live demo ↗", url: "https://karimov-dev.uz/demos/doc-ai/" }],
         },
         {
@@ -412,8 +412,8 @@ Next, I'm retraining it as a Qwen2.5-3B model in 4 bits, small enough for a lapt
     description: "Doc AI tells a patient in Uzbekistan how urgent a problem is and which doctor to see, shows nearby clinics with prices, and books a visit, in Telegram and on the web.",
     eyebrow: "Project · Health",
     title: "Doc AI",
-    intro: "Something hurts: how urgent is it, which doctor do I need, what will it cost, and can you book me in? Doc AI answers that in a few short questions, in Telegram and on the web, in Uzbek and Russian. It gives guidance, not a diagnosis, and it is pilot code: not for real patients until a doctor has approved its questions.",
-    facts: ["Founder", "Pilot · not for real patients yet", "Python · FastAPI", "Telegram bot", "Uzbek and Russian", "144 automated tests"],
+    intro: "Something hurts: how urgent is it, which doctor do I need, what will it cost, and can you book me in? Doc AI answers that in a few short questions, in Telegram and on the web, in Uzbek, Russian and English. It gives guidance, not a diagnosis, and it is pilot code: not for real patients until a doctor has approved its questions.",
+    facts: ["Founder", "Pilot · not for real patients yet", "Python · FastAPI", "Telegram bot", "Uzbek, Russian and English", "146 automated tests"],
     buttons: [
       { label: "Try the live demo", url: "https://karimov-dev.uz/demos/doc-ai/", primary: true },
     ],
@@ -421,7 +421,7 @@ Next, I'm retraining it as a Qwen2.5-3B model in 4 bits, small enough for a lapt
       {
         type: "demo",
         title: "Try it",
-        text: "Be a patient, a clinic administrator, an operator or the admin and look around. The pages are saved copies of the real application with made-up clinics and patients, so they are read-only. The patient's part is one recorded toothache: every answer leads to the same next step. The interface is in Uzbek, as its users see it.",
+        text: "Be a patient, a clinic administrator, an operator or the admin and look around. The pages are saved copies of the real application with made-up clinics and patients, so they are read-only. The patient's part is one recorded toothache: every answer leads to the same next step. It opens in English, and the language buttons at the top switch it to Uzbek or Russian.",
         url: "https://karimov-dev.uz/demos/doc-ai/",
         name: "the Doc AI live demo",
         poster: "images/projects/doc-ai/demo-roles.webp",
@@ -473,13 +473,13 @@ Clinics pay, patients don't. And health data is never sold or used for advertisi
         title: "How it works",
         text: "The Telegram bot and the web platform share one triage engine, one set of booking rules and one database.",
         items: [
-          { title: "The complaint", text: "Typed in Uzbek (Latin or Cyrillic) or Russian" },
+          { title: "The complaint", text: "Typed in Uzbek (Latin or Cyrillic), Russian or English" },
           { title: "Red-flag rules", text: "Keyword rules run first; a danger sign mentioned with a \"no\" is double-checked, not ignored" },
           { title: "Protocol questions", text: "Dental, fever and general protocols in plain YAML files" },
           { title: "Optional AI", text: "Sees only text with names and numbers removed. It may raise the urgency, never lower it, and can't declare an emergency alone" },
           [
             { title: "Telegram bot", text: "The first channel: no install, and most people already use it" },
-            { title: "Web platform", text: "Patients, clinic cabinet, operator desk and admin" },
+            { title: "Web platform", text: "Patients, clinic cabinet, operator desk and admin, also in English" },
           ],
         ],
       },
