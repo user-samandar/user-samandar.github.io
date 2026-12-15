@@ -1220,11 +1220,11 @@
     }).join("") + "</div>";
   }
   function checkoutBox(ck) {
-    var min = Number(ck.min) || 1000, max = Number(ck.max) || 10000000, start = Number(ck.amount) || 50000;
+    var start = Number(ck.amount) || 50000;
     return '<article class="donate-box" id="pay"><span class="donate-box__icon">' + icon("card") + "</span><h2>" + fmt(ck.title || "Any amount") + "</h2>" +
       (ck.text ? "<p>" + fmt(ck.text) + "</p>" : "") +
       '<label class="pay-amount"><span>' + esc(ck.amountLabel || "Amount") + '</span><span class="pay-amount__field">' +
-      '<input type="number" inputmode="numeric" min="' + min + '" max="' + max + '" step="1" value="' + start + '" data-pay-amount>' +
+      '<input type="number" inputmode="numeric" min="1" step="1" value="' + start + '" data-pay-amount>' +
       "<b>" + esc(ck.currency || "so'm") + "</b></span></label>" + payButtons(start) +
       (ck.note ? '<p class="donate-box__note">' + fmt(ck.note) + "</p>" : "") + "</article>";
   }
@@ -1282,26 +1282,33 @@
   function startCheckout(btn) {
     var ck = checkoutOf(S.donate), method = btn.getAttribute("data-pay"), name = method === "payme" ? "Payme" : "Click";
     var box = btn.closest(".donate-box"), input = box && box.querySelector("[data-pay-amount]");
-    var amount = Number(input ? input.value : btn.getAttribute("data-amount"));
-    var min = Number(ck.min) || 1000, max = Number(ck.max) || 10000000, cur = ck.currency || "so'm";
-    if (!(Number.isInteger(amount) && amount >= min && amount <= max)) {
-      toast("Choose a whole amount from " + money(min, cur) + " to " + money(max, cur) + ".");
+    var amount = Number(input ? input.value : btn.getAttribute("data-amount")), cur = ck.currency || "so'm";
+    var buttons = box.querySelectorAll("[data-pay]");
+    function again(msg) {
+      toast(msg);
+      payButtonsOn(buttons);
       if (input) input.focus();
-      return;
     }
+    if (!(Number.isInteger(amount) && amount > 0)) { again("Type a whole amount in " + cur + "."); return; }
     if (BUNDLE) { toast("On the live site, this opens " + name + "'s payment page."); return; }
     trackVisit("link", name + " checkout", true);
-    var buttons = box.querySelectorAll("[data-pay]");
     buttons.forEach(function (b) { b.disabled = true; });
     btn.textContent = "Opening " + name + "…";
+    // The bot knows the smallest and largest donation, and says so when an amount is outside them.
     fetch(ck.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ method: method, amount: amount, lang: document.documentElement.lang }) })
-      .then(function (res) { return res.ok ? res.json() : Promise.reject(new Error("HTTP " + res.status)); })
-      .then(function (d) { if (!d || !d.url) throw new Error("no url"); location.href = d.url; })
-      .catch(function () {
-        toast("I couldn't open " + name + " just now. Please try again in a minute.");
-        buttons.forEach(function (b) { b.disabled = false; });
-        btn.textContent = "Pay with " + name;
-      });
+      .then(function (res) { return res.json().catch(function () { return {}; }).then(function (d) { return { ok: res.ok, d: d || {} }; }); })
+      .then(function (r) {
+        if (r.ok && r.d.url) { location.href = r.d.url; return; }
+        if (r.d.error === "amount" && r.d.min && r.d.max) { again("Choose a whole amount from " + money(r.d.min, cur) + " to " + money(r.d.max, cur) + "."); return; }
+        throw new Error("not opened");
+      })
+      .catch(function () { again("I couldn't open " + name + " just now. Please try again in a minute."); });
+  }
+  function payButtonsOn(buttons) {
+    buttons.forEach(function (b) {
+      b.disabled = false;
+      b.textContent = "Pay with " + (b.getAttribute("data-pay") === "payme" ? "Payme" : "Click");
+    });
   }
   // Payme and Click tell the bot a moment after they send the donor back, so ask a few times.
   function checkDonation() {
@@ -1856,6 +1863,10 @@
         btn.classList.remove("is-done");
       }
       box.querySelectorAll("[data-pay]").forEach(function (b) { b.setAttribute("data-amount", String(total)); });
+    });
+    // Back from Payme or Click: the browser may show the page as it was left, with the buttons off.
+    window.addEventListener("pageshow", function (e) {
+      if (e.persisted) payButtonsOn(document.querySelectorAll("[data-pay]"));
     });
     // Keep the local time on the Contact page current
     setInterval(function () {

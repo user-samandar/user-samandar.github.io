@@ -1364,9 +1364,7 @@ It was also my first time travelling on my own. After the program I spent a few 
       endpoint: "",          // e.g. "https://samandar-bot.vercel.app/api/donate"
       title: "Any amount",
       text: "Choose how much, then pay with Click or Payme using any Uzcard or Humo card.",
-      amount: 50000,         // the amount filled in at first
-      min: 1000,             // keep min and max the same as DONATION_MIN and DONATION_MAX in the bot
-      max: 10000000,
+      amount: 50000,         // the amount filled in at first (the smallest and largest are set in the bot)
       currency: "so'm",
       note: "You pay on Click's or Payme's own secure page, then come back here.",
       privacy: "- **If you donate:** you pay on Click's or Payme's own page, so I never see your card. My bot only learns the amount and whether it went through, keeps that for 13 months, and tells me in Telegram.",

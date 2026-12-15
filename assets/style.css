@@ -694,7 +694,7 @@ dialog.booking::backdrop { background: rgba(16, 27, 50, .5); -webkit-backdrop-fi
 .pay-steps strong { font-weight: 800; }
 .pay-steps span { color: var(--muted); }
 .donate-thanks { margin: 1.4rem 0 0; color: var(--muted); font-weight: 600; text-align: center; }
-.pay-amount { display: grid; gap: .35rem; width: 100%; color: var(--muted); font-size: .85rem; font-weight: 600; }
+.pay-amount { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; width: 100%; color: var(--muted); font-size: .85rem; font-weight: 600; }
 .pay-amount__field { display: flex; align-items: center; gap: .5rem; padding: 0 .9rem 0 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; transition: border-color .15s ease, box-shadow .15s ease; }
 .pay-amount__field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
 .pay-amount input { flex: 1; min-width: 0; padding: .65rem .9rem; border: 0; border-radius: 12px; background: transparent; color: var(--text); font: inherit; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; outline: none; }
