@@ -842,7 +842,7 @@ I wrote the app with Claude as a pair programmer, and finished it with Claude Co
     menuLabel: "Robotics internship",
     eyebrow: "Internship · School of Engineering",
     title: "Robotics internship",
-    intro: "From November to December 2026 I was a robotics intern at the School of Engineering at [New Uzbekistan University](https://newuu.uz/), working with the lab's Unitree G1 humanoid and Go2 quadruped robots. This page collects what I did and the documents I wrote: the task that got me in, a safety guide for the G1, a study of how differently the Go2 behaves in simulation and in reality, and the letter of support I received at the end.",
+    intro: "From November to December 2026 I was a robotics intern at the School of Engineering at [New Uzbekistan University](https://newuu.uz/), working with the lab's Unitree G1 humanoid and Go2 quadruped robots. This page collects what I did and the documents I wrote: the task that got me in, a safety guide for the G1, a study of how differently the Go2 behaves in simulation and in reality, and the recommendation letter I received at the end.",
     facts: ["November – December 2026", "Junior track", "Unitree G1 EDU · Go2", "Python · MuJoCo"],
     buttons: [
       { label: "NewUU Engineering on GitHub", url: "https://github.com/NewUU-engineering", primary: true },
@@ -855,7 +855,7 @@ I wrote the app with Claude as a pair programmer, and finished it with Claude Co
         { date: "October 2026", title: "The application task", status: "Done", tone: "done", url: "#application" },
         { date: "Week 1", title: "A safety guide for the G1", status: "Completed", tone: "done", url: "#g1-safety" },
         { date: "Week 2", title: "The Go2's sim2real gap", status: "Completed", tone: "done", url: "#go2-sim2real" },
-        { date: "December 2026", title: "A letter of support", status: "Received", tone: "done", url: "#letter" },
+        { date: "December 2026", title: "A recommendation letter", status: "Received", tone: "done", url: "#letter" },
       ],
     },
 
@@ -1098,15 +1098,15 @@ A fellow intern took the **behavior level**, the walking tests themselves. Her r
       {
         id: "letter",
         label: "After the internship · December 2026",
-        title: "A letter of support",
-        text: "When the internship ended, Dr. Aleksandr Kapitonov, Dean of the Specialized School at [New Uzbekistan University](https://newuu.uz/), who leads the internship, wrote a letter of support about my two assignments.",
+        title: "A recommendation letter",
+        text: "When the internship ended, Dr. Aleksandr Kapitonov, Dean of the Specialized School at [New Uzbekistan University](https://newuu.uz/), who leads the internship, wrote me a recommendation letter about my work on the two assignments.",
         callout: {
           title: "From the letter",
           text: "“What I value most in Samandar's work is its reliability. He checks his assumptions, states the limits of his results openly, and documents his work so that others in the lab can build on it.”",
         },
         documents: {
           items: [
-            { image: "images/internship/doc-letter.webp", label: "Letter · 1 page", title: "Letter of support", text: "From Dr. Aleksandr Kapitonov, 14 December 2026.", url: "files/letters/aleksandr-kapitonov-2026-12.pdf" },
+            { image: "images/internship/doc-letter.webp", label: "Letter · 1 page", title: "Recommendation letter", text: "From Dr. Aleksandr Kapitonov, 14 December 2026.", url: "files/letters/aleksandr-kapitonov-2026-12.pdf" },
           ],
         },
         links: [{ label: "All my recommendations →", url: "recommendations.html" }],
