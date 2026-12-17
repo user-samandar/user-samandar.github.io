@@ -842,8 +842,8 @@ I wrote the app with Claude as a pair programmer, and finished it with Claude Co
     menuLabel: "Robotics internship",
     eyebrow: "Internship · School of Engineering",
     title: "Robotics internship",
-    intro: "I'm a robotics intern at the School of Engineering at [New Uzbekistan University](https://newuu.uz/), working with the lab's Unitree G1 humanoid and Go2 quadruped robots. This page collects what I've done so far and the documents I wrote: the task that got me in, a safety guide for the G1, and a study of how differently the Go2 behaves in simulation and in reality.",
-    facts: ["Since November 2026", "Junior track", "Unitree G1 EDU · Go2", "Python · MuJoCo"],
+    intro: "From November to December 2026 I was a robotics intern at the School of Engineering at [New Uzbekistan University](https://newuu.uz/), working with the lab's Unitree G1 humanoid and Go2 quadruped robots. This page collects what I did and the documents I wrote: the task that got me in, a safety guide for the G1, a study of how differently the Go2 behaves in simulation and in reality, and the letter of support I received at the end.",
+    facts: ["November – December 2026", "Junior track", "Unitree G1 EDU · Go2", "Python · MuJoCo"],
     buttons: [
       { label: "NewUU Engineering on GitHub", url: "https://github.com/NewUU-engineering", primary: true },
       { label: "Team docs repository", url: "https://github.com/NewUU-engineering/docs" },
@@ -855,6 +855,7 @@ I wrote the app with Claude as a pair programmer, and finished it with Claude Co
         { date: "October 2026", title: "The application task", status: "Done", tone: "done", url: "#application" },
         { date: "Week 1", title: "A safety guide for the G1", status: "Completed", tone: "done", url: "#g1-safety" },
         { date: "Week 2", title: "The Go2's sim2real gap", status: "Completed", tone: "done", url: "#go2-sim2real" },
+        { date: "December 2026", title: "A letter of support", status: "Received", tone: "done", url: "#letter" },
       ],
     },
 
@@ -1093,6 +1094,22 @@ A fellow intern took the **behavior level**, the walking tests themselves. Her r
           { label: "Code, data and analysis →", url: "https://github.com/NewUU-engineering/go2-sim2real" },
           { label: "Pull request #2 →", url: "https://github.com/NewUU-engineering/docs/pull/2" },
         ],
+      },
+      {
+        id: "letter",
+        label: "After the internship · December 2026",
+        title: "A letter of support",
+        text: "When the internship ended, Dr. Aleksandr Kapitonov, Dean of the Specialized School at [New Uzbekistan University](https://newuu.uz/), who leads the internship, wrote a letter of support about my two assignments.",
+        callout: {
+          title: "From the letter",
+          text: "“What I value most in Samandar's work is its reliability. He checks his assumptions, states the limits of his results openly, and documents his work so that others in the lab can build on it.”",
+        },
+        documents: {
+          items: [
+            { image: "images/internship/doc-letter.webp", label: "Letter · 1 page", title: "Letter of support", text: "From Dr. Aleksandr Kapitonov, 14 December 2026.", url: "files/letters/aleksandr-kapitonov-2026-12.pdf" },
+          ],
+        },
+        links: [{ label: "All my recommendations →", url: "recommendations.html" }],
       },
     ],
   },
@@ -1464,6 +1481,15 @@ It was also my first time travelling on my own. After the program I spent a few 
         type: "letters",
         empty: "The first letters are on their way.",
         items: [
+          {
+            name: "Dr. Aleksandr Kapitonov",
+            role: "Dean of the Specialized School, [New Uzbekistan University](https://newuu.uz/)",
+            relation: "Led my [robotics internship](internship.html), November – December 2026",
+            date: "December 2026",
+            quote: "He checks his assumptions, states the limits of his results openly, and documents his work so that others in the lab can build on it.",
+            url: "files/letters/aleksandr-kapitonov-2026-12.pdf",
+            image: "images/letters/aleksandr-kapitonov-2026-12.webp",
+          },
           // {
           //   name: "Dr. ...",
           //   role: "... at [New Uzbekistan University](https://newuu.uz/)",
@@ -1531,7 +1557,7 @@ It was also my first time travelling on my own. After the program I spent a few 
           {
             title: "Robotics simulation",
             where: "NewUU robotics internship",
-            when: "Since October 2026",
+            when: "October – December 2026",
             learnt: [
               "How a robot's pose is stored as numbers, and the difference between kinematics and dynamics",
               "What a walking policy sees and outputs, and how a PD controller turns that output into motor torques",
