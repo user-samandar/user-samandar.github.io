@@ -85,6 +85,10 @@ var SITE = {
     },
   },
 
+  // Falling snow over every page, like on cctld.uz. Set to false to stop it.
+  // Visitors whose device asks for less motion never see it.
+  snow: true,
+
   /* ======================================================================
      COLORS AND FONTS
      ====================================================================== */
