@@ -110,10 +110,6 @@ var SITE = {
      ====================================================================== */
   menu: ["projects", "news", "contact"],
   moreMenu: ["hobbies", "countries", "recommendations", "studies", "thoughts", "experiments"],
-  // Pages switched off for now. They leave the menus, buttons and link rows,
-  // and their address shows "Page not found". Nothing is deleted: take a page
-  // out of this list to bring it back exactly as it was.
-  off: ["projects"],   // the Projects page, since 15 Dec 2026
 
 
   /* ======================================================================
