@@ -128,6 +128,7 @@ var SITE = {
     buttons: [
       { label: "See projects", url: "projects.html", primary: true },
       { label: "Contact me", url: "contact.html" },
+      { label: "CV", url: "files/Samandar_Karimov_CV_Europass.pdf" },
     ],
 
     // The short facts in the strip under the top section (up to four).
