@@ -1286,6 +1286,7 @@ It was also my first time travelling on my own. After the program I spent a few 
       { icon: "send", label: "Telegram", value: "@krmv_xan", url: "https://t.me/krmv_xan", action: "Open chat", note: "Message me on Telegram." },
       { icon: "briefcase", label: "LinkedIn", value: "samandar-karimov", copy: "https://www.linkedin.com/in/samandar-karimov", url: "https://www.linkedin.com/in/samandar-karimov", action: "View profile", note: "Connect with me on LinkedIn." },
       { icon: "code", label: "GitHub", value: "user-samandar", copy: "https://github.com/user-samandar", url: "https://github.com/user-samandar", action: "See profile", note: "My code and repositories." },
+      { icon: "layers", label: "CV", value: "Europass CV (PDF)", url: "files/Samandar_Karimov_CV_Europass.pdf", action: "Open the CV", note: "My CV in Europass format, updated December 2026." },
       { icon: "chat", label: "WeChat", value: "Samandarkarimov", qrData: "https://u.wechat.com/kDAtRk0qcTVgBUCeiHBHtyc?s=4", qrHint: "In WeChat, tap + → Scan and point it at this code.", note: "Scan my QR code in WeChat, or copy the ID and add me with + → Add Contacts." },
       { icon: "dumbbell", label: "1Fit", value: "SamandarKarimov", note: "My username on the 1Fit fitness app." },
     ],
