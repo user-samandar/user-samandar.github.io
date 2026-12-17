@@ -417,7 +417,7 @@ Next, I'm retraining it as a Qwen2.5-3B model in 4 bits, small enough for a lapt
     eyebrow: "Project · Health",
     title: "Doc AI",
     intro: "Something hurts: how urgent is it, which doctor do I need, what will it cost, and can you book me in? Doc AI answers that in a few short questions, in Telegram and on the web, in Uzbek, Russian and English. It gives guidance, not a diagnosis, and it is pilot code: not for real patients until a doctor has approved its questions.",
-    facts: ["Founder", "Pilot · not for real patients yet", "Python · FastAPI", "Telegram bot", "Uzbek, Russian and English", "146 automated tests"],
+    facts: ["Founder · Alpaca Lab", "Pilot · not for real patients yet", "Python · FastAPI", "Telegram bot", "Uzbek, Russian and English", "146 automated tests"],
     buttons: [
       { label: "Try the live demo", url: "https://karimov-dev.uz/demos/doc-ai/", primary: true },
     ],
@@ -519,7 +519,7 @@ The code enforces the pilot status. In production mode it refuses to start while
     eyebrow: "Project · School management",
     title: "IZB CRM",
     intro: "A school management system for [IZB School](https://izb-school.uz/home/) (Istiqbol Zamon Bolalari) in Namangan. It keeps students and their families, monthly fees with the school's discounts, payments and debts in one place, and messages parents in Telegram when a child is absent or a month is unpaid. Staff use it in Uzbek or Russian.",
-    facts: ["MVP", "Laravel · PHP", "Telegram Bot API", "Uzbek and Russian", "GPL-3.0"],
+    facts: ["Alpaca Lab", "MVP", "Laravel · PHP", "Telegram Bot API", "Uzbek and Russian", "GPL-3.0"],
     sections: [
       {
         type: "text",
@@ -619,7 +619,7 @@ I started with a foundation in Django and React: sign-in, roles, an audit log an
     eyebrow: "Project · University group project",
     title: "RestaurantMS",
     intro: "A restaurant management system with a workspace for every role (reception, waiter, kitchen, cashier and manager) on one shared database. My team of five built it as a JavaFX desktop app for Computer Programming 2 at [New Uzbekistan University](https://newuu.uz/). Version 2, in my own copy, finishes every role and adds a browser version that runs the same rules, so anyone can try it without installing anything.",
-    facts: ["Team of five", "Java 21 · JavaFX", "MySQL / MariaDB", "JDBC", "Live web demo"],
+    facts: ["Alpaca Lab", "Team of five", "Java 21 · JavaFX", "MySQL / MariaDB", "JDBC", "Live web demo"],
     buttons: [
       { label: "Try the live demo", url: "https://karimov-dev.uz/RestaurantManagementSystem/", primary: true },
       { label: "Source code on GitHub", url: "https://github.com/user-samandar/RestaurantManagementSystem" },
@@ -721,7 +721,7 @@ After the course, I finished version 2 in my own copy, working with Claude Code:
     eyebrow: "Project · University group project",
     title: "Tasbih",
     intro: "A calm, private dhikr counter for iPhone. Tap a big circle to count, set a goal, pick a phrase from a small library and keep a daily streak, in Uzbek or English, with everything kept on the phone. My team of four built it in SwiftUI for DSG101, a design course at [New Uzbekistan University](https://newuu.uz/), starting from interviews and a survey about how people count.",
-    facts: ["Team of four", "Swift · SwiftUI", "iPhone · iOS 17.5+", "Uzbek and English", "No account, no tracking"],
+    facts: ["Alpaca Lab", "Team of four", "Swift · SwiftUI", "iPhone · iOS 17.5+", "Uzbek and English", "No account, no tracking"],
     buttons: [
       { label: "Source code on GitHub", url: "https://github.com/user-samandar/tasbih-app", primary: true },
     ],
