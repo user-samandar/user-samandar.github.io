@@ -2218,6 +2218,56 @@
     });
   }
 
+  // Falling snow, after the DHTML Snowstorm effect on cctld.uz: light blue "*" flakes of
+  // different sizes that drift toward the mouse's side of the screen and melt at the bottom.
+  function letItSnow() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var canvas = document.createElement("canvas"), ctx = canvas.getContext && canvas.getContext("2d");
+    if (!ctx) return;
+    canvas.className = "snow";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.appendChild(canvas);
+    var w = 0, h = 0, flakes = [], wind = 0, last = 0;
+    function resize() {
+      var ratio = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.round(w * ratio);
+      canvas.height = Math.round(h * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+    function flake(fromTop) {
+      var weight = Math.random(); // bigger flakes fall faster
+      return { x: Math.random() * w, y: fromTop ? -20 : Math.random() * h, size: Math.round(18 + weight * 10),
+        speed: 20 + weight * 30 + Math.random() * 10, phase: Math.random() * 6.3, swing: 0.5 + Math.random() };
+    }
+    resize();
+    for (var i = Math.round(Math.min(64, Math.max(18, w / 25))); i > 0; i--) flakes.push(flake(false));
+    window.addEventListener("resize", resize);
+    document.addEventListener("mousemove", function (e) { wind = (e.clientX / w - 0.5) * 60; });
+    function frame(now) {
+      var dt = last ? Math.min((now - last) / 1000, 0.1) : 0;
+      last = now;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#b4d0ff";
+      ctx.textAlign = "center";
+      flakes.forEach(function (f, n) {
+        f.phase += f.swing * dt;
+        f.y += f.speed * dt;
+        f.x += (wind + Math.sin(f.phase) * 12) * dt;
+        if (f.x < -20) f.x += w + 40;
+        else if (f.x > w + 20) f.x -= w + 40;
+        if (f.y > h + 10) { flakes[n] = flake(true); return; }
+        ctx.globalAlpha = Math.max(0, Math.min(1, (h + 10 - f.y) / 70)); // melts over the last 70px
+        ctx.font = f.size + "px Arial, sans-serif";
+        ctx.fillText("*", f.x, f.y);
+      });
+      ctx.globalAlpha = 1;
+      window.requestAnimationFrame(frame);
+    }
+    window.requestAnimationFrame(frame);
+  }
+
   function start() {
     S = getSite();
     if (!S) {
@@ -2235,6 +2285,7 @@
     addOwnPages();
     wireOnce();
     route();
+    if (S.snow) letItSnow();
     if (consentWanted()) {
       var choice = consentChoice();
       if (!choice) showConsent(false);

@@ -1001,3 +1001,7 @@ a.intern-timeline__item:hover { color: var(--text); border-color: color-mix(in s
   .more-menu[open] .more-menu__panel { animation: none; }
   .project-card--visual:hover, .contact-card:hover, .contact-card:focus-within, .doc-card:hover, a.intern-timeline__item:hover { transform: none; }
 }
+
+/* Falling snow (content.js snow: true): above the page and its header, under menus and popups */
+.snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 35; pointer-events: none; }
+@media print { .snow { display: none; } }
