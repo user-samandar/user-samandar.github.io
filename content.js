@@ -133,7 +133,7 @@ var SITE = {
     // The short facts in the strip under the top section (up to four).
     credentials: [
       { title: "Software Engineering student", subtitle: "[New Uzbekistan University](https://newuu.uz/)" },
-      { title: "Founder, E-Tender AI", subtitle: "Alpaca Projects" },
+      { title: "Founder, E-Tender AI", subtitle: "Alpaca Lab" },
       { title: "SMM manager", subtitle: "[IZB School](https://izb-school.uz/home/), Namangan" },
     ],
 
@@ -287,7 +287,7 @@ I'm most interested in machine learning, cybersecurity and autonomous systems. L
       title: "Experience",
       text: "Roles, ventures and events I've worked on.",
       items: [
-        { title: "Founder, E-Tender AI", lines: ["Alpaca Projects · Tashkent", "Product, model training and full-stack development"] },
+        { title: "Founder, E-Tender AI", lines: ["Alpaca Lab · Tashkent", "Product, model training and full-stack development"] },
         { title: "SMM manager, IZB School (Istiqbol Zamon Bolalari)", lines: ["Namangan", "Instagram and Meta Ads campaigns, content, and the SMMщик posting bot", "Also organized a week-long visit for the school's Korean partner school, handled a furniture supply shortfall and drafted teacher employment contracts"], link: { label: "Official website", url: "https://izb-school.uz/home/" } },
         { title: "Manager, Global IWD'25 Techathon in AI", lines: ["2025"] },
         { title: "B.Sc. Software Engineering, New Uzbekistan University", lines: ["Tashkent · from 2026, after a first year in Applied Mathematics", "Current courses: Algorithms and Data Structures, Data Science Fundamentals, Digital Logic Design, Information Systems and Digital Technologies, Physics 1"], link: { label: "Official website", url: "https://newuu.uz/" } },
@@ -313,7 +313,7 @@ I'm most interested in machine learning, cybersecurity and autonomous systems. L
     eyebrow: "Project · Procurement intelligence",
     title: "E-Tender AI",
     intro: "A tender assistant for Uzbekistan's government procurement. It follows the tenders published on [etender.uzex.uz](https://etender.uzex.uz/), finds the ones that fit each supplier, explains them in plain words and helps decide whether to bid. It works on the web and in Telegram, in Uzbek and Russian.",
-    facts: ["Founder · Alpaca Projects", "MVP", "Python · FastAPI", "Telegram bot", "Qwen2.5 · LoRA", "Uzbek and Russian"],
+    facts: ["Founder · Alpaca Lab", "MVP", "Python · FastAPI", "Telegram bot", "Qwen2.5 · LoRA", "Uzbek and Russian"],
     buttons: [
       { label: "Try the live demo", url: "https://karimov-dev.uz/demos/e-tender-ai/", primary: true },
     ],
